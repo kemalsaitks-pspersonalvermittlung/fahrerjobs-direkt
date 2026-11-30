@@ -269,8 +269,8 @@ def werben():
     pk = WP["pakete"]
     cards = "".join(f'''<div class="pk rv{' hot' if k["key"]=="premium" else ''}">{'<span class="ribbon">MEHR REICHWEITE</span>' if k["key"]=="premium" else ''}<span class="nm">{E(k["name"])}</span><p class="d">{E(k["kurz"])}</p>
 <div class="pz"><b>{k["preis"]} €</b><s>{k["regulaer"]} €</s><span>pro Monat</span></div><ul>{"".join(f"<li>{E(f)}</li>" for f in k["features"])}</ul>
-<a class="btn {'y' if k["key"]=="premium" else 'o'}" href="?paket={k["key"]}#anfrage">{E(k["name"])} anfragen</a></div>''' for k in pk)
-    opts_pk = "".join(f'<option value="{k["key"]}">{E(k["name"])} – {k["preis"]} € / Monat</option>' for k in pk) + '<option value="beratung">Weiß ich noch nicht – bitte beraten</option>'
+<a class="btn {'y' if k["key"]=="premium" else 'o'}" href="?paket=wp_{k["key"]}#anfrage">{E(k["name"])} buchen</a></div>''' for k in pk)
+    opts_pk = "".join(f'<option value="wp_{k["key"]}">{E(k["name"])} – {k["preis"]} € / Monat</option>' for k in pk) + '<option value="beratung">Weiß ich noch nicht – bitte beraten</option>'
     return head("Werbung schalten bei Fahrerjobs direkt – Berufskraftfahrer erreichen", "Werbepartner werden: Krankenkassen, Versicherungen, Fahrschulen und Werkstätten erreichen Berufskraftfahrer aus der EU und dem Westbalkan – in 6 Sprachen, ab "+str(min(int(k["preis"]) for k in pk))+" € im Monat.", "werben.html") + nav() + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / Werbung schalten</div><div class="eye">Für Werbepartner</div>
 <h1>Berufs&shy;kraftfahrer <em>erreichen.</em></h1><p class="lead" style="margin-top:22px">Fahrerjobs direkt ist das Jobportal nur für LKW-, Bus- und Zustellfahrer – in Deutsch, Englisch, Polnisch, Rumänisch, Albanisch und Bosnisch. Ihre Werbung erscheint dort, wo Fahrer nach ihrem nächsten Job suchen. Ohne Streuverlust.</p></div></section>
@@ -287,30 +287,35 @@ def werben():
 <ul class="rv" style="margin-top:22px;font-size:18px;line-height:1.7">{"".join(f"<li>{E(r)}</li>" for r in WP["regeln"])}</ul></div></section>
 <section id="anfrage" style="background:var(--asph)"><div class="w ap">
 <div><div class="eye rv">Anfrage</div><h2 class="rv" style="font-size:clamp(36px,4.6vw,64px)">Werbepartner <em>werden.</em></h2>
-<p class="lead rv" style="margin-top:18px">Schicken Sie uns kurz Ihre Daten. Wir melden uns innerhalb eines Werktags mit einem Vorschlag für Ihre Anzeige – Sie zahlen erst, wenn alles passt.</p>
+<p class="lead rv" style="margin-top:18px">Paket wählen, Anzeige eintragen, Logo hochladen, bezahlen – fertig. Wir prüfen Ihre Anzeige und schalten sie frei. Lieber erst beraten lassen? Dann wählen Sie „Weiß ich noch nicht“, wir melden uns innerhalb eines Werktags.</p>
 <p class="note rv" style="margin-top:18px">Lieber direkt sprechen? <a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p>
 <div class="rv" style="margin-top:26px;max-width:460px"><button type="button" class="adx demo" id="wpDemo" aria-expanded="false" aria-controls="wpInfo"><span class="ad">Anzeige · Beispiel</span><div class="hd"><b>Ihr Unternehmen</b></div><p>So sieht Ihre Anzeige aus: Logo, Name, ein bis zwei Sätze und ein Link zu Ihrer Seite.</p><span class="go">Mehr erfahren <span aria-hidden="true">→</span></span><span class="tip">Klicken Sie hier – so funktioniert es</span></button>
 <div class="wpinfo" id="wpInfo" hidden><h3>Das passiert beim Klick</h3>
 <ol><li>Der Fahrer sieht Ihre Anzeige in der Jobliste, neben einer Stelle oder bei den News.</li><li>Ein Klick öffnet <b>Ihre Website</b> in einem neuen Tab – zum Beispiel Ihre Seite zur Mitgliedschaft, Ihr Kursangebot oder Ihr Kontaktformular.</li><li>Das Portal bleibt offen. Der Fahrer sucht danach einfach weiter nach Jobs.</li></ol>
-<h3>Das brauchen wir von Ihnen</h3>
+<h3>Das tragen Sie im Formular ein</h3>
 <ul><li>Logo (PNG oder SVG)</li><li>Name und Anzeigentext, höchstens 160 Zeichen</li><li>Link zu Ihrer Zielseite</li><li>Text für den Button, z. B. „Jetzt Mitglied werden“ oder „Kurs ansehen“</li></ul>
-<p>Wir prüfen die Anzeige und schalten sie innerhalb eines Werktags nach Ihrer Zusage frei. Änderungen am Text sind jederzeit kostenlos möglich.</p>
-<a class="btn y" href="#wpForm">Jetzt unverbindlich anfragen →</a></div></div></div>
-<form class="f rv" id="wpForm" action="https://formsubmit.co/{MAIL}" method="POST" novalidate>
-<input type="hidden" name="_subject" value="Werbeanfrage (Fahrerjobs direkt)"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="{SITE}werben.html?gesendet=1#anfrage">
+<p>Nach der Zahlung prüfen wir Ihre Anzeige und schalten sie in der Regel am selben Werktag frei. Änderungen am Text sind jederzeit kostenlos möglich.</p>
+<a class="btn y" href="#wpForm">Jetzt Anzeige buchen →</a></div></div></div>
+<form class="f rv" id="wpForm" action="https://formsubmit.co/{MAIL}" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="Werbeanfrage (Fahrerjobs direkt)"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" id="wpNext" value="{SITE}werben.html?gesendet=1#anfrage">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <p class="ok" id="wpOk" hidden style="background:rgba(61,220,151,.12);border:1px solid var(--ok);border-radius:14px;padding:14px 16px;margin:0">Danke! Ihre Anfrage ist angekommen. Wir melden uns innerhalb eines Werktags.</p>
 <label>Paket *<select name="Paket" id="wpPaket" required>{opts_pk}</select></label>
 <div class="r2"><label>Firma *<input name="Firma" autocomplete="organization" required></label><label>Branche *<input name="Branche" list="wpBr" required placeholder="z. B. Krankenkasse"><datalist id="wpBr">{"".join(f"<option>{E(b)}</option>" for b in WP["branchen"])}</datalist></label></div>
 <div class="r2"><label>Ansprechpartner *<input name="Ansprechpartner" autocomplete="name" required></label><label>Telefon *<input name="Telefon" type="tel" autocomplete="tel" required></label></div>
-<label>E-Mail *<input name="email" type="email" autocomplete="email" required></label>
-<div class="r2"><label>Wunschstart<input name="Wunschstart" type="month"></label><label>Website<input name="Website" type="url" placeholder="https://"></label></div>
-<label>Was möchten Sie bewerben?<textarea name="Nachricht" placeholder="z. B. Krankenversicherung für neu zugezogene Fahrer, Code-95-Schulungen …"></textarea></label>
+<div class="r2"><label>E-Mail (für Rechnung) *<input name="email" type="email" autocomplete="email" required></label><label>Rechnungsadresse *<input name="Rechnungsadresse" autocomplete="street-address" placeholder="Straße, PLZ Ort" required></label></div>
+<div id="wpAd"><p class="note" style="margin:6px 0 0;font-weight:700;color:#D5DBE4">Ihre Anzeige – so erscheint sie im Portal</p>
+<label>Name in der Anzeige *<input name="Anzeige_Name" id="wpN" maxlength="40" required placeholder="z. B. AOK Baden-Württemberg"></label>
+<label>Anzeigentext * <span class="note" id="wpCnt">0/160</span><textarea name="Anzeige_Text" id="wpT" maxlength="160" required placeholder="z. B. Neu in Deutschland? Wir versichern Berufskraftfahrer ab dem ersten Arbeitstag – auch auf Polnisch und Rumänisch."></textarea></label>
+<div class="r2"><label>Link zu Ihrer Seite *<input name="Ziel_Link" type="url" required placeholder="https://"></label><label>Text auf dem Button<input name="Button_Text" id="wpB" maxlength="28" placeholder="z. B. Jetzt Mitglied werden"></label></div>
+<label class="file">Logo (PNG, JPG oder SVG)<input type="file" name="Logo" accept=".png,.jpg,.jpeg,.svg,.webp"></label>
+<label>Wunschstart<input name="Wunschstart" type="month"></label></div>
+<label>Nachricht an uns (optional)<textarea name="Nachricht" placeholder="Fragen oder Wünsche zur Anzeige"></textarea></label>
 <label class="cons"><input type="checkbox" name="Unternehmer" value="JA" required><span>Ich frage als Unternehmen an (§ 14 BGB) und habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen.</span></label>
-<button class="btn y" type="submit">Anfrage senden →</button>
-<p class="note">Unverbindlich. Kosten entstehen erst nach Ihrer Zusage zu unserem Angebot.</p></form>
+<button class="btn y" type="submit" id="wpSub">Weiter zur Zahlung →</button>
+<p class="note" id="wpHint">Nach dem Absenden geht es direkt zur Zahlung. Monatlich kündbar. Wir prüfen Ihre Anzeige und schalten sie in der Regel am selben Werktag frei.</p></form>
 </div></section></main>
-<script>(function(){{var q=new URLSearchParams(location.search),s=document.getElementById("wpPaket"),k=q.get("paket");if(k&&s&&s.querySelector('option[value="'+k+'"]'))s.value=k;if(q.get("gesendet")){{var o=document.getElementById("wpOk");o&&(o.hidden=false)}}var d=document.getElementById("wpDemo"),i=document.getElementById("wpInfo");d&&d.addEventListener("click",function(){{var o=i.hidden;i.hidden=!o;d.setAttribute("aria-expanded",o);if(o)i.scrollIntoView({{behavior:"smooth",block:"nearest"}})}});}})();</script>''' + foot()
+<script>(function(){{var q=new URLSearchParams(location.search),s=document.getElementById("wpPaket"),k=q.get("paket");if(k&&s&&s.querySelector('option[value="'+k+'"]'))s.value=k;if(q.get("gesendet")){{var o=document.getElementById("wpOk");o&&(o.hidden=false)}}var f=document.getElementById("wpForm"),ps=document.getElementById("wpPaket"),ad=document.getElementById("wpAd"),T=document.getElementById("wpT"),C=document.getElementById("wpCnt"),nx=document.getElementById("wpNext"),sb=document.getElementById("wpSub"),hn=document.getElementById("wpHint");function up(){{var b=ps.value==="beratung";ad.hidden=b;ad.querySelectorAll("[required]").forEach(function(x){{x.required=!b}});sb.textContent=b?"Beratung anfragen →":"Weiter zur Zahlung →";hn.textContent=b?"Unverbindlich. Wir melden uns innerhalb eines Werktags.":"Nach dem Absenden geht es direkt zur Zahlung. Monatlich kündbar. Wir prüfen Ihre Anzeige und schalten sie in der Regel am selben Werktag frei.";nx.value=b?location.origin+location.pathname+"?gesendet=1#anfrage":new URL("danke-arbeitgeber.html?paket="+ps.value,location.href).href}}ps.addEventListener("change",up);up();T&&T.addEventListener("input",function(){{C.textContent=T.value.length+"/160"}});var d=document.getElementById("wpDemo"),i=document.getElementById("wpInfo");d&&d.addEventListener("click",function(){{var o=i.hidden;i.hidden=!o;d.setAttribute("aria-expanded",o);if(o)i.scrollIntoView({{behavior:"smooth",block:"nearest"}})}});}})();</script>''' + foot()
 
 def pricing():
     p = CFG["preise"]; out = '<div class="pr">'
@@ -490,6 +495,7 @@ def preise_js():
     d = {k:{"name":v["name"],"preis":v["preis"]} for k,v in CFG["preise"].items()}
     if WERBUNG_AKTIV: d["werbung"] = {"name":CFG["werbung"]["name"],"preis":CFG["werbung"]["preis"]}
     if GRATIS_AKTIV: d["gratis"] = {"name":G["name"],"preis":"0"}
+    for k in WP.get("pakete", []): d["wp_"+k["key"]] = {"name":"Werbepartner „"+k["name"]+"“","preis":k["preis"]}
     return d
 
 
