@@ -3,7 +3,7 @@
 import json, os, shutil, html, datetime, hashlib
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
 OUT = os.environ.get("FJ_OUT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KEEP = ("fonts","_quelle","README.md","CNAME")  # bleibt beim Neubau erhalten (dazu alle Punkt-Dateien wie .git, .nojekyll)
+KEEP = ("fonts","_quelle","README.md","CNAME")  # bleibt beim Neubau erhalten (dazu alle Punkt-Dateien wie .git, .nojekyll, und die Google-Bestätigungsdatei google*.html)
 MEDIA = "https://cdn.jsdelivr.net/gh/kemalsaitks-pspersonalvermittlung/ps-media@main/"
 SITE = "https://www.fahrerjobs-direkt.de/"
 MAIL = "info@ps-personalvermittlung.de"
@@ -438,7 +438,7 @@ def visum_index():
 def build():
     if os.path.exists(OUT):
         for n in os.listdir(OUT):
-            if n not in KEEP and not n.startswith("."): (shutil.rmtree if os.path.isdir(f"{OUT}/{n}") else os.remove)(f"{OUT}/{n}")
+            if n not in KEEP and not n.startswith(".") and not (n.startswith("google") and n.endswith(".html")): (shutil.rmtree if os.path.isdir(f"{OUT}/{n}") else os.remove)(f"{OUT}/{n}")
     os.makedirs(f"{OUT}/stellen", exist_ok=True)
     for f in ("style.css","app.js"): shutil.copy(f"{SRC}/{f}", f"{OUT}/{f}")
     shutil.copytree(f"{SRC}/icons", f"{OUT}/icons")
