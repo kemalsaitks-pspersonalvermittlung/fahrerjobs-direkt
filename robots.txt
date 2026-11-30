@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /danke-fahrer.html
+Disallow: /danke-arbeitgeber.html
+Sitemap: https://www.fahrerjobs-direkt.de/sitemap.xml

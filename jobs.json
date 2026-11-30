@@ -1,0 +1,112 @@
+[
+ {
+  "id": "lkw-ce-mittelrhein",
+  "titel": "LKW-Fahrer CE (m/w/d)",
+  "kategorie": "lkw",
+  "ort": "Raum Mittelrhein / Rheingau",
+  "land": "DE",
+  "fuehrerschein": [
+   "CE",
+   "Code 95"
+  ],
+  "tour": "Fernverkehr",
+  "heimkehr": "Auf Anfrage",
+  "fahrzeug": "Sattelzug",
+  "anstellung": "Vollzeit, Festanstellung",
+  "lohn": "Im Gespräch",
+  "punkte": [
+   "CE + Code 95 + Fahrerkarte",
+   "Festanstellung mit Spesen",
+   "Mehrere Stellen frei"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": true,
+  "online_seit": "2026-11-29",
+  "online_bis": "2027-03-31",
+  "antwort48": true
+ },
+ {
+  "id": "zusteller-b-bundesweit",
+  "titel": "Zustellfahrer Klasse B (m/w/d)",
+  "kategorie": "zustellung",
+  "ort": "Bundesweit, mehrere Standorte",
+  "land": "DE",
+  "fuehrerschein": [
+   "B"
+  ],
+  "tour": "Nahverkehr",
+  "heimkehr": "Täglich",
+  "fahrzeug": "Transporter",
+  "anstellung": "Vollzeit, Festanstellung",
+  "lohn": "Im Gespräch",
+  "punkte": [
+   "Führerschein Klasse B",
+   "Paketzustellung für Lieferpartner im Amazon-Netzwerk",
+   "Mehrere Kunden"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": false,
+  "online_seit": "2026-11-29",
+  "online_bis": "2027-03-31",
+  "antwort48": true
+ },
+ {
+  "id": "busfahrer-d-schwaben",
+  "titel": "Busfahrer D/DE (m/w/d)",
+  "kategorie": "bus",
+  "ort": "Bayerisch-Schwaben",
+  "land": "DE",
+  "fuehrerschein": [
+   "D",
+   "Code 95"
+  ],
+  "tour": "Linienverkehr",
+  "heimkehr": "Täglich",
+  "fahrzeug": "Linienbus",
+  "anstellung": "Vollzeit, Festanstellung",
+  "lohn": "Im Gespräch",
+  "punkte": [
+   "Führerschein D + Code 95",
+   "Deutsch A2, besser B1",
+   "Hilfe bei Visum und Anerkennung"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": true,
+  "online_seit": "2026-11-29",
+  "online_bis": "2027-03-31",
+  "antwort48": true
+ },
+ {
+  "id": "lkw-ce-polen",
+  "titel": "LKW-Fahrer CE (m/w/d)",
+  "kategorie": "lkw",
+  "ort": "Polen",
+  "land": "PL",
+  "fuehrerschein": [
+   "CE",
+   "Code 95"
+  ],
+  "tour": "Fern- und Nahverkehr",
+  "heimkehr": "Auf Anfrage",
+  "fahrzeug": "Sattelzug",
+  "anstellung": "Vollzeit, Festanstellung",
+  "lohn": "Im Gespräch",
+  "punkte": [
+   "CE + Code 95",
+   "Für Transportunternehmen in Polen"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": false,
+  "online_seit": "2026-11-29",
+  "online_bis": "2027-03-31",
+  "antwort48": true
+ }
+]

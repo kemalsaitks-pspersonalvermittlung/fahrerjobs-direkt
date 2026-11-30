@@ -1,0 +1,49 @@
+{
+ "name": "Fahrerjobs direkt – Jobs nur für Fahrer",
+ "short_name": "Fahrerjobs",
+ "description": "LKW-, Bus- und Zustellfahrer-Jobs. Bewerben in 60 Sekunden.",
+ "lang": "de",
+ "start_url": "./index.html?app=1",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#090B0E",
+ "theme_color": "#090B0E",
+ "categories": [
+  "business",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Jobs ansehen",
+   "url": "./index.html#jobs"
+  },
+  {
+   "name": "Bewerben",
+   "url": "./index.html#bewerben"
+  },
+  {
+   "name": "Anzeige aufgeben",
+   "url": "./arbeitgeber.html#anzeige"
+  }
+ ]
+}
