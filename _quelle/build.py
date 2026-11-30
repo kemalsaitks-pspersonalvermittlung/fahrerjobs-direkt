@@ -263,7 +263,7 @@ def wp_ads(slot, p="", lang="de"):
     if ads: return [_wp_card(x, p) for x in ads]
     return ([_wp_house(p)] + ([ps_aktion_kachel(p)] if PA_AKTIV else [])) if lang == "de" else []
 def wp_one(slot, p="", n=0):
-    a = wp_ads(slot, p); return a[n % len(a)] if a else ""
+    a = [x for x in wp_ads(slot, p) if 'adx pool' not in x]; return a[n % len(a)] if a else ""
 
 def werben():
     pk = WP["pakete"]
