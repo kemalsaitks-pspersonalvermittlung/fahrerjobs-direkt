@@ -442,6 +442,33 @@ def visum_index():
 <div class="vg" style="margin-top:40px"><ol class="vsteps">{steps}</ol><aside><div class="vbox rv"><h3>{E(T["a45t"])}</h3><p>{E(T["a45"])}</p></div><div class="vbox rv"><h3>{E(T["wbt"])}</h3><p>{E(T["wb"])}</p></div><div class="vbox rv hl"><p style="margin:0 0 14px;font-weight:700">Arbeitgeber? Wir übernehmen Suche, Unterlagen und Begleitung bis zum Arbeitsbeginn.</p><a class="btn y" href="https://www.ps-personalvermittlung.de/" style="width:100%">PS Personalvermittlung →</a></div></aside></div>
 <p class="note" style="margin-top:34px">{E(T["disc"].replace("{stand}", VIS["stand"]))}</p><div class="note"><b>Quellen:</b><ul class="vsrc">{src}</ul></div></div></section></main>''' + foot("../")
 
+def _feed_desc(j):
+    html_ = f"<p>{E(j['titel'])} – {E(j['tour'])}, {E(j['ort'])}.</p><ul>" + "".join(f"<li>{E(x)}</li>" for x in j["punkte"]) + "</ul>"
+    html_ += f"<p>Führerschein: {E(', '.join(j['fuehrerschein']))}. Fahrzeug: {E(j['fahrzeug'])}. Heimkehr: {E(j['heimkehr'])}. Anstellung: {E(j.get('anstellung',''))}. Lohn: {E(j.get('lohn') or 'auf Anfrage')}.</p>"
+    html_ += "<p>Bewerben in 60 Sekunden – ohne Konto, in 6 Sprachen.</p>"
+    return html_
+
+def write_feeds():
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    feed = '<?xml version="1.0" encoding="utf-8"?><source><publisher>Fahrerjobs direkt</publisher><publisherurl>'+SITE+'</publisherurl><lastbuilddate>'+now+'</lastbuilddate>'
+    jb = '<?xml version="1.0" encoding="utf-8"?><jobs>'
+    for j in JOBS:
+        firma = "PS Personalvermittlung" if j["paket"]=="ps" else j["arbeitgeber"]
+        url = f"{SITE}stellen/{j['id']}.html"
+        d = _feed_desc(j)
+        logo = (j["logo"] if j.get("logo","").startswith("http") else SITE+j["logo"]) if j.get("logo") else SITE+"icons/icon-192.png"
+        feed += (f'<job><referencenumber><![CDATA[{j["id"]}]]></referencenumber><title><![CDATA[{j["titel"]}]]></title><company><![CDATA[{firma}]]></company>'
+                 f'<city><![CDATA[{j["ort"]}]]></city><state><![CDATA[{j["ort"]}]]></state><country><![CDATA[{j["land"]}]]></country>'
+                 f'<date>{j["online_seit"]}</date><dateposted><![CDATA[{j["online_seit"]}T00:00:00Z]]></dateposted><expirationdate><![CDATA[{j["online_bis"]}T23:59:00Z]]></expirationdate>'
+                 f'<url><![CDATA[{url}]]></url><description><![CDATA[{d}]]></description><jobtype><![CDATA[Full time]]></jobtype><category><![CDATA[Berufskraftfahrer]]></category>'
+                 f'<salary><![CDATA[{j.get("lohn") or ""}]]></salary><logo><![CDATA[{logo}]]></logo><isremote><![CDATA[no]]></isremote></job>')
+        dm = lambda x: datetime.date.fromisoformat(x).strftime("%d.%m.%Y")
+        jb += (f'<job id="{E(j["id"])}"><link><![CDATA[{url}]]></link><name><![CDATA[{j["titel"]}]]></name><region><![CDATA[{j["ort"]}]]></region>'
+               f'<salary><![CDATA[{j.get("lohn") or ""}]]></salary><description><![CDATA[{d}]]></description><company><![CDATA[{firma}]]></company>'
+               f'<pubdate>{dm(j["online_seit"])}</pubdate><updated>{dm(j["online_seit"])}</updated><expire>{dm(j["online_bis"])}</expire><jobtype>full-time</jobtype></job>')
+    open(f"{OUT}/jobs.xml","w",encoding="utf8").write(feed+"</source>")
+    open(f"{OUT}/jooble.xml","w",encoding="utf8").write(jb+"</jobs>")
+
 def build():
     if os.path.exists(OUT):
         for n in os.listdir(OUT):
@@ -474,10 +501,7 @@ def build():
     open(f"{OUT}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls)+"</urlset>")
     open(f"{OUT}/CNAME","w").write((os.environ.get("FJ_CNAME") or "www.fahrerjobs-direkt.de").strip()+"\n")
     open(f"{OUT}/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /danke-fahrer.html\nDisallow: /danke-arbeitgeber.html\nDisallow: /_quelle/\nSitemap: {SITE}sitemap.xml\n")
-    feed = '<?xml version="1.0" encoding="utf-8"?><source><publisher>Fahrerjobs direkt</publisher><publisherurl>'+SITE+'</publisherurl>'
-    for j in JOBS:
-        feed += f'<job><title><![CDATA[{j["titel"]}]]></title><date>{j["online_seit"]}</date><referencenumber>{j["id"]}</referencenumber><url>{SITE}stellen/{j["id"]}.html</url><company><![CDATA[{"PS Personalvermittlung" if j["paket"]=="ps" else j["arbeitgeber"]}]]></company><city><![CDATA[{j["ort"]}]]></city><country>{j["land"]}</country><description><![CDATA[{"; ".join(j["punkte"])}]]></description><jobtype>fulltime</jobtype><category>Berufskraftfahrer</category></job>'
-    open(f"{OUT}/jobs.xml","w",encoding="utf8").write(feed+"</source>")
+    write_feeds()
     print("ok", len(pages)+len(JOBS), "Seiten")
 
 if __name__ == "__main__": build()
