@@ -78,12 +78,15 @@ if(po){
   var p=(window.PREISE||{})[po.Paket.value]||{};
   po._subject.value="Neue Stellenanzeige (Fahrerjobs): "+(p.name||po.Paket.value)+" – "+po.Firma.value.trim();
   po._next.value=new URL("danke-arbeitgeber.html?paket="+po.Paket.value,location.href).href});
+ var sb=po.querySelector('button[type="submit"]'),sbt=sb&&sb.textContent;function gb(){if(sb)sb.textContent=po.Paket.value==="gratis"?"Gratis-Anzeige absenden →":sbt}
+ po.Paket.addEventListener("change",gb);gb();
 }
 
 /* Danke Arbeitgeber: Zahlung */
 var pb=$("#pbox");
 if(pb){var k=Q.get("paket")||"",P=(window.PREISE||{})[k],L=(window.PAY||{})[k];
- if(P&&L){pb.innerHTML='<a class="btn y" href="'+L+'">'+P.name+' jetzt bezahlen – '+P.preis+' € →</a>'}
+ if(k==="gratis"){var h=$("h1");h&&(h.innerHTML="Danke! <em>Gratis-Anzeige ist da.</em>");$("#pmsg").textContent="Ihre Gratis-Anzeige aus der Gründer-Aktion ist bei uns angekommen. Es fällt keine Zahlung an. Wir prüfen die Anzeige und schalten sie in der Regel am selben Werktag frei – den Link bekommen Sie per E-Mail. Sind alle Gratis-Plätze schon vergeben, melden wir uns vorher bei Ihnen."}
+ else if(P&&L){pb.innerHTML='<a class="btn y" href="'+L+'">'+P.name+' jetzt bezahlen – '+P.preis+' € →</a>'}
  else{$("#pmsg").textContent="Ihre Anzeige ist bei uns angekommen. Sie erhalten den Zahlungslink"+(P?" für das Paket „"+P.name+"“":"")+" in Kürze per E-Mail – die Freischaltung erfolgt nach Zahlungseingang."}}
 
 /* Kategorie-Videos, Zähler, Spotlight */

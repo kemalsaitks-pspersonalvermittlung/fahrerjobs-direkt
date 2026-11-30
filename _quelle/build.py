@@ -19,6 +19,12 @@ NEWS = sorted(json.load(open(f"{SRC}/news.json", encoding="utf8")), key=lambda n
 PARTNER = json.load(open(f"{SRC}/partner.json", encoding="utf8"))
 TODAY = datetime.date.today()
 WERBUNG_AKTIV = TODAY >= datetime.date.fromisoformat(CFG["werbung"]["start"])
+G = CFG.get("gratis", {})
+GRATIS_AKTIV = bool(G.get("aktiv")) and int(G.get("noch_frei", 0)) > 0 and TODAY <= datetime.date.fromisoformat(G.get("bis", "2000-01-01"))
+
+def gratis_box():
+    if not GRATIS_AKTIV: return ""
+    return f'<div class="rv" style="margin:26px 0 0;padding:22px 26px;border:2px solid var(--sig);border-radius:20px;background:linear-gradient(135deg,#221C0A,var(--panel));display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between"><div style="max-width:720px"><div class="eye" style="margin:0 0 6px">Gründer-Aktion · noch {G["noch_frei"]} von {G["plaetze"]} Plätzen frei</div><p style="margin:0;font-size:17px">{E(G["text"])}</p></div><a class="btn y" href="?paket=gratis#anzeige">Gratis inserieren →</a></div>'
 LANGS = ["de","en","pl","ro","sq","bs"]
 LNAME = {"de":"Deutsch","en":"English","pl":"Polski","ro":"Română","sq":"Shqip","bs":"BHS"}
 def up(h):
@@ -49,7 +55,7 @@ def head(title, desc, path="", extra=""):
     return f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{SITE}{path}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{MEDIA}lkw.jpg"><meta name="theme-color" content="#090B0E">
-<link rel="icon" href="data:image/svg+xml,{LOGO.replace('"',"'").replace('#','%23')}">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v={VER}"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fahrerjobs"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">{extra}</head><body>'''
 
 def nav(prefix=""):
@@ -214,11 +220,11 @@ def pricing():
 # ---------------- Arbeitgeberseite ----------------
 def arbeitgeber():
     p = CFG["preise"]
-    pk_opts = "".join(f'<option value="{k}">{p[k]["name"]} – {p[k]["preis"]} €{" / Monat" if k=="abo" else ""}</option>' for k in ("start","plus","premium","abo"))
+    pk_opts = (f'<option value="gratis">{E(G["name"])} – 0 € (noch {G["noch_frei"]} frei)</option>' if GRATIS_AKTIV else "") + "".join(f'<option value="{k}">{p[k]["name"]} – {p[k]["preis"]} €{" / Monat" if k=="abo" else ""}</option>' for k in ("start","plus","premium","abo"))
     if WERBUNG_AKTIV: pk_opts += f'<option value="werbung">{CFG["werbung"]["name"]} – {CFG["werbung"]["preis"]} € / Monat</option>'
     return head("Fahrer finden – Stellenanzeige aufgeben | Fahrerjobs direkt", "Stellenanzeige für LKW-, Bus- und Zustellfahrer aufgeben: nur Fahrer als Zielgruppe, mit Logo, Google for Jobs und Fahrer-Pool mit geprüften Blindprofilen.", "arbeitgeber.html") + nav() + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / Arbeitgeber</div><div class="eye">Für Arbeitgeber</div>
-<h1>Fahrer finden.<br><em>Ohne Umwege.</em></h1><p class="lead" style="margin-top:22px">Ihre Anzeige erreicht ausschließlich Berufskraftfahrer aus der EU und dem Westbalkan. Kein Streuverlust, keine Bürobewerber.</p></div></section>
+<h1>Fahrer finden.<br><em>Ohne Umwege.</em></h1><p class="lead" style="margin-top:22px">Ihre Anzeige erreicht ausschließlich Berufskraftfahrer aus der EU und dem Westbalkan. Kein Streuverlust, keine Bürobewerber.</p>{gratis_box()}</div></section>
 <section style="padding-top:20px"><div class="w"><div class="steps">
 <div class="rv"><h3>Anzeige ausfüllen</h3><p>Stellentitel, Ort, Führerschein, Tour – in 3 Minuten. Logo hochladen, fertig.</p></div>
 <div class="rv"><h3>Bezahlen</h3><p>Sofort per Kreditkarte, Apple Pay oder Klarna – oder per Überweisung nach Rechnung.</p></div>
@@ -242,7 +248,7 @@ def arbeitgeber():
 <div class="rv"><span class="n">ID</span><h3>Geprüfte Profile</h3><p>Im Fahrer-Pool tragen Profile das Siegel „Geprüft“, wenn wir Führerschein und Fahrerkarte im Original kontrolliert haben.</p></div>
 </div></div></section>
 <section id="preise" style="padding-top:0"><div class="w"><div class="eye rv">Preise</div><h2 class="rv">Gründungs-<em>angebot.</em></h2>
-<p class="lead rv" style="margin-top:18px">{E(CFG["angebotstext"])}</p>{pricing()}</div></section>
+<p class="lead rv" style="margin-top:18px">{E(CFG["angebotstext"])}</p>{gratis_box()}{pricing()}</div></section>
 <section id="anzeige" style="background:var(--asph)"><div class="w ap">
 <div><div class="eye rv">Anzeige aufgeben</div><h2 class="rv" style="font-size:clamp(36px,4.6vw,64px)">In 3 Minuten <em>online.</em></h2>
 <p class="lead rv" style="margin-top:18px">Nach dem Absenden kommen Sie direkt zur Zahlung. Danach prüfen wir die Anzeige und schalten sie frei – in der Regel am selben Werktag.</p>
@@ -368,6 +374,7 @@ def newspage():
 def preise_js():
     d = {k:{"name":v["name"],"preis":v["preis"]} for k,v in CFG["preise"].items()}
     if WERBUNG_AKTIV: d["werbung"] = {"name":CFG["werbung"]["name"],"preis":CFG["werbung"]["preis"]}
+    if GRATIS_AKTIV: d["gratis"] = {"name":G["name"],"preis":"0"}
     return d
 
 
@@ -441,7 +448,7 @@ def build():
             if n not in KEEP and not n.startswith(".") and not (n.startswith("google") and n.endswith(".html")): (shutil.rmtree if os.path.isdir(f"{OUT}/{n}") else os.remove)(f"{OUT}/{n}")
     os.makedirs(f"{OUT}/stellen", exist_ok=True)
     for f in ("style.css","app.js"): shutil.copy(f"{SRC}/{f}", f"{OUT}/{f}")
-    shutil.copytree(f"{SRC}/icons", f"{OUT}/icons")
+    shutil.copytree(f"{SRC}/icons", f"{OUT}/icons"); shutil.copy(f"{SRC}/icons/favicon.ico", f"{OUT}/favicon.ico"); open(f"{OUT}/favicon.svg","w").write(LOGO.replace(' aria-hidden="true"',' xmlns="http://www.w3.org/2000/svg"'))
     if os.path.isdir(f"{SRC}/logos"): shutil.copytree(f"{SRC}/logos", f"{OUT}/logos")
     import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import social
