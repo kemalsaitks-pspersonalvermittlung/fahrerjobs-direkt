@@ -3,7 +3,7 @@
 import json, os, shutil, html, datetime, hashlib
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
 OUT = os.environ.get("FJ_OUT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KEEP = ("fonts","_quelle","README.md","CNAME")  # bleibt beim Neubau erhalten (dazu alle Punkt-Dateien wie .git, .nojekyll, und die Google-Bestätigungsdatei google*.html)
+KEEP = ("fonts","_quelle","marketing","README.md","CNAME")  # bleibt beim Neubau erhalten (dazu alle Punkt-Dateien wie .git, .nojekyll, und die Google-Bestätigungsdatei google*.html)
 MEDIA = "https://cdn.jsdelivr.net/gh/kemalsaitks-pspersonalvermittlung/ps-media@main/"
 SITE = "https://www.fahrerjobs-direkt.de/"
 MAIL = "info@ps-personalvermittlung.de"
