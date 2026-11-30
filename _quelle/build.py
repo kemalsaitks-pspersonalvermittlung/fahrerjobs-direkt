@@ -267,7 +267,7 @@ def werben():
 <div class="rv"><span class="n">02</span><h3>6 Sprachen</h3><p>Premium-Partner erscheinen auch auf den Seiten für Polen, Rumänien, Albanien, Bosnien und für englischsprachige Fahrer.</p></div>
 <div class="rv"><span class="n">03</span><h3>Seriös statt laut</h3><p>Höchstens 3 Partner pro Fläche, keine Pop-ups, keine Bannerflut. So wird Ihre Anzeige gesehen – und nicht weggeklickt.</p></div></div></div></section>
 <section id="preise" style="padding-top:0"><div class="w"><div class="eye rv">Preise</div><h2 class="rv">Gründungs-<em>preise.</em></h2>
-<p class="lead rv" style="margin-top:18px">Das Portal ist neu – deshalb starten Werbepartner zu Gründungspreisen, die für die gesamte Laufzeit gelten. Monatlich kündbar, ohne Mindestlaufzeit.</p>
+<p class="lead rv" style="margin-top:18px">Das Portal ist neu – deshalb gelten für Werbepartner Gründungspreise bei Buchung bis 31.03.2027. Monatlich kündbar, ohne Mindestlaufzeit.</p>
 <div class="pr" style="grid-template-columns:repeat(2,1fr)">{cards}</div><p class="vat rv">{E(CFG["preishinweis"])}</p></div></section>
 <section style="padding-top:0"><div class="w"><div class="eye rv">Unsere Regeln</div><h2 class="rv">Werbung, die Fahrer <em>nicht nervt.</em></h2>
 <ul class="rv" style="margin-top:22px;font-size:18px;line-height:1.7">{"".join(f"<li>{E(r)}</li>" for r in WP["regeln"])}</ul></div></section>
