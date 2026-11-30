@@ -1,0 +1,88 @@
+{
+ "angebotstext": "Zum Start gelten Gründungspreise für alle Buchungen bis 31.03.2027 – bis zu 50 % unter dem regulären Preis.",
+ "preishinweis": "Gründungspreise für Buchungen bis 31.03.2027. Nur für Unternehmen. Bis 31.12.2026 wird gemäß § 19 UStG keine Umsatzsteuer berechnet; ab 01.01.2027 zzgl. gesetzlicher Umsatzsteuer.",
+ "preise": {
+  "start": {
+   "name": "Start",
+   "kurz": "Die Anzeige für eine einzelne Stelle.",
+   "preis": "79",
+   "regulaer": "149",
+   "features": [
+    "30 Tage online",
+    "Fahrer-Fakten: Führerschein, Tour, Heimkehr",
+    "Bei Google for Jobs",
+    "Bewerbungen direkt per E-Mail",
+    "-Firmenlogo",
+    "-Top-Platzierung"
+   ]
+  },
+  "plus": {
+   "name": "Plus",
+   "kurz": "Mehr Sichtbarkeit, mehr Fahrer.",
+   "preis": "149",
+   "regulaer": "299",
+   "features": [
+    "60 Tage online",
+    "Firmenlogo",
+    "7 Tage Top-Job ganz oben",
+    "Google for Jobs + Jobbörse der Arbeitsagentur",
+    "Geteilt auf LinkedIn und in Fahrer-Gruppen"
+   ]
+  },
+  "premium": {
+   "name": "Premium",
+   "kurz": "Für dringende und mehrere Stellen.",
+   "preis": "249",
+   "regulaer": "499",
+   "features": [
+    "90 Tage online",
+    "Firmenlogo",
+    "30 Tage Top-Job ganz oben",
+    "Alle Kanäle aus Plus",
+    "KI-Matching: 5 passende Fahrerprofile per E-Mail",
+    "Persönlicher Ansprechpartner"
+   ]
+  },
+  "abo": {
+   "name": "Fahrer-Pool",
+   "kurz": "Zugriff auf geprüfte, anonymisierte Profile von Fahrern aus der EU und dem Westbalkan – bevor sie woanders unterschreiben. Stellen Sie ein, zahlen Sie das reduzierte Pool-Honorar.",
+   "preis": "149",
+   "regulaer": "249",
+   "features": [
+    "Alle Blindprofile: Führerschein, Erfahrung, Sprachen, Region",
+    "Neue Profile jede Woche",
+    "Kontakt nach Zustimmung des Fahrers",
+    "Bei Einstellung: Pool-Honorar 1.990 € statt regulär 4.900 €",
+    "Monatlich kündbar"
+   ]
+  }
+ },
+ "zahlungslinks": {
+  "start": "https://buy.stripe.com/5kQbJ11hO0XlfzK5ib33W00",
+  "plus": "https://buy.stripe.com/14AbJ15y46hFfzK11V33W01",
+  "premium": "https://buy.stripe.com/eVq8wPe4A6hF2MY3a333W02",
+  "abo": "https://buy.stripe.com/28E9AT3pW5dBcny3a333W03"
+ },
+ "werbung": {
+  "start": "2027-01-01",
+  "name": "Arbeitgeber-Spotlight",
+  "preis": "199",
+  "regulaer": "349",
+  "kurz": "Ihr Unternehmen als Top-Arbeitgeber auf der Startseite und in der App – mit Logo, Bild und Link.",
+  "features": [
+   "Logo, Bild und Kurztext auf der Startseite",
+   "Sichtbar in der App und auf allen Sprachseiten",
+   "Höchstens 3 Arbeitgeber gleichzeitig – keine Bannerflut",
+   "Link zu Ihren Stellen oder Ihrer Karriereseite",
+   "Monatlich kündbar"
+  ]
+ },
+ "whatsapp_kanal": {
+  "de": "",
+  "en": "",
+  "pl": "",
+  "ro": "",
+  "sq": "",
+  "bs": ""
+ }
+}

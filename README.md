@@ -1,6 +1,9 @@
 # Fahrerjobs direkt
 
-Live: https://www.fahrerjobs-direkt.de/
+Live: https://www.fahrerjobs-direkt.de/ (GitHub Pages, Branch main, Root)
 
-Generierte Website. Quelle und Build: ps-media/fahrerjobs/_quelle/build.py
-(`FJ_OUT=<dieses Repo> FJ_CNAME=www.fahrerjobs-direkt.de python3 build.py` – in einen leeren Zwischenordner bauen, sonst löscht build.py .git).
+- Quellen: `_quelle/` (build.py, social.py, src/jobs.json, src/config.json, src/news.json, src/logos/ …)
+- Bauen: `cd _quelle && python3 build.py` → schreibt die fertige Seite ins Repo-Root (inkl. CNAME).
+  Erhalten bleiben: `_quelle/`, `fonts/`, `README.md`, `CNAME` und alle Punkt-Dateien.
+- Medien (Videos/Bilder) kommen weiter per jsDelivr aus dem Repo ps-media.
+- Keine Kundendaten ins Repo – das Repo ist öffentlich.

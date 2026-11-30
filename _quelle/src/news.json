@@ -1,0 +1,72 @@
+[
+ {
+  "id": "oesterreich-maut-2027",
+  "datum": "2026-11-27",
+  "tag": "Maut",
+  "fuer": "beide",
+  "titel": "Österreich: Lkw-Maut steigt 2027 je nach Fahrzeugklasse um 3,0 bis 3,6 Prozent",
+  "text": "Die österreichische Regierung hat die Mautverordnung für 2027 veröffentlicht: Die Anteile für Infrastruktur und CO2 werden um 3,6 Prozent angehoben, der Anteil für Luftschadstoffe und Lärm bleibt unverändert. Für einen Euro-VI-Sattelzug der CO2-Klasse 1 ergeben sich laut Berechnung der Wirtschaftskammer rund 59,27 Cent je Kilometer ohne Umsatzsteuer.",
+  "quelle": "Salzburger Nachrichten / APA",
+  "url": "https://www.sn.at/wirtschaft/oesterreich/lkw-maut-steigt-2027-um-3-bis-36-prozent-art-686468"
+ },
+ {
+  "id": "fahrlehrerreform-bus-2026",
+  "datum": "2026-11-24",
+  "tag": "Führerschein",
+  "fuer": "beide",
+  "titel": "Fahrlehrerreform beschlossen – Erleichterungen beim Busführerschein werden geprüft",
+  "text": "Nach dem Bundestag hat am 20. November 2026 auch der Bundesrat der Reform des Fahrlehrerrechts zugestimmt. In einer Entschließung bittet er die Bundesregierung zu prüfen, ob Theorie aus vorhandenen Klassen, etwa C/CE beim Umstieg auf D/DE, angerechnet werden kann – das ist bislang nur ein Prüfauftrag, noch keine geltende Regel.",
+  "quelle": "Busmagazin",
+  "url": "https://www.busmagazin.de/busfuehrerschein-was-die-reform-fuer-die-fahrergewinnung-bringt/"
+ },
+ {
+  "id": "bkf-symposium-2026",
+  "datum": "2026-11-13",
+  "tag": "Ausbildung",
+  "fuer": "beide",
+  "titel": "Berufskraftfahrer-Ausbildung im Umbruch",
+  "text": "Auf dem Symposium Fahrschule & Berufskraftfahrer 2026 ging es um neue Prüfungsregeln, Fahrerassistenzsysteme und darum, wie die Ausbildung dem Fahrermangel begegnen kann.",
+  "quelle": "VerkehrsRundschau",
+  "url": "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/bkf-ausbildung-im-wandel-neue-anforderungen-und-herausforderungen-3935045"
+ },
+ {
+  "id": "westbalkan-kontingent-2027",
+  "datum": "2026-11-04",
+  "tag": "Recht",
+  "fuer": "beide",
+  "titel": "Westbalkanregelung: Kontingent wird ab 2027 halbiert – Berufskraftfahrer haben einen eigenen Weg",
+  "text": "Die Bundesregierung senkt das jährliche Kontingent der Westbalkanregelung ab 1. Januar 2027 von 50.000 auf 25.000 Zustimmungen. Für Berufskraftfahrer gibt es mit § 24a der Beschäftigungsverordnung einen eigenen Zugang, der nicht an dieses Kontingent gebunden ist – Einzelfall bitte immer prüfen.",
+  "quelle": "Bundesagentur für Arbeit",
+  "url": "https://www.arbeitsagentur.de/presse/2026-40-hohe-arbeitsmarktintegration-bei-westbalkan-regelung-ba-plaediert-fuer-unveraendertes-kontingent"
+ },
+ {
+  "id": "daenemark-maut-2027",
+  "datum": "2026-09-18",
+  "tag": "Maut",
+  "fuer": "beide",
+  "titel": "Dänemark: Maut gilt ab Januar 2027 schon ab 3,5 Tonnen",
+  "text": "Dänemark will seine streckenabhängige Maut ab 5. Januar 2027 auf Güterfahrzeuge ab 3.501 kg ausweiten. Der Entwurf ist noch nicht endgültig beschlossen; betroffen sind auch ausländische Transportunternehmen.",
+  "quelle": "trans.info",
+  "url": "https://trans.info/de/daenemark-maut-fuer-leichte-lkw-ab-2027-506410"
+ },
+ {
+  "id": "bkrfqv-2026",
+  "datum": "2026-08-18",
+  "tag": "Recht",
+  "fuer": "fahrer",
+  "titel": "Neue Regeln für die Berufskraftfahrer-Qualifikation in Kraft",
+  "text": "Seit 18. August 2026 gilt die geänderte Berufskraftfahrerqualifikationsverordnung. Prüfungen sind künftig auch in weiteren Sprachen möglich – darunter Albanisch.",
+  "quelle": "DIHK",
+  "url": "https://www.dihk.de/de/serviceportal/qualifizierung/neue-regeln-bei-der-berufskraftfahrerqualifikation--185706"
+ },
+ {
+  "id": "sehtest-optiker-2026",
+  "datum": "2026-08-18",
+  "tag": "Führerschein",
+  "fuer": "fahrer",
+  "titel": "Sehtest für Klasse C und CE jetzt auch beim Augenoptiker",
+  "text": "Qualifizierte Augenoptikbetriebe dürfen seit 18. August 2026 die vorgeschriebene Untersuchung des Sehvermögens für die Klassen C, C1, CE und C1E durchführen und bescheinigen.",
+  "quelle": "transport-online.de",
+  "url": "https://transport-online.de/themen/berufskraftfahrer.html"
+ }
+]

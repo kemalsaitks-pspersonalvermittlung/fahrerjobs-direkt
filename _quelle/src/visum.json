@@ -1,0 +1,50 @@
+{
+ "stand": "29.11.2026",
+ "laender": [
+  {"slug":"albanien","de":"Albanien","lang":"sq","name":"Shqipëri","aus":"nga Shqipëria","stadt":"Tirana","stadt_loc":"Tiranë","fs":"frei","extra":"al"},
+  {"slug":"kosovo","de":"Kosovo","lang":"sq","name":"Kosovë","aus":"nga Kosova","stadt":"Pristina","stadt_loc":"Prishtinë","fs":"frei","extra":"xk"},
+  {"slug":"bosnien-herzegowina","de":"Bosnien und Herzegowina","lang":"bs","name":"Bosna i Hercegovina","aus":"iz Bosne i Hercegovine","stadt":"Sarajevo","stadt_loc":"Sarajevu","fs":"neu","extra":""},
+  {"slug":"serbien","de":"Serbien","lang":"bs","name":"Srbija","aus":"iz Srbije","stadt":"Belgrad","stadt_loc":"Beogradu","fs":"frei","extra":""},
+  {"slug":"montenegro","de":"Montenegro","lang":"bs","name":"Crna Gora","aus":"iz Crne Gore","stadt":"Podgorica","stadt_loc":"Podgorici","fs":"frei","extra":""},
+  {"slug":"nordmazedonien","de":"Nordmazedonien","lang":"en","name":"North Macedonia","aus":"from North Macedonia","stadt":"Skopje","stadt_loc":"Skopje","fs":"frei","extra":""}
+ ],
+ "quellen": [
+  ["Make it in Germany – Berufskraftfahrer","https://www.make-it-in-germany.com/de/visum-aufenthalt/arten/weitere/berufskraftfahrer"],
+  ["§ 24a Beschäftigungsverordnung","https://www.gesetze-im-internet.de/beschv_2013/__24a.html"],
+  ["Anlage 11 Fahrerlaubnis-Verordnung","https://www.gesetze-im-internet.de/fev_2010/anlage_11.html"],
+  ["Bundesagentur für Arbeit – Westbalkanregelung","https://www.arbeitsagentur.de/en/node/9178"]
+ ],
+ "t": {
+  "de": {"title":"Visum-Lotse für Berufskraftfahrer aus {land}","intro":"In 6 Schritten vom Führerschein in {land} zum festen Job als LKW- oder Busfahrer in Deutschland.","step":"Schritt",
+   "s":[["Job finden","Bewirb dich in 60 Sekunden. Wir suchen den passenden Arbeitgeber – für dich kostenlos."],["Arbeitsvertrag","Der Arbeitgeber gibt dir einen Arbeitsvertrag oder ein verbindliches Arbeitsplatzangebot."],["Zustimmung der Arbeitsagentur","Für Berufskraftfahrer gibt es einen eigenen Weg (§ 24a Beschäftigungsverordnung). Der Arbeitgeber kann die Zustimmung der Bundesagentur für Arbeit vorab beantragen."],["Visum","Den Visumantrag stellst du bei der Deutschen Botschaft in {stadt}."],["Führerschein in Deutschland","{fs}"],["Code 95","Ohne EU-Berufskraftfahrerqualifikation brauchst du die beschleunigte Grundqualifikation (Code 95). Seit 18.08.2026 ist die Prüfung auch in Fremdsprachen möglich{sq}."]],
+   "frei":"Dein Führerschein aus {land} kann in Deutschland für die Klassen C, CE, D und DE ohne neue Prüfung umgeschrieben werden (Anlage 11 Fahrerlaubnis-Verordnung). Den Antrag stellst du nach der Anmeldung deines Wohnsitzes bei der Führerscheinstelle.",
+   "neu":"Aus Bosnien und Herzegowina werden nur die Klassen A1, A und B ohne Prüfung umgeschrieben. Die Klassen C, CE, D und DE musst du in Deutschland neu erwerben. Das geht mit Arbeitsvertrag: Der Arbeitgeber verpflichtet dich zur Ausbildung, die Arbeitsagentur stimmt dafür zu (§ 24a Abs. 2).",
+   "al":" Führerscheine, die vor dem 24.01.2017 ausgestellt wurden, brauchen eine Bestätigung der albanischen Behörde über das Kraftfahrt-Bundesamt.","xk":" Führerscheine, die vor dem 01.03.2018 ausgestellt wurden, brauchen eine Bestätigung der kosovarischen Behörde über das Kraftfahrt-Bundesamt.","sqlang":", darunter Albanisch",
+   "a45t":"Ab 45 Jahren","a45":"Wer bei Arbeitsbeginn 45 oder älter ist, braucht ein Bruttogehalt von mindestens 55.770 € im Jahr (Wert 2026, ändert sich jährlich) oder einen Nachweis über eine angemessene Altersversorgung.",
+   "wbt":"Westbalkanregelung","wb":"Daneben gibt es die Westbalkanregelung. Ihr Kontingent wird ab 1. Januar 2027 auf 25.000 Zustimmungen pro Jahr halbiert. § 24a für Berufskraftfahrer ist an dieses Kontingent nicht gebunden.",
+   "disc":"Allgemeine Information ohne Gewähr, keine Rechtsberatung. Maßgeblich sind Botschaft, Bundesagentur für Arbeit und Führerscheinstelle. Stand: {stand}.","cta":"Jetzt bewerben","src":"Quellen","help":"Wir begleiten dich bei jedem Schritt – kostenlos."},
+  "sq": {"title":"Udhëzues për vizën për shoferë profesionistë {aus}","intro":"Në 6 hapa nga patenta jote te një punë e përhershme si shofer kamioni ose autobusi në Gjermani.","step":"Hapi",
+   "s":[["Gjej punë","Apliko në 60 sekonda. Ne gjejmë punëdhënësin e duhur – për ty falas."],["Kontrata e punës","Punëdhënësi të jep një kontratë pune ose një ofertë pune të detyrueshme."],["Miratimi i Agjencisë së Punës","Për shoferët profesionistë ka një rrugë të veçantë (§ 24a i Rregullores për Punësimin). Punëdhënësi mund ta kërkojë paraprakisht miratimin e Agjencisë Federale të Punës."],["Viza","Aplikimin për vizë e bën në Ambasadën Gjermane në {stadt}."],["Patenta në Gjermani","{fs}"],["Kodi 95","Nëse nuk ke kualifikimin profesional të BE-së, të duhet kualifikimi bazë i përshpejtuar (Kodi 95). Që nga 18.08.2026 provimi mund të jepet edhe në gjuhë të huaja{sq}."]],
+   "frei":"Patenta jote {aus} mund të këmbehet në Gjermani për kategoritë C, CE, D dhe DE pa provim të ri (Shtojca 11 e Rregullores për Patentat). Kërkesën e bën në zyrën e patentave, pasi të regjistrosh vendbanimin.",
+   "neu":"",
+   "al":" Për patentat e lëshuara para 24.01.2017 duhet një konfirmim nga autoriteti shqiptar përmes Zyrës Federale të Automjeteve (KBA).","xk":" Për patentat e lëshuara para 01.03.2018 duhet një konfirmim nga autoriteti i Kosovës përmes Zyrës Federale të Automjeteve (KBA).","sqlang":", mes tyre edhe në shqip",
+   "a45t":"Nga 45 vjeç","a45":"Nëse në fillim të punës je 45 vjeç ose më shumë, të duhet një pagë bruto prej të paktën 55.770 € në vit (vlera për 2026, ndryshon çdo vit) ose dëshmi për një sigurim të përshtatshëm pleqërie.",
+   "wbt":"Rregullorja për Ballkanin Perëndimor","wb":"Përveç kësaj ekziston Rregullorja për Ballkanin Perëndimor. Nga 1 janari 2027 kuota e saj përgjysmohet në 25.000 miratime në vit. § 24a për shoferët nuk varet nga kjo kuotë.",
+   "disc":"Informacion i përgjithshëm pa garanci, jo këshillë ligjore. Vendimtare janë ambasada, Agjencia Federale e Punës dhe zyra e patentave. Gjendja: {stand}.","cta":"Apliko tani","src":"Burimet","help":"Të shoqërojmë në çdo hap – falas."},
+  "bs": {"title":"Vodič za vizu za profesionalne vozače {aus}","intro":"U 6 koraka od vozačke dozvole do stalnog posla vozača kamiona ili autobusa u Njemačkoj.","step":"Korak",
+   "s":[["Pronađi posao","Prijavi se za 60 sekundi. Mi tražimo pravog poslodavca – za tebe besplatno."],["Ugovor o radu","Poslodavac ti daje ugovor o radu ili obavezujuću ponudu za posao."],["Saglasnost Agencije za rad","Za profesionalne vozače postoji poseban put (§ 24a Uredbe o zapošljavanju). Poslodavac može unaprijed zatražiti saglasnost Savezne agencije za rad."],["Viza","Zahtjev za vizu podnosiš u Ambasadi Njemačke u {stadt}."],["Vozačka dozvola u Njemačkoj","{fs}"],["Kod 95","Ako nemaš EU kvalifikaciju profesionalnog vozača, potrebna ti je ubrzana osnovna kvalifikacija (Kod 95). Od 18.08.2026. ispit se može polagati i na stranim jezicima{sq}."]],
+   "frei":"Tvoja vozačka dozvola {aus} može se u Njemačkoj zamijeniti za kategorije C, CE, D i DE bez novog ispita (Prilog 11 Uredbe o vozačkim dozvolama). Zahtjev podnosiš u službi za vozačke dozvole nakon prijave prebivališta.",
+   "neu":"Iz Bosne i Hercegovine bez ispita se zamjenjuju samo kategorije A1, A i B. Kategorije C, CE, D i DE moraš ponovo položiti u Njemačkoj. To je moguće uz ugovor o radu: poslodavac te obavezuje na obuku, a Agencija za rad daje saglasnost za to (§ 24a stav 2).",
+   "al":"","xk":"","sqlang":"",
+   "a45t":"Od 45 godina","a45":"Ako na početku rada imaš 45 ili više godina, potrebna ti je bruto plata od najmanje 55.770 € godišnje (vrijednost za 2026., mijenja se svake godine) ili dokaz o odgovarajućem penzijskom osiguranju.",
+   "wbt":"Regulativa za Zapadni Balkan","wb":"Pored toga postoji Regulativa za Zapadni Balkan. Od 1. januara 2027. njena kvota se smanjuje na 25.000 saglasnosti godišnje. § 24a za vozače ne zavisi od te kvote.",
+   "disc":"Opšte informacije bez garancije, nisu pravni savjet. Mjerodavni su ambasada, Savezna agencija za rad i služba za vozačke dozvole. Stanje: {stand}.","cta":"Prijavi se sada","src":"Izvori","help":"Pratimo te u svakom koraku – besplatno."},
+  "en": {"title":"Visa guide for professional drivers {aus}","intro":"In 6 steps from your driving licence to a permanent job as a truck or bus driver in Germany.","step":"Step",
+   "s":[["Find a job","Apply in 60 seconds. We find the right employer – free for you."],["Employment contract","The employer gives you an employment contract or a binding job offer."],["Approval by the employment agency","Professional drivers have their own route (Section 24a of the German Employment Ordinance). The employer can apply for the Federal Employment Agency's approval in advance."],["Visa","You apply for the visa at the German Embassy in {stadt}."],["Licence in Germany","{fs}"],["Code 95","Without an EU driver qualification you need the accelerated initial qualification (Code 95). Since 18 August 2026 the exam can also be taken in foreign languages{sq}."]],
+   "frei":"Your licence {aus} can be exchanged in Germany for categories C, CE, D and DE without a new test (Annex 11 of the German Driving Licence Ordinance). You apply at the driving licence office after registering your address.",
+   "neu":"","al":"","xk":"","sqlang":"",
+   "a45t":"Aged 45 or over","a45":"If you are 45 or older when you start work, you need a gross salary of at least €55,770 a year (2026 figure, changes every year) or proof of adequate pension provision.",
+   "wbt":"Western Balkans Regulation","wb":"There is also the Western Balkans Regulation. From 1 January 2027 its quota is halved to 25,000 approvals a year. Section 24a for drivers is not tied to this quota.",
+   "disc":"General information without guarantee, not legal advice. The embassy, the Federal Employment Agency and the driving licence office have the final say. As of {stand}.","cta":"Apply now","src":"Sources","help":"We support you at every step – free of charge."}
+ }
+}
