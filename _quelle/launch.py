@@ -115,7 +115,48 @@ def fb_titel(out, w=1640, h=624):
     d.text((x0, y), "fahrerjobs-direkt.de", font=font("DMSans-ExtraBold.ttf", 40), fill=SIG)
     p = os.path.join(out, "facebook-titelbild-1640x624.png"); im.save(p, optimize=True); return p
 
+def gratis_quer(out, w=1200, h=627):
+    im = base(w, h); d = ImageDraw.Draw(im)
+    road(d, w-40, 150, 5, 92, .9)
+    logo(d, 56, 46, .8)
+    d.text((58, 140), "GRÜNDER-AKTION · NUR FÜR UNTERNEHMEN", font=font("DMSans-ExtraBold.ttf", 22), fill=SIG)
+    ft = font("Anton-Regular.ttf", 86); y = 176
+    for ln, c in (("10 PLÄTZE. 0 EURO.", TXT), ("IHRE ERSTE FAHRER-ANZEIGE.", SIG)):
+        d.text((54, y), ln, font=ft, fill=c); y += 98
+    y += 32
+    chips(d, 58, y, ["30 Tage online", "Ohne Zahlung", "Ohne Abo", "In 3 Minuten"], font("DMSans-ExtraBold.ttf", 24), 1000, h=52, pad=20)
+    d.rounded_rectangle((58, h-104, 520, h-40), 32, fill=SIG)
+    d.text((86, h-92), "Jetzt gratis inserieren →", font=font("DMSans-ExtraBold.ttf", 29), fill=INK)
+    d.text((548, h-94), "fahrerjobs-direkt.de/arbeitgeber", font=font("DMSans-Medium.ttf", 26), fill=TXT)
+    d.text((550, h-60), "Eine Gratis-Anzeige pro Unternehmen · Buchung bis 31.03.2027", font=font("DMSans-Medium.ttf", 18), fill=MUTE)
+    p = os.path.join(out, "gruender-aktion-1200x627.png"); im.save(p, optimize=True); return p
+
+def gratis_hoch(out, w=1080, h=1350):
+    im = base(w, h); d = ImageDraw.Draw(im)
+    road(d, w-40, int(h*.22), 7, 92)
+    logo(d, 70, 66)
+    d.text((70, 200), "GRÜNDER-AKTION · NUR FÜR UNTERNEHMEN", font=font("DMSans-ExtraBold.ttf", 30), fill=SIG)
+    ft = font("Anton-Regular.ttf", 150); y = 250
+    for ln, c in (("10 PLÄTZE.", TXT), ("0 EURO.", SIG)):
+        d.text((64, y), ln, font=ft, fill=c); y += 166
+    y += 46
+    for ln in wrap(d, "Die ersten 10 Unternehmen inserieren ihre erste Fahrer-Stelle gratis.", font("DMSans-Medium.ttf", 40), 900):
+        d.text((70, y), ln, font=font("DMSans-Medium.ttf", 40), fill=TXT); y += 54
+    y += 34
+    facts = [("LAUFZEIT", "30 Tage online"), ("KOSTEN", "0 € · ohne Abo"), ("AUFWAND", "3 Minuten"), ("ZIELGRUPPE", "Nur Fahrer, 6 Sprachen")]
+    cw = 455
+    for i, (k, v) in enumerate(facts):
+        x = 70 + (i % 2)*(cw+20); yy = y + (i//2)*128
+        d.rounded_rectangle((x, yy, x+cw, yy+112), 18, fill=PANEL)
+        d.text((x+24, yy+18), k, font=font("DMSans-ExtraBold.ttf", 20), fill=MUTE)
+        d.text((x+24, yy+52), v, font=font("DMSans-ExtraBold.ttf", 31), fill=TXT)
+    d.text((70, h-200), "Eine Gratis-Anzeige pro Unternehmen · Buchung bis 31.03.2027", font=font("DMSans-Medium.ttf", 24), fill=MUTE)
+    d.rounded_rectangle((70, h-150, 640, h-70), 40, fill=SIG)
+    d.text((104, h-132), "Jetzt gratis inserieren →", font=font("DMSans-ExtraBold.ttf", 34), fill=INK)
+    d.text((670, h-128), "fahrerjobs-direkt.de", font=font("DMSans-Medium.ttf", 30), fill=TXT)
+    p = os.path.join(out, "gruender-aktion-1080x1350.png"); im.save(p, optimize=True); return p
+
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "marketing")
     os.makedirs(out, exist_ok=True)
-    for f in (fahrer, fahrer_quadrat, arbeitgeber, fb_profil, fb_titel): print(f(out))
+    for f in (fahrer, fahrer_quadrat, arbeitgeber, fb_profil, fb_titel, gratis_quer, gratis_hoch): print(f(out))
