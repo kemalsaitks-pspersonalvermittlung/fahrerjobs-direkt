@@ -25,6 +25,19 @@ WERBUNG_AKTIV = TODAY >= datetime.date.fromisoformat(CFG["werbung"]["start"])
 G = CFG.get("gratis", {})
 GRATIS_AKTIV = bool(G.get("aktiv")) and int(G.get("noch_frei", 0)) > 0 and TODAY <= datetime.date.fromisoformat(G.get("bis", "2000-01-01"))
 
+PA = CFG.get("ps_aktion", {})
+PA_AKTIV = bool(PA.get("aktiv")) and TODAY <= datetime.date.fromisoformat(PA.get("bis", "2000-01-01"))
+def _pa_link(p=""):
+    l = PA["link"]; return l if l.startswith("http") else p + l
+def ps_aktion(p=""):
+    if not PA_AKTIV: return ""
+    pz = "".join(f'<div{" class=\'st\'" if (x[2] if len(x)>2 else "") else ""}><small>{E(x[0])}</small><b>{E(x[1])}</b></div>' for x in PA["preise"])
+    return f'''<div class="psa rv"><div class="psa-l"><div class="eye" style="margin:0 0 10px">{E(PA["eye"])}</div><h3>{E(PA["titel"])}</h3><p>{E(PA["text"])}</p></div>
+<div class="psa-r"><div class="psa-p">{pz}</div><a class="btn y" href="{_pa_link(p)}">{E(PA["cta"])} →</a><p class="note">{E(PA["hinweis"])}</p></div></div>'''
+def ps_aktion_kachel(p=""):
+    if not PA_AKTIV: return ""
+    return f'<a class="adx pool" href="{_pa_link(p)}"><span class="ad">Für Arbeitgeber</span><div class="hd"><b>Fahrer für 1.990 € statt 4.900 €</b></div><p>{E(PA["kachel"])}</p><span class="go">{E(PA["cta"])} <span aria-hidden="true">→</span></span></a>'
+
 def gratis_box():
     if not GRATIS_AKTIV: return ""
     return f'<div class="rv" style="margin:26px 0 0;padding:22px 26px;border:2px solid var(--sig);border-radius:20px;background:linear-gradient(135deg,#221C0A,var(--panel));display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between"><div style="max-width:720px"><div class="eye" style="margin:0 0 6px">Gründer-Aktion · noch {G["noch_frei"]} von {G["plaetze"]} Plätzen frei</div><p style="margin:0;font-size:17px">{E(G["text"])}</p></div><a class="btn y" href="?paket=gratis#anzeige">Gratis inserieren →</a></div>'
@@ -208,6 +221,7 @@ def index():
 <p class="lead rv" style="margin-top:20px">Ihre Anzeige erreicht nur Fahrer – keine Bürobewerber. In 3 Minuten aufgegeben, nach Zahlung automatisch online.</p>
 {pricing()}
 <p class="rv" style="margin-top:30px"><a class="btn y" href="arbeitgeber.html#anzeige">Jetzt Stellenanzeige aufgeben →</a></p>
+{ps_aktion()}
 </div></section>
 
 <section style="padding-top:0"><div class="w"><div class="eye rv">Fragen</div><h2 class="rv">Kurz <em>erklärt.</em></h2>
@@ -247,7 +261,7 @@ def wp_ads(slot, p="", lang="de"):
     if not WP.get("aktiv"): return []
     ads = [x for x in WPL if slot == "liste" and (lang == "de" or x.get("paket") == "premium") or slot != "liste" and x.get("paket") == "premium"]
     if ads: return [_wp_card(x, p) for x in ads]
-    return [_wp_house(p)] if lang == "de" else []
+    return ([_wp_house(p)] + ([ps_aktion_kachel(p)] if PA_AKTIV else [])) if lang == "de" else []
 def wp_one(slot, p="", n=0):
     a = wp_ads(slot, p); return a[n % len(a)] if a else ""
 
@@ -324,7 +338,7 @@ def arbeitgeber():
     if WERBUNG_AKTIV: pk_opts += f'<option value="werbung">{CFG["werbung"]["name"]} – {CFG["werbung"]["preis"]} € / Monat</option>'
     return head("Fahrer finden – Stellenanzeige aufgeben | Fahrerjobs direkt", "Stellenanzeige für LKW-, Bus- und Zustellfahrer aufgeben: nur Fahrer als Zielgruppe, mit Logo, Google for Jobs und Fahrer-Pool mit geprüften Blindprofilen.", "arbeitgeber.html") + nav() + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / Arbeitgeber</div><div class="eye">Für Arbeitgeber</div>
-<h1>Fahrer finden.<br><em>Ohne Umwege.</em></h1><p class="lead" style="margin-top:22px">Ihre Anzeige erreicht ausschließlich Berufskraftfahrer aus der EU und dem Westbalkan. Kein Streuverlust, keine Bürobewerber.</p>{gratis_box()}</div></section>
+<h1>Fahrer finden.<br><em>Ohne Umwege.</em></h1><p class="lead" style="margin-top:22px">Ihre Anzeige erreicht ausschließlich Berufskraftfahrer aus der EU und dem Westbalkan. Kein Streuverlust, keine Bürobewerber.</p>{gratis_box()}{ps_aktion()}</div></section>
 <section style="padding-top:20px"><div class="w"><div class="steps">
 <div class="rv"><h3>Anzeige ausfüllen</h3><p>Stellentitel, Ort, Führerschein, Tour – in 3 Minuten. Logo hochladen, fertig.</p></div>
 <div class="rv"><h3>Bezahlen</h3><p>Sofort per Kreditkarte, Apple Pay oder Klarna – oder per Überweisung nach Rechnung.</p></div>
@@ -381,7 +395,7 @@ def danke(kind):
         body = '<div class="eye">Bewerbung angekommen</div><h1>Danke!<br><em>Wir melden uns.</em></h1><p class="lead" style="margin-top:22px">Wir schauen uns deine Angaben an und melden uns per WhatsApp oder Telefon – meist innerhalb eines Werktags.</p><p style="margin-top:30px"><a class="btn y" href="index.html#jobs">Weitere Jobs ansehen</a></p>'
     else:
         body = '''<div class="eye">Fast geschafft</div><h1>Jetzt <em>bezahlen.</em></h1><p class="lead" style="margin-top:22px" id="pmsg">Ihre Anzeige ist bei uns angekommen. Mit der Zahlung wird sie zur Freischaltung vorgemerkt.</p>
-<p style="margin-top:30px" id="pbox"></p><p class="note" style="margin-top:18px">Sie erhalten die Rechnung per E-Mail. Fragen: '''+TEL+''' · '''+MAIL+'''</p>'''
+<p style="margin-top:30px" id="pbox"></p><p class="note" style="margin-top:18px">Sie erhalten die Rechnung per E-Mail. Fragen: '''+TEL+''' · '''+MAIL+'''</p>'''+ps_aktion()
     return head("Danke | Fahrerjobs direkt", "Vielen Dank.", f"danke-{kind}.html", '<meta name="robots" content="noindex">') + nav() + f'<main><section class="ph" style="min-height:80vh"><div class="w">{body}</div></section></main><script>window.PAY={json.dumps(CFG["zahlungslinks"])};window.PREISE={json.dumps(preise_js(),ensure_ascii=False)};</script>' + foot()
 
 # ---------------- Stellen-Einzelseiten (Google for Jobs) ----------------
@@ -403,7 +417,7 @@ def jobpage(j):
 <aside class="side"><span class="eye" style="margin:0">Bewerben in 60 s</span><p style="margin:0">Kein Konto, kein Lebenslauf nötig. Wir melden uns per WhatsApp.</p>
 <a class="btn y" href="../index.html?job={E(j["id"])}#bewerben">Jetzt bewerben →</a><a class="btn o" href="{WA}?text={E(("Hallo, ich interessiere mich für: "+j["titel"]+" – "+j["ort"]).replace(" ","%20"))}" target="_blank" rel="noopener">Per WhatsApp fragen</a>
 <p class="note" style="margin:0">Online bis {datetime.date.fromisoformat(j["online_bis"]).strftime("%d.%m.%Y")}</p>
-<a class="note rep" href="mailto:{MAIL}?subject={E(("Anzeige melden: "+j["id"]).replace(" ","%20"))}&amp;body=Bitte%20beschreiben%20Sie%20kurz%2C%20was%20an%20dieser%20Anzeige%20unzul%C3%A4ssig%20ist%3A%20">⚑ Anzeige melden</a>{wp_one("stelle","../",JOBS.index(j) if j in JOBS else 0)}</aside></div></main>
+<a class="note rep" href="mailto:{MAIL}?subject={E(("Anzeige melden: "+j["id"]).replace(" ","%20"))}&amp;body=Bitte%20beschreiben%20Sie%20kurz%2C%20was%20an%20dieser%20Anzeige%20unzul%C3%A4ssig%20ist%3A%20">⚑ Anzeige melden</a>{wp_one("stelle","../",JOBS.index(j) if j in JOBS else 0)}</aside></div><div class="w" style="padding-bottom:60px">{ps_aktion("../")}</div></main>
 <script>(function(){{if(new Date("{j["online_bis"]}T23:59:59")>=new Date())return;var m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m);var l=document.querySelector('script[type="application/ld+json"]');l&&l.remove();var x=document.querySelector("main");x&&(x.innerHTML='<section class="ph" style="min-height:70vh"><div class="w"><div class="eye">Anzeige beendet</div><h1>Diese Stelle ist <em>nicht mehr online.</em></h1><p class="lead" style="margin-top:22px">Die Laufzeit dieser Anzeige ist abgelaufen. Aktuelle Fahrerjobs findest du hier:</p><p style="margin-top:30px"><a class="btn y" href="../index.html#jobs">Aktuelle Jobs ansehen</a></p></div></section>')}})();</script>''' + foot("../")
 
 # ---------------- Rechtliches ----------------
@@ -469,7 +483,7 @@ def newspage():
     return head("News für Berufskraftfahrer – Maut, Führerschein, Visum | Fahrerjobs direkt", "Aktuelle Meldungen für LKW- und Busfahrer und ihre Arbeitgeber: Maut, Führerschein, Code 95, Visum, Arbeitsmarkt – kurz erklärt mit Quelle.", "news.html") + nav() + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / News</div><div class="eye">Aktuell</div>
 <h1>News für <em>Fahrer.</em></h1><p class="lead" style="margin-top:22px">Täglich geprüft: Was sich bei Maut, Führerschein, Visum und Arbeitsmarkt ändert – in zwei Sätzen erklärt, immer mit Link zur Quelle.</p></div></section>
-<section style="padding-top:10px"><div class="w"><div class="news">{news_cards(NEWS)}</div><div style="margin-top:30px;max-width:560px">{wp_one("news")}</div>
+<section style="padding-top:10px"><div class="w"><div class="news">{news_cards(NEWS)}</div><div style="margin-top:30px;max-width:560px">{wp_one("news")}</div>{ps_aktion()}
 <p class="note" style="margin-top:30px">Zusammenfassungen von Fahrerjobs direkt. Maßgeblich ist immer die verlinkte Originalquelle. Stand: {fmt_d(TODAY.isoformat())}.</p></div></section></main>''' + foot()
 
 def preise_js():

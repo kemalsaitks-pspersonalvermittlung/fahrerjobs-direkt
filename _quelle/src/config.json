@@ -155,5 +155,33 @@
    "Nicht angenommen werden: andere Jobbörsen, Personaldienstleister und Zeitarbeit, Glücksspiel, Kredite, Alkohol und Tabak, politische Werbung.",
    "Wir prüfen jede Anzeige vor der Freischaltung."
   ]
+ },
+ "ps_aktion": {
+  "aktiv": true,
+  "bis": "2027-03-31",
+  "eye": "Aktion für Arbeitgeber · Fahrer-Pool",
+  "titel": "Fahrer einstellen für 1.990 € statt 4.900 €.",
+  "text": "Mit dem Fahrer-Pool sehen Sie geprüfte, anonyme Profile von LKW- und Busfahrern aus der EU und dem Westbalkan – bevor sie woanders unterschreiben. Stellen Sie einen Fahrer ein, zahlen Sie nur das reduzierte Pool-Honorar. Direktvermittlung, keine Zeitarbeit.",
+  "preise": [
+   [
+    "Fahrer-Pool",
+    "149 € / Monat",
+    ""
+   ],
+   [
+    "Pro Einstellung",
+    "1.990 €",
+    ""
+   ],
+   [
+    "Regulär",
+    "4.900 €",
+    "s"
+   ]
+  ],
+  "hinweis": "Honorar pro eingestelltem Fahrer · Pool monatlich kündbar · nur für Unternehmen · Gründungspreis bei Buchung bis 31.03.2027 · bis 31.12.2026 ohne USt (§ 19 UStG), ab 01.01.2027 zzgl. USt.",
+  "link": "arbeitgeber.html?paket=abo#anzeige",
+  "cta": "Fahrer-Pool buchen",
+  "kachel": "Fahrer einstellen für 1.990 € statt 4.900 € – mit dem Fahrer-Pool sehen Sie geprüfte Fahrerprofile, bevor andere sie anrufen. Ab 149 € im Monat, monatlich kündbar."
  }
 }
