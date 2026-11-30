@@ -97,7 +97,25 @@ def arbeitgeber(out, w=1200, h=627):
     d.text((590, h-60), "Gründungspreis bis 31.03.2027 · nur für Unternehmen", font=font("DMSans-Medium.ttf", 18), fill=MUTE)
     p = os.path.join(out, "launch-arbeitgeber-1200x627.png"); im.save(p, optimize=True); return p
 
+def fb_profil(out, s=720):
+    im = Image.new("RGB", (s, s), INK); d = ImageDraw.Draw(im)
+    ic = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "icons", "icon-512.png")).convert("RGBA").resize((440, 440), Image.LANCZOS)
+    im.paste(ic, ((s-440)//2, (s-440)//2), ic)
+    p = os.path.join(out, "facebook-profilbild-720.png"); im.save(p, optimize=True); return p
+
+def fb_titel(out, w=1640, h=624):
+    # sichere Zone: mittlere ~1200 px Breite (Handy schneidet links/rechts ab)
+    im = base(w, h); d = ImageDraw.Draw(im)
+    road(d, w-120, 120, 5, 92)
+    x0 = 220
+    d.text((x0, 128), "DAS JOBPORTAL NUR FÜR FAHRER", font=font("DMSans-ExtraBold.ttf", 30), fill=SIG)
+    ft = font("Anton-Regular.ttf", 118); y = 174
+    d.text((x0-4, y), "LKW · BUS · ZUSTELLUNG", font=ft, fill=TXT); y += 168
+    d.text((x0, y), "Bewerben in 60 Sekunden – ohne Konto, in 6 Sprachen.", font=font("DMSans-Medium.ttf", 40), fill=TXT); y += 70
+    d.text((x0, y), "fahrerjobs-direkt.de", font=font("DMSans-ExtraBold.ttf", 40), fill=SIG)
+    p = os.path.join(out, "facebook-titelbild-1640x624.png"); im.save(p, optimize=True); return p
+
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "marketing")
     os.makedirs(out, exist_ok=True)
-    for f in (fahrer, fahrer_quadrat, arbeitgeber): print(f(out))
+    for f in (fahrer, fahrer_quadrat, arbeitgeber, fb_profil, fb_titel): print(f(out))
