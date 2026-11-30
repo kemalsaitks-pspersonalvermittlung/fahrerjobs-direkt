@@ -103,5 +103,57 @@
   "mastercard",
   "applepay",
   "klarna"
- ]
+ ],
+ "werbepartner": {
+  "aktiv": true,
+  "branchen": [
+   "Krankenkassen",
+   "Versicherungen",
+   "Fahrschulen & Code-95-Schulungen",
+   "Werkstätten & Reifenservice",
+   "Autohöfe & Raststätten",
+   "Arbeitskleidung & Sicherheitsschuhe",
+   "Tachograph- & Telematik-Anbieter",
+   "Sprachschulen",
+   "Steuerberatung für Fahrer",
+   "Unterkünfte & Monteurzimmer"
+  ],
+  "pakete": [
+   {
+    "key": "basis",
+    "name": "Partner",
+    "preis": "99",
+    "regulaer": "149",
+    "kurz": "Ihre Anzeige in der Jobliste – genau da, wo Fahrer suchen.",
+    "features": [
+     "Anzeige mit Logo, Text und Link in der Jobliste",
+     "Gekennzeichnet als „Anzeige“",
+     "Wechselt mit höchstens 2 weiteren Partnern",
+     "Monatlich kündbar"
+    ]
+   },
+   {
+    "key": "premium",
+    "name": "Premium-Partner",
+    "preis": "249",
+    "regulaer": "399",
+    "kurz": "Überall dort, wo Fahrer sich entscheiden: Jobliste, jede Stellenseite und News.",
+    "features": [
+     "Alles aus „Partner“",
+     "Zusätzlich auf jeder Stellenseite neben „Jetzt bewerben“",
+     "Zusätzlich auf der News-Seite",
+     "Auch auf den 5 Sprachseiten (PL, RO, SQ, BS, EN)",
+     "Höchstens 3 Premium-Partner gleichzeitig",
+     "Monatlich kündbar"
+    ]
+   }
+  ],
+  "regeln": [
+   "Jede Werbung ist klar als „Anzeige“ gekennzeichnet.",
+   "Keine Pop-ups, kein Ton, kein Autoplay – Fahrer sollen die Seite gern benutzen.",
+   "Keine Werbe-Cookies und kein Tracking der Fahrer.",
+   "Nicht angenommen werden: andere Jobbörsen, Personaldienstleister und Zeitarbeit, Glücksspiel, Kredite, Alkohol und Tabak, politische Werbung.",
+   "Wir prüfen jede Anzeige vor der Freischaltung."
+  ]
+ }
 }

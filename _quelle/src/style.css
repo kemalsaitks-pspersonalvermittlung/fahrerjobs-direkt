@@ -265,3 +265,14 @@ footer .pb.pt{width:auto;padding:0 12px;background:var(--panel2);color:#D5DBE4;f
 @media(max-width:600px){footer .pays{justify-content:flex-start}footer .pays .pl:first-child{width:100%;margin:0}footer .pays .pl:last-child{margin:6px 0 0;width:100%}footer{padding-bottom:100px}}
 .wa-fab{position:fixed;right:20px;bottom:20px;z-index:70;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s}.wa-fab:hover{transform:scale(1.08)}.wa-fab svg{width:30px;height:30px}
 @media(display-mode:standalone){.wa-fab{bottom:calc(20px + env(safe-area-inset-bottom))}}
+
+/* Werbepartner */
+.adx{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:var(--r);border:1px solid rgba(255,194,26,.35);background:linear-gradient(180deg,#1A1810,var(--panel));text-decoration:none;color:var(--txt);transition:transform .25s,border-color .25s}
+.adx:hover{transform:translateY(-4px);border-color:var(--sig)}
+.adx .ad{align-self:flex-start;font:800 11px "DM Sans";letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
+.adx .hd{display:flex;align-items:center;gap:12px}.adx .hd img{height:40px;width:auto;max-width:140px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+.adx b{font:400 24px Anton;letter-spacing:.3px;line-height:1.1}.adx p{margin:0;color:#C9D0DA;font-size:15px;line-height:1.5}
+.adx .go{margin-top:auto;color:var(--sig);font-weight:800;font-size:15px;min-height:28px}
+.adx.house{border-style:dashed;background:transparent}
+.side .adx{padding:20px;margin-top:8px}.side .adx b{font-size:20px}
+@media(max-width:900px){.pr[style*="repeat(2"]{grid-template-columns:1fr!important}}

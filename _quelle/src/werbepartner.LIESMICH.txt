@@ -1,0 +1,6 @@
+Werbepartner (bezahlte Werbung von Krankenkassen, Versicherungen usw.)
+Eintrag in werbepartner.json, Beispiel:
+{"id":"aok-bw","name":"AOK Baden-Württemberg","paket":"premium","text":"Gesund durch die Schicht: ...","cta":"Mehr erfahren","link":"https://...","logo":"logos/aok.png","ab":"2026-12-01","bis":"2027-01-31"}
+paket: "basis" = nur Jobliste (DE); "premium" = Jobliste (alle Sprachen) + Stellenseiten + News.
+Nach "bis" verschwindet die Anzeige automatisch (nächtlicher Neubau). Ohne gebuchte Partner zeigt jede Fläche
+"Ihre Werbung hier" mit Link auf werben.html.

@@ -17,6 +17,9 @@ for _j in JOBS:
 CFG = json.load(open(f"{SRC}/config.json", encoding="utf8"))
 NEWS = sorted(json.load(open(f"{SRC}/news.json", encoding="utf8")), key=lambda n: n["datum"], reverse=True)
 PARTNER = json.load(open(f"{SRC}/partner.json", encoding="utf8"))
+WP = CFG.get("werbepartner", {})
+_wpf = f"{SRC}/werbepartner.json"
+WPL = [x for x in (json.load(open(_wpf, encoding="utf8")) if os.path.exists(_wpf) else []) if (not x.get("bis") or x["bis"] >= _today) and (not x.get("ab") or x["ab"] <= _today)]
 TODAY = datetime.date.today()
 WERBUNG_AKTIV = TODAY >= datetime.date.fromisoformat(CFG["werbung"]["start"])
 G = CFG.get("gratis", {})
@@ -91,7 +94,7 @@ def foot(p=""):
     return f'''<footer><div class="w"><div><a class="logo" href="{p}index.html">{LOGO}<b>FAHRERJOBS</b><i>DIREKT</i></a>
 <p style="max-width:420px">Das Stellenportal nur für Berufskraftfahrer – LKW, Bus und Zustellung. Ein Angebot von PS Personalvermittlung, Sulzfeld.</p>
 <p>© {y} PS Personalvermittlung · Inhaber Kemalj Sait</p></div>
-<div><nav><a href="{p}index.html#jobs">Jobs</a><a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a></nav>
+<div><nav><a href="{p}index.html#jobs">Jobs</a><a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}werben.html">Werbung schalten</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a></nav>
 <p><a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></p><div class="soc">{social_links()}</div><p class="lng">{" · ".join(f'<a href="{p}{"" if l=="de" else l+"/"}index.html" hreflang="{l}">{LNAME[l]}</a>' for l in LANGS)}</p></div></div>
 <div class="w pays"><span class="pl">Sicher bezahlen</span>{pay_badges()}<span class="pl">Für Fahrer immer kostenlos.</span></div></footer>{wa_fab()}
 <div class="ios" id="iosHint" hidden role="dialog" aria-label="App installieren"><div><b>App auf den Home-Bildschirm</b><p>Tippe unten auf <span class="sh" aria-label="Teilen">⬆︎</span> <b>Teilen</b> und dann auf <b>„Zum Home-Bildschirm“</b>.</p><button type="button" class="btn y" id="iosOk">Verstanden</button></div></div>
@@ -217,7 +220,7 @@ def index():
 
 <section style="padding-top:0"><div class="w"><div class="cta rv"><h2>Fahrer gesucht?<br>Hier sind sie.</h2><a class="btn" href="arbeitgeber.html#anzeige">Anzeige aufgeben →</a></div></div></section>
 </main>
-<script>window.JOBS={json.dumps(JOBS,ensure_ascii=False)};window.I18N={json.dumps(I18N,ensure_ascii=False)};</script>''' + foot()
+<script>window.JOBS={json.dumps(JOBS,ensure_ascii=False)};window.I18N={json.dumps(I18N,ensure_ascii=False)};window.ADS={json.dumps(wp_ads("liste"),ensure_ascii=False)};</script>''' + foot()
 
 def spot_card():
     if not WERBUNG_AKTIV: return ""
@@ -229,6 +232,65 @@ def partner_block(p=""):
     if not (WERBUNG_AKTIV and PARTNER): return ""
     cards = "".join(f'''<a class="pt rv" href="{E(x["link"])}" target="_blank" rel="noopener sponsored"><span class="ad">Anzeige</span><div class="pt-i" style="background-image:url('{E(x["bild"])}')"></div><div class="pt-b"><img src="{E(x["logo"])}" alt="{E(x["name"])}"><b>{E(x["name"])}</b><p>{E(x["text"])}</p><span class="go">Zu den Stellen →</span></div></a>''' for x in PARTNER[:3])
     return f'<section class="pt-s" style="padding-top:0"><div class="w"><div class="eye rv">Top-Arbeitgeber</div><div class="pts">{cards}</div></div></section>'
+
+# ---------------- Werbepartner (Krankenkassen, Versicherungen, Fahrschulen …) ----------------
+def _wp_card(x, p=""):
+    logo = x.get("logo","")
+    if logo and not logo.startswith("http"): logo = p + logo
+    img = f'<img src="{E(logo)}" alt="" loading="lazy">' if logo else ""
+    return f'<a class="adx" href="{E(x["link"])}" target="_blank" rel="noopener sponsored"><span class="ad">Anzeige</span><div class="hd">{img}<b>{E(x["name"])}</b></div><p>{E(x["text"])}</p><span class="go">{E(x.get("cta","Mehr erfahren"))} <span aria-hidden="true">→</span></span></a>'
+def _wp_house(p=""):
+    ab = min(int(k["preis"]) for k in WP["pakete"])
+    return f'<a class="adx house" href="{p}werben.html"><span class="ad">Werbefläche frei</span><div class="hd"><b>Ihre Werbung hier</b></div><p>Krankenkasse, Versicherung, Fahrschule oder Werkstatt? Erreichen Sie Berufskraftfahrer genau dort, wo sie nach Jobs suchen – in 6 Sprachen, ab {ab} € im Monat.</p><span class="go">Werbepartner werden <span aria-hidden="true">→</span></span></a>'
+def wp_ads(slot, p="", lang="de"):
+    """Liste der Anzeigen-HTML für eine Fläche. slot: liste | stelle | news"""
+    if not WP.get("aktiv"): return []
+    ads = [x for x in WPL if slot == "liste" and (lang == "de" or x.get("paket") == "premium") or slot != "liste" and x.get("paket") == "premium"]
+    if ads: return [_wp_card(x, p) for x in ads]
+    return [_wp_house(p)] if lang == "de" else []
+def wp_one(slot, p="", n=0):
+    a = wp_ads(slot, p); return a[n % len(a)] if a else ""
+
+def werben():
+    pk = WP["pakete"]
+    cards = "".join(f'''<div class="pk rv{' hot' if k["key"]=="premium" else ''}">{'<span class="ribbon">MEHR REICHWEITE</span>' if k["key"]=="premium" else ''}<span class="nm">{E(k["name"])}</span><p class="d">{E(k["kurz"])}</p>
+<div class="pz"><b>{k["preis"]} €</b><s>{k["regulaer"]} €</s><span>pro Monat</span></div><ul>{"".join(f"<li>{E(f)}</li>" for f in k["features"])}</ul>
+<a class="btn {'y' if k["key"]=="premium" else 'o'}" href="?paket={k["key"]}#anfrage">{E(k["name"])} anfragen</a></div>''' for k in pk)
+    opts_pk = "".join(f'<option value="{k["key"]}">{E(k["name"])} – {k["preis"]} € / Monat</option>' for k in pk) + '<option value="beratung">Weiß ich noch nicht – bitte beraten</option>'
+    return head("Werbung schalten bei Fahrerjobs direkt – Berufskraftfahrer erreichen", "Werbepartner werden: Krankenkassen, Versicherungen, Fahrschulen und Werkstätten erreichen Berufskraftfahrer aus der EU und dem Westbalkan – in 6 Sprachen, ab "+str(min(int(k["preis"]) for k in pk))+" € im Monat.", "werben.html") + nav() + f'''
+<main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / Werbung schalten</div><div class="eye">Für Werbepartner</div>
+<h1>Berufskraftfahrer <em>erreichen.</em></h1><p class="lead" style="margin-top:22px">Fahrerjobs direkt ist das Jobportal nur für LKW-, Bus- und Zustellfahrer – in Deutsch, Englisch, Polnisch, Rumänisch, Albanisch und Bosnisch. Ihre Werbung erscheint dort, wo Fahrer nach ihrem nächsten Job suchen. Ohne Streuverlust.</p></div></section>
+<section style="padding-top:20px"><div class="w"><div class="eye rv">Für wen</div><h2 class="rv">Passt zu Fahrern. <em>Passt zu Ihnen.</em></h2>
+<div class="chips rv" style="margin-top:26px">{"".join(f'<span class="chip" style="cursor:default">{E(b)}</span>' for b in WP["branchen"])}</div>
+<div class="usp" style="grid-template-columns:repeat(3,1fr);margin-top:40px">
+<div class="rv"><span class="n">01</span><h3>Klare Zielgruppe</h3><p>Nur Berufskraftfahrer mit Führerschein C/CE, D/DE oder B – viele davon neu in Deutschland und auf der Suche nach Krankenkasse, Versicherung und Anerkennung.</p></div>
+<div class="rv"><span class="n">02</span><h3>6 Sprachen</h3><p>Premium-Partner erscheinen auch auf den Seiten für Polen, Rumänien, Albanien, Bosnien und für englischsprachige Fahrer.</p></div>
+<div class="rv"><span class="n">03</span><h3>Seriös statt laut</h3><p>Höchstens 3 Partner pro Fläche, keine Pop-ups, keine Bannerflut. So wird Ihre Anzeige gesehen – und nicht weggeklickt.</p></div></div></div></section>
+<section id="preise" style="padding-top:0"><div class="w"><div class="eye rv">Preise</div><h2 class="rv">Gründungs-<em>preise.</em></h2>
+<p class="lead rv" style="margin-top:18px">Das Portal ist neu – deshalb starten Werbepartner zu Gründungspreisen, die für die gesamte Laufzeit gelten. Monatlich kündbar, ohne Mindestlaufzeit.</p>
+<div class="pr" style="grid-template-columns:repeat(2,1fr)">{cards}</div><p class="vat rv">{E(CFG["preishinweis"])}</p></div></section>
+<section style="padding-top:0"><div class="w"><div class="eye rv">Unsere Regeln</div><h2 class="rv">Werbung, die Fahrer <em>nicht nervt.</em></h2>
+<ul class="rv" style="margin-top:22px;font-size:18px;line-height:1.7">{"".join(f"<li>{E(r)}</li>" for r in WP["regeln"])}</ul></div></section>
+<section id="anfrage" style="background:var(--asph)"><div class="w ap">
+<div><div class="eye rv">Anfrage</div><h2 class="rv" style="font-size:clamp(36px,4.6vw,64px)">Werbepartner <em>werden.</em></h2>
+<p class="lead rv" style="margin-top:18px">Schicken Sie uns kurz Ihre Daten. Wir melden uns innerhalb eines Werktags mit einem Vorschlag für Ihre Anzeige – Sie zahlen erst, wenn alles passt.</p>
+<p class="note rv" style="margin-top:18px">Lieber direkt sprechen? <a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p>
+<div class="rv" style="margin-top:26px;max-width:420px">{_wp_card({"name":"Ihr Unternehmen","text":"So sieht Ihre Anzeige aus: Logo, Name, ein bis zwei Sätze und ein Link zu Ihrer Seite.","link":"#anfrage","cta":"Mehr erfahren"})}</div></div>
+<form class="f rv" id="wpForm" action="https://formsubmit.co/{MAIL}" method="POST" novalidate>
+<input type="hidden" name="_subject" value="Werbeanfrage (Fahrerjobs direkt)"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="{SITE}werben.html?gesendet=1#anfrage">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<p class="ok" id="wpOk" hidden style="background:rgba(61,220,151,.12);border:1px solid var(--ok);border-radius:14px;padding:14px 16px;margin:0">Danke! Ihre Anfrage ist angekommen. Wir melden uns innerhalb eines Werktags.</p>
+<label>Paket *<select name="Paket" id="wpPaket" required>{opts_pk}</select></label>
+<div class="r2"><label>Firma *<input name="Firma" autocomplete="organization" required></label><label>Branche *<input name="Branche" list="wpBr" required placeholder="z. B. Krankenkasse"><datalist id="wpBr">{"".join(f"<option>{E(b)}</option>" for b in WP["branchen"])}</datalist></label></div>
+<div class="r2"><label>Ansprechpartner *<input name="Ansprechpartner" autocomplete="name" required></label><label>Telefon *<input name="Telefon" type="tel" autocomplete="tel" required></label></div>
+<label>E-Mail *<input name="email" type="email" autocomplete="email" required></label>
+<div class="r2"><label>Wunschstart<input name="Wunschstart" type="month"></label><label>Website<input name="Website" type="url" placeholder="https://"></label></div>
+<label>Was möchten Sie bewerben?<textarea name="Nachricht" placeholder="z. B. Krankenversicherung für neu zugezogene Fahrer, Code-95-Schulungen …"></textarea></label>
+<label class="cons"><input type="checkbox" name="Unternehmer" value="JA" required><span>Ich frage als Unternehmen an (§ 14 BGB) und habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen.</span></label>
+<button class="btn y" type="submit">Anfrage senden →</button>
+<p class="note">Unverbindlich. Kosten entstehen erst nach Ihrer Zusage zu unserem Angebot.</p></form>
+</div></section></main>
+<script>(function(){{var q=new URLSearchParams(location.search),s=document.getElementById("wpPaket"),k=q.get("paket");if(k&&s&&s.querySelector('option[value="'+k+'"]'))s.value=k;if(q.get("gesendet")){{var o=document.getElementById("wpOk");o&&(o.hidden=false)}}}})();</script>''' + foot()
 
 def pricing():
     p = CFG["preise"]; out = '<div class="pr">'
@@ -335,7 +397,7 @@ def jobpage(j):
 <aside class="side"><span class="eye" style="margin:0">Bewerben in 60 s</span><p style="margin:0">Kein Konto, kein Lebenslauf nötig. Wir melden uns per WhatsApp.</p>
 <a class="btn y" href="../index.html?job={E(j["id"])}#bewerben">Jetzt bewerben →</a><a class="btn o" href="{WA}?text={E(("Hallo, ich interessiere mich für: "+j["titel"]+" – "+j["ort"]).replace(" ","%20"))}" target="_blank" rel="noopener">Per WhatsApp fragen</a>
 <p class="note" style="margin:0">Online bis {datetime.date.fromisoformat(j["online_bis"]).strftime("%d.%m.%Y")}</p>
-<a class="note rep" href="mailto:{MAIL}?subject={E(("Anzeige melden: "+j["id"]).replace(" ","%20"))}&amp;body=Bitte%20beschreiben%20Sie%20kurz%2C%20was%20an%20dieser%20Anzeige%20unzul%C3%A4ssig%20ist%3A%20">⚑ Anzeige melden</a></aside></div></main>
+<a class="note rep" href="mailto:{MAIL}?subject={E(("Anzeige melden: "+j["id"]).replace(" ","%20"))}&amp;body=Bitte%20beschreiben%20Sie%20kurz%2C%20was%20an%20dieser%20Anzeige%20unzul%C3%A4ssig%20ist%3A%20">⚑ Anzeige melden</a>{wp_one("stelle","../",JOBS.index(j) if j in JOBS else 0)}</aside></div></main>
 <script>(function(){{if(new Date("{j["online_bis"]}T23:59:59")>=new Date())return;var m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m);var l=document.querySelector('script[type="application/ld+json"]');l&&l.remove();var x=document.querySelector("main");x&&(x.innerHTML='<section class="ph" style="min-height:70vh"><div class="w"><div class="eye">Anzeige beendet</div><h1>Diese Stelle ist <em>nicht mehr online.</em></h1><p class="lead" style="margin-top:22px">Die Laufzeit dieser Anzeige ist abgelaufen. Aktuelle Fahrerjobs findest du hier:</p><p style="margin-top:30px"><a class="btn y" href="../index.html#jobs">Aktuelle Jobs ansehen</a></p></div></section>')}})();</script>''' + foot("../")
 
 # ---------------- Rechtliches ----------------
@@ -395,13 +457,13 @@ def langpage(l):
 <p class="rv" style="margin-top:22px"><a class="btn o" href="{WA}" target="_blank" rel="noopener">{E(t["wa"])}</a></p></div>
 {APPLY}</div></section>
 </main>
-<script>window.JOBS={json.dumps(JOBS,ensure_ascii=False)};window.I18N={json.dumps(I18N,ensure_ascii=False)};window.LANG="{l}";window.LBL={json.dumps(t["lbl"],ensure_ascii=False)};window.JOBBASE="../";</script>''' + foot("../")
+<script>window.JOBS={json.dumps(JOBS,ensure_ascii=False)};window.I18N={json.dumps(I18N,ensure_ascii=False)};window.LANG="{l}";window.LBL={json.dumps(t["lbl"],ensure_ascii=False)};window.JOBBASE="../";window.ADS={json.dumps(wp_ads("liste","../",l),ensure_ascii=False)};</script>''' + foot("../")
 
 def newspage():
     return head("News für Berufskraftfahrer – Maut, Führerschein, Visum | Fahrerjobs direkt", "Aktuelle Meldungen für LKW- und Busfahrer und ihre Arbeitgeber: Maut, Führerschein, Code 95, Visum, Arbeitsmarkt – kurz erklärt mit Quelle.", "news.html") + nav() + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / News</div><div class="eye">Aktuell</div>
 <h1>News für <em>Fahrer.</em></h1><p class="lead" style="margin-top:22px">Täglich geprüft: Was sich bei Maut, Führerschein, Visum und Arbeitsmarkt ändert – in zwei Sätzen erklärt, immer mit Link zur Quelle.</p></div></section>
-<section style="padding-top:10px"><div class="w"><div class="news">{news_cards(NEWS)}</div>
+<section style="padding-top:10px"><div class="w"><div class="news">{news_cards(NEWS)}</div><div style="margin-top:30px;max-width:560px">{wp_one("news")}</div>
 <p class="note" style="margin-top:30px">Zusammenfassungen von Fahrerjobs direkt. Maßgeblich ist immer die verlinkte Originalquelle. Stand: {fmt_d(TODAY.isoformat())}.</p></div></section></main>''' + foot()
 
 def preise_js():
@@ -522,6 +584,7 @@ def build():
     pages = {"index.html":index(),"arbeitgeber.html":arbeitgeber(),"danke-fahrer.html":danke("fahrer"),"danke-arbeitgeber.html":danke("arbeitgeber"),
              "impressum.html":legal("impressum"),"datenschutz.html":legal("datenschutz"),"agb.html":legal("agb"),"zahlung.html":legal("zahlung")}
     pages["news.html"] = newspage()
+    if WP.get("aktiv"): pages["werben.html"] = werben()
     for n,c in pages.items(): open(f"{OUT}/{n}","w",encoding="utf8").write(c)
     os.makedirs(f"{OUT}/visum", exist_ok=True)
     open(f"{OUT}/visum/index.html","w",encoding="utf8").write(visum_index())
@@ -530,7 +593,7 @@ def build():
         os.makedirs(f"{OUT}/{l}", exist_ok=True); open(f"{OUT}/{l}/index.html","w",encoding="utf8").write(langpage(l))
     for j in JOBS: open(f"{OUT}/stellen/{j['id']}.html","w",encoding="utf8").write(jobpage(j))
     # Sitemap + Job-Feed (für Jobbörsen)
-    urls = ["", "arbeitgeber.html", "news.html", "zahlung.html", "visum/"] + [f"visum/{c['slug']}.html" for c in VIS["laender"]] + [f"{l}/" for l in LANGS[1:]] + [f"stellen/{j['id']}.html" for j in JOBS]
+    urls = ["", "arbeitgeber.html", "werben.html", "news.html", "zahlung.html", "visum/"] + [f"visum/{c['slug']}.html" for c in VIS["laender"]] + [f"{l}/" for l in LANGS[1:]] + [f"stellen/{j['id']}.html" for j in JOBS]
     open(f"{OUT}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls)+"</urlset>")
     open(f"{OUT}/CNAME","w").write((os.environ.get("FJ_CNAME") or "www.fahrerjobs-direkt.de").strip()+"\n")
     open(f"{OUT}/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /danke-fahrer.html\nDisallow: /danke-arbeitgeber.html\nDisallow: /_quelle/\nSitemap: {SITE}sitemap.xml\n")
