@@ -1,0 +1,42 @@
+# Nimmt abgelaufene Stellenanzeigen jede Nacht automatisch von der Seite
+# (und beendet Top-Platzierungen), ganz ohne Claude.
+name: Laufzeiten nachts pruefen
+on:
+  schedule:
+    - cron: "5 23 * * *"   # 00:05 Uhr Winterzeit / 01:05 Uhr Sommerzeit (Berlin)
+    - cron: "5 5 * * *"    # zweiter Durchlauf als Sicherheitsnetz
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: website-build
+  cancel-in-progress: false
+jobs:
+  laufzeiten:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Berlin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pillow
+      - name: Seite neu bauen
+        run: cd _quelle && python3 build.py
+      - name: Nur bei geaenderten Anzeigen veroeffentlichen
+        run: |
+          if git diff --quiet -- jobs.json; then
+            echo "Keine Anzeige abgelaufen oder geaendert - nichts zu tun."
+            git checkout -- . && git clean -fdq
+            exit 0
+          fi
+          git config user.name "PS Personalvermittlung (automatisch)"
+          git config user.email "info@ps-personalvermittlung.de"
+          git add -A
+          git commit -q -m "Automatisch: abgelaufene Anzeigen entfernt ($(date +%d.%m.%Y))"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 20
+          done
+          echo "::error::Push fehlgeschlagen"; exit 1
