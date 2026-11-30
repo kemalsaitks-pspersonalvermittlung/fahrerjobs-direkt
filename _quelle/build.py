@@ -466,7 +466,7 @@ def build():
     urls = ["", "arbeitgeber.html", "news.html", "zahlung.html", "visum/"] + [f"visum/{c['slug']}.html" for c in VIS["laender"]] + [f"{l}/" for l in LANGS[1:]] + [f"stellen/{j['id']}.html" for j in JOBS]
     open(f"{OUT}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls)+"</urlset>")
     open(f"{OUT}/CNAME","w").write((os.environ.get("FJ_CNAME") or "www.fahrerjobs-direkt.de").strip()+"\n")
-    open(f"{OUT}/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /danke-fahrer.html\nDisallow: /danke-arbeitgeber.html\nSitemap: {SITE}sitemap.xml\n")
+    open(f"{OUT}/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /danke-fahrer.html\nDisallow: /danke-arbeitgeber.html\nDisallow: /_quelle/\nSitemap: {SITE}sitemap.xml\n")
     feed = '<?xml version="1.0" encoding="utf-8"?><source><publisher>Fahrerjobs direkt</publisher><publisherurl>'+SITE+'</publisherurl>'
     for j in JOBS:
         feed += f'<job><title><![CDATA[{j["titel"]}]]></title><date>{j["online_seit"]}</date><referencenumber>{j["id"]}</referencenumber><url>{SITE}stellen/{j["id"]}.html</url><company><![CDATA[{"PS Personalvermittlung" if j["paket"]=="ps" else j["arbeitgeber"]}]]></company><city><![CDATA[{j["ort"]}]]></city><country>{j["land"]}</country><description><![CDATA[{"; ".join(j["punkte"])}]]></description><jobtype>fulltime</jobtype><category>Berufskraftfahrer</category></job>'
