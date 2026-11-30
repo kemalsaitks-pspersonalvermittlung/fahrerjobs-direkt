@@ -71,12 +71,12 @@ def _brand(n):
     t = open(os.path.join(SRC, "brand", n + ".svg"), encoding="utf8").read()
     return re.search(r'<path d="([^"]+)"', t).group(1)
 LI_PATH = "M6.9 8.9H3.6V20h3.3V8.9zM5.2 3.6a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-1.6-4.9-4.3-4.9-1.6 0-2.6.9-3 1.6V8.9H9.9V20h3.3v-5.8c0-1.5.3-3 2.2-3s1.9 1.8 1.9 3.1V20h3.3l-.2-6.4z"
-PAY_STYLE = {"visa":("Visa","#1A1F71","#fff"),"mastercard":("Mastercard","#EB001B","#fff"),"applepay":("Apple Pay","#000","#fff"),"klarna":("Klarna","#0B051D","#FFB3C7")}
+PAY_STYLE = {"visa":("Visa","#1A1F71","#fff","0 8.12 24 7.75"),"mastercard":("Mastercard","#EB001B","#fff","0 4.58 24 14.83"),"applepay":("Apple Pay","#000","#fff","0 4.32 24 15.37"),"klarna":("Klarna","#0B051D","#FFB3C7","-1 1 26 22")}
 def pay_badges():
     out = ""
     for k in CFG.get("zahlungsarten", []):
-        name, fg, bg = PAY_STYLE[k]
-        out += f'<span class="pb" style="background:{bg}" title="{name}" role="img" aria-label="{name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="{fg}" d="{_brand(k)}"/></svg></span>'
+        name, fg, bg, vb = PAY_STYLE[k]
+        out += f'<span class="pb" style="background:{bg}" title="{name}" role="img" aria-label="{name}"><svg viewBox="{vb}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path fill="{fg}" d="{_brand(k)}"/></svg></span>'
     return out + '<span class="pb pt">Überweisung</span>'
 def social_links():
     S = CFG.get("social", {}); out = ""
