@@ -55,7 +55,7 @@ def head(title, desc, path="", extra=""):
     return f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{SITE}{path}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{MEDIA}lkw.jpg"><meta name="theme-color" content="#090B0E">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192"><link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v={VER}"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fahrerjobs"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">{extra}</head><body>'''
 
 def nav(prefix=""):
@@ -135,10 +135,21 @@ I18N = {
  "bs":{"alarm":"Da, šaljite mi nove odgovarajuće poslove preko WhatsAppa (odjava bilo kada).","name":"Ime i prezime *","tel":"Telefon / WhatsApp *","mail":"E-mail (opciono)","lic":"Vozačka dozvola i dokumenti","exp":"Iskustvo kao vozač","de":"Znanje njemačkog","live":"Živim u *","nat":"Državljanstvo *","geo":"Trenutno posredujemo samo vozačima iz EU ili Zapadnog Balkana.","tour":"Želja","cv":"Biografija (opciono)","lf":"Fotografija vozačke (opciono)","cons":"Slažem se da PS Personalvermittlung čuva moje podatke, predlaže mi poslove i poslodavcima prikazuje anonimni profil (bez imena, kontakta i slike). Kontakt samo uz moju saglasnost. Besplatno. Saglasnost mogu povući bilo kada.","send":"Pošalji prijavu →","free":"100 % besplatno za vozače. Bez naloga i lozinke."}}
 
 # ---------------- Startseite ----------------
+def org_ld():
+    S = CFG.get("social", {})
+    org = {"@context":"https://schema.org","@graph":[
+      {"@type":"Organization","@id":SITE+"#org","name":"Fahrerjobs direkt","alternateName":"TACHOJOBS","url":SITE,
+       "logo":{"@type":"ImageObject","url":SITE+"icons/icon-512.png","width":512,"height":512},
+       "parentOrganization":{"@type":"Organization","name":"PS Personalvermittlung","url":"https://www.ps-personalvermittlung.de/"},
+       "contactPoint":{"@type":"ContactPoint","telephone":TEL.replace(" ",""),"email":MAIL,"contactType":"customer service","availableLanguage":["de","en","pl","ro","sq","bs"]},
+       "sameAs":[v for v in S.values() if v]},
+      {"@type":"WebSite","@id":SITE+"#web","name":"Fahrerjobs direkt","url":SITE,"publisher":{"@id":SITE+"#org"},"inLanguage":"de"}]}
+    return '<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>'
+
 def index():
     p = CFG["preise"]
     stats_jobs = len(JOBS)
-    return head("Fahrerjobs direkt – LKW-, Bus- und Zustellfahrer-Jobs | Nur Fahrer", "Das Jobportal nur für Berufskraftfahrer: LKW CE, Bus D, Zustellung. Bewerben in 60 Sekunden per Handy – kostenlos, ohne Konto. Für Arbeitgeber: Stellenanzeige ab "+p["start"]["preis"]+" €.", "", hreflang()) + nav() + f'''
+    return head("Fahrerjobs direkt – LKW-, Bus- und Zustellfahrer-Jobs | Nur Fahrer", "Das Jobportal nur für Berufskraftfahrer: LKW CE, Bus D, Zustellung. Bewerben in 60 Sekunden per Handy – kostenlos, ohne Konto. Für Arbeitgeber: Stellenanzeige ab "+p["start"]["preis"]+" €.", "", hreflang() + org_ld()) + nav() + f'''
 <main>
 <section class="hero"><video autoplay muted loop playsinline preload="metadata" poster="{MEDIA}lkw.jpg"><source src="{MEDIA}lkw.mp4" type="video/mp4"></video><div class="road" aria-hidden="true"></div>
 <div class="w">

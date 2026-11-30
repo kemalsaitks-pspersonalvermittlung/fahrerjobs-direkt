@@ -3,21 +3,24 @@
   "id": "lkw-ce-mittelrhein",
   "titel": "LKW-Fahrer CE (m/w/d)",
   "kategorie": "lkw",
-  "ort": "Raum Mittelrhein / Rheingau",
+  "ort": "Lorch am Rhein (Rheingau)",
   "land": "DE",
   "fuehrerschein": [
+   "C",
    "CE",
    "Code 95"
   ],
-  "tour": "Fernverkehr",
-  "heimkehr": "Auf Anfrage",
+  "tour": "Fernverkehr DE & Europa",
+  "heimkehr": "Wochenende am Standort",
   "fahrzeug": "Sattelzug",
   "anstellung": "Vollzeit, Festanstellung",
-  "lohn": "Im Gespräch",
+  "lohn": "3.150 € brutto + Spesen",
   "punkte": [
-   "CE + Code 95 + Fahrerkarte",
-   "Festanstellung mit Spesen",
-   "Mehrere Stellen frei"
+   "3.150 € brutto plus 28 € Spesen pro Tag (auch Mo und Fr)",
+   "Touren: DE, Benelux, A, CH, DK, NO, CZ",
+   "25–32 Urlaubstage, Weihnachts- und Urlaubsgeld",
+   "Moderne Fahrzeuge, keine Schichtarbeit",
+   "EU-Bewerber auch ohne Deutschkenntnisse willkommen – Hilfe bei Führerscheinumschreibung und Arbeitserlaubnis (je nach Voraussetzungen)"
   ],
   "arbeitgeber": "Über PS Personalvermittlung",
   "logo": "",
@@ -106,6 +109,125 @@
   "paket": "ps",
   "top": false,
   "online_seit": "2026-11-29",
+  "online_bis": "2027-03-31",
+  "antwort48": true
+ },
+ {
+  "id": "lkw-ce-nahverkehr-knuellwald",
+  "titel": "LKW-Fahrer CE Nahverkehr (m/w/d) – Dauernachtschicht",
+  "kategorie": "lkw",
+  "ort": "Knüllwald bei Kassel",
+  "land": "DE",
+  "fuehrerschein": [
+   "CE",
+   "Code 95"
+  ],
+  "tour": "Nahverkehr",
+  "heimkehr": "Täglich",
+  "fahrzeug": "LKW",
+  "anstellung": "Vollzeit, unbefristet nach 6 Monaten Probezeit",
+  "lohn": "ca. 3.000 € netto/Monat",
+  "punkte": [
+   "Ca. 3.000 € netto im Monat inklusive Spesen (Steuerklasse 1)",
+   "Mo–Fr 22:00–07:00 Uhr, Überstunden werden bezahlt",
+   "Alternative Schicht 15:00–00:00 Uhr mit 200 € netto mehr im Monat: VW-Teile abholen und nachts an VW-Autohäuser liefern",
+   "Unterkunft möglich, ca. 400–450 € im Monat",
+   "Direkteinstellung beim Arbeitgeber",
+   "Gute Deutschkenntnisse für die Alternativschicht"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": true,
+  "online_seit": "2026-11-30",
+  "online_bis": "2027-03-31",
+  "antwort48": true
+ },
+ {
+  "id": "lkw-ce-nahverkehr-standorte",
+  "titel": "LKW-Fahrer CE Nahverkehr (m/w/d) – Dauernachtschicht",
+  "kategorie": "lkw",
+  "ort": "Nürnberg, Röbel/Müritz, Bremen",
+  "land": "DE",
+  "fuehrerschein": [
+   "CE",
+   "Code 95"
+  ],
+  "tour": "Nahverkehr",
+  "heimkehr": "Täglich",
+  "fahrzeug": "LKW",
+  "anstellung": "Vollzeit, Festanstellung",
+  "lohn": "Je nach Standort",
+  "punkte": [
+   "Tägliche Transporttouren im Nahverkehr",
+   "Dauernachtschicht, ab sofort",
+   "Konditionen werden je Standort mitgeteilt",
+   "Unterkunft kann bei Bedarf gestellt werden",
+   "Bitte bei der Bewerbung den Wunsch-Standort angeben"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": false,
+  "online_seit": "2026-11-30",
+  "online_bis": "2027-03-31",
+  "antwort48": true
+ },
+ {
+  "id": "transportfahrer-b-berlin",
+  "titel": "Transportfahrer Kl. B (m/w/d) – Paketzustellung",
+  "kategorie": "zustellung",
+  "ort": "Berlin",
+  "land": "DE",
+  "fuehrerschein": [
+   "B"
+  ],
+  "tour": "Nahverkehr",
+  "heimkehr": "Täglich",
+  "fahrzeug": "Transporter",
+  "anstellung": "Vollzeit",
+  "lohn": "16,80 €/Std. + 14 € Spesen",
+  "punkte": [
+   "Paketzustellung für Amazon",
+   "16,80 € brutto pro Stunde plus 14 € Spesen netto pro Tag",
+   "Unterkunft kann gestellt werden",
+   "Start ab sofort",
+   "Bewerbung nur mit gültiger Arbeitserlaubnis"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": false,
+  "online_seit": "2026-11-30",
+  "online_bis": "2027-03-31",
+  "antwort48": true
+ },
+ {
+  "id": "lkw-ce-montage-nuernberg",
+  "titel": "LKW-Fahrer CE & Montage Schutzplanken (m/w/d)",
+  "kategorie": "lkw",
+  "ort": "Nürnberg",
+  "land": "DE",
+  "fuehrerschein": [
+   "CE"
+  ],
+  "tour": "Baustellenverkehr",
+  "heimkehr": "Auf Anfrage",
+  "fahrzeug": "LKW",
+  "anstellung": "Vollzeit, Direktvermittlung",
+  "lohn": "ab 20 € brutto/Stunde",
+  "punkte": [
+   "Haupttätigkeit Montage von Schutzplanken, nebenbei LKW fahren (CE)",
+   "Startgehalt ab 20 € pro Stunde",
+   "Plus Spesen, Urlaubsgeld und Weihnachtsgeld",
+   "Unterkunft kann gestellt werden",
+   "Ab sofort – Bewerbung nur mit gültigen EU-Dokumenten"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": false,
+  "online_seit": "2026-11-30",
   "online_bis": "2027-03-31",
   "antwort48": true
  }
