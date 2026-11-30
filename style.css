@@ -276,3 +276,10 @@ footer .pb.pt{width:auto;padding:0 12px;background:var(--panel2);color:#D5DBE4;f
 .adx.house{border-style:dashed;background:transparent}
 .side .adx{padding:20px;margin-top:8px}.side .adx b{font-size:20px}
 @media(max-width:900px){.pr[style*="repeat(2"]{grid-template-columns:1fr!important}}
+
+button.adx{font:inherit;text-align:left;width:100%;cursor:pointer}
+.adx .tip{font-size:13px;color:var(--mute);font-weight:600}
+.adx.demo[aria-expanded=true]{border-color:var(--sig)}.adx.demo[aria-expanded=true] .tip{display:none}
+.wpinfo{margin-top:14px;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);display:grid;gap:10px}
+.wpinfo h3{font-size:22px;margin:4px 0 0}.wpinfo ol,.wpinfo ul{margin:0;padding-left:20px;color:#C9D0DA;line-height:1.6}.wpinfo p{margin:0;color:#C9D0DA}
+.wpinfo .btn{justify-self:start;margin-top:6px}

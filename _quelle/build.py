@@ -275,7 +275,13 @@ def werben():
 <div><div class="eye rv">Anfrage</div><h2 class="rv" style="font-size:clamp(36px,4.6vw,64px)">Werbepartner <em>werden.</em></h2>
 <p class="lead rv" style="margin-top:18px">Schicken Sie uns kurz Ihre Daten. Wir melden uns innerhalb eines Werktags mit einem Vorschlag für Ihre Anzeige – Sie zahlen erst, wenn alles passt.</p>
 <p class="note rv" style="margin-top:18px">Lieber direkt sprechen? <a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p>
-<div class="rv" style="margin-top:26px;max-width:420px">{_wp_card({"name":"Ihr Unternehmen","text":"So sieht Ihre Anzeige aus: Logo, Name, ein bis zwei Sätze und ein Link zu Ihrer Seite.","link":"#anfrage","cta":"Mehr erfahren"})}</div></div>
+<div class="rv" style="margin-top:26px;max-width:460px"><button type="button" class="adx demo" id="wpDemo" aria-expanded="false" aria-controls="wpInfo"><span class="ad">Anzeige · Beispiel</span><div class="hd"><b>Ihr Unternehmen</b></div><p>So sieht Ihre Anzeige aus: Logo, Name, ein bis zwei Sätze und ein Link zu Ihrer Seite.</p><span class="go">Mehr erfahren <span aria-hidden="true">→</span></span><span class="tip">Klicken Sie hier – so funktioniert es</span></button>
+<div class="wpinfo" id="wpInfo" hidden><h3>Das passiert beim Klick</h3>
+<ol><li>Der Fahrer sieht Ihre Anzeige in der Jobliste, neben einer Stelle oder bei den News.</li><li>Ein Klick öffnet <b>Ihre Website</b> in einem neuen Tab – zum Beispiel Ihre Seite zur Mitgliedschaft, Ihr Kursangebot oder Ihr Kontaktformular.</li><li>Das Portal bleibt offen. Der Fahrer sucht danach einfach weiter nach Jobs.</li></ol>
+<h3>Das brauchen wir von Ihnen</h3>
+<ul><li>Logo (PNG oder SVG)</li><li>Name und Anzeigentext, höchstens 160 Zeichen</li><li>Link zu Ihrer Zielseite</li><li>Text für den Button, z. B. „Jetzt Mitglied werden“ oder „Kurs ansehen“</li></ul>
+<p>Wir prüfen die Anzeige und schalten sie innerhalb eines Werktags nach Ihrer Zusage frei. Änderungen am Text sind jederzeit kostenlos möglich.</p>
+<a class="btn y" href="#wpForm">Jetzt unverbindlich anfragen →</a></div></div></div>
 <form class="f rv" id="wpForm" action="https://formsubmit.co/{MAIL}" method="POST" novalidate>
 <input type="hidden" name="_subject" value="Werbeanfrage (Fahrerjobs direkt)"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="{SITE}werben.html?gesendet=1#anfrage">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -290,7 +296,7 @@ def werben():
 <button class="btn y" type="submit">Anfrage senden →</button>
 <p class="note">Unverbindlich. Kosten entstehen erst nach Ihrer Zusage zu unserem Angebot.</p></form>
 </div></section></main>
-<script>(function(){{var q=new URLSearchParams(location.search),s=document.getElementById("wpPaket"),k=q.get("paket");if(k&&s&&s.querySelector('option[value="'+k+'"]'))s.value=k;if(q.get("gesendet")){{var o=document.getElementById("wpOk");o&&(o.hidden=false)}}}})();</script>''' + foot()
+<script>(function(){{var q=new URLSearchParams(location.search),s=document.getElementById("wpPaket"),k=q.get("paket");if(k&&s&&s.querySelector('option[value="'+k+'"]'))s.value=k;if(q.get("gesendet")){{var o=document.getElementById("wpOk");o&&(o.hidden=false)}}var d=document.getElementById("wpDemo"),i=document.getElementById("wpInfo");d&&d.addEventListener("click",function(){{var o=i.hidden;i.hidden=!o;d.setAttribute("aria-expanded",o);if(o)i.scrollIntoView({{behavior:"smooth",block:"nearest"}})}});}})();</script>''' + foot()
 
 def pricing():
     p = CFG["preise"]; out = '<div class="pr">'
