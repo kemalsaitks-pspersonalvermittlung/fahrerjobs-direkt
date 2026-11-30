@@ -321,5 +321,67 @@
    "Deutsch- oder Türkischkenntnisse",
    "Langfristige Perspektive"
   ]
+ },
+ {
+  "id": "transportfahrer-b-bremen",
+  "titel": "Transportfahrer Kl. B (m/w/d) – 20 Stellen",
+  "kategorie": "zustellung",
+  "ort": "Bremen",
+  "land": "DE",
+  "fuehrerschein": [
+   "B"
+  ],
+  "tour": "Nahverkehr",
+  "heimkehr": "Täglich",
+  "fahrzeug": "Transporter",
+  "anstellung": "Vollzeit",
+  "lohn": "15,70 €/Std. + Spesen",
+  "punkte": [
+   "15,70 € brutto pro Stunde",
+   "Steuerfreie Spesen: 12 € pro vollem Arbeitstag ab 21 Arbeitstagen im Monat (15–20 Tage: 6 €), im ersten Monat immer 12 €",
+   "Zuverlässigkeitsprämie: 100 € brutto im Monat",
+   "Telematik-Bonus für sicheres Fahren: bis 100 € brutto im Monat",
+   "Fahrzeugmitnahme möglich",
+   "Unterkunft kann gestellt werden",
+   "Führerschein Klasse B und polizeiliches Führungszeugnis erforderlich"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": true,
+  "online_seit": "2026-11-30",
+  "online_bis": "2027-03-31",
+  "antwort48": true
+ },
+ {
+  "id": "transportfahrer-b-salzgitter",
+  "titel": "Transportfahrer Kl. B (m/w/d) – 20 Stellen",
+  "kategorie": "zustellung",
+  "ort": "Salzgitter",
+  "land": "DE",
+  "fuehrerschein": [
+   "B"
+  ],
+  "tour": "Nahverkehr",
+  "heimkehr": "Täglich",
+  "fahrzeug": "Transporter",
+  "anstellung": "Vollzeit",
+  "lohn": "15,70 €/Std. + Spesen",
+  "punkte": [
+   "15,70 € brutto pro Stunde",
+   "Steuerfreie Spesen: 12 € pro vollem Arbeitstag ab 21 Arbeitstagen im Monat (15–20 Tage: 6 €), im ersten Monat immer 12 €",
+   "Zuverlässigkeitsprämie: 100 € brutto im Monat",
+   "Telematik-Bonus für sicheres Fahren: bis 100 € brutto im Monat",
+   "Fahrzeugmitnahme möglich",
+   "Unterkunft kann gestellt werden",
+   "Führerschein Klasse B und polizeiliches Führungszeugnis erforderlich"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": true,
+  "online_seit": "2026-11-30",
+  "online_bis": "2027-03-31",
+  "antwort48": true
  }
 ]
