@@ -230,5 +230,35 @@
   "online_seit": "2026-11-30",
   "online_bis": "2027-03-31",
   "antwort48": true
+ },
+ {
+  "id": "transportfahrer-b-neubrandenburg",
+  "titel": "Transportfahrer Kl. B (m/w/d) – Paketzustellung, 10 Stellen",
+  "kategorie": "zustellung",
+  "ort": "Neubrandenburg",
+  "land": "DE",
+  "fuehrerschein": [
+   "B"
+  ],
+  "tour": "Nahverkehr",
+  "heimkehr": "Täglich",
+  "fahrzeug": "Transporter",
+  "anstellung": "Vollzeit",
+  "lohn": "16,20 €/Std. + 14 € Spesen",
+  "punkte": [
+   "10 Transportfahrer gesucht – Paketzustellung für Amazon",
+   "16,20 € brutto pro Stunde plus 14 € Spesen pro Tag",
+   "6-Tage-Woche",
+   "Fahrzeugmitnahme möglich",
+   "Unterkunft im Doppelzimmer für 400 € im Monat",
+   "Bewerbung nur mit gültiger Arbeitserlaubnis"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": true,
+  "online_seit": "2026-11-30",
+  "online_bis": "2027-03-31",
+  "antwort48": true
  }
 ]
