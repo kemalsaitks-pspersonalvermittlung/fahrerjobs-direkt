@@ -260,5 +260,66 @@
   "online_seit": "2026-11-30",
   "online_bis": "2027-03-31",
   "antwort48": true
+ },
+ {
+  "land": "DE",
+  "anstellung": "Vollzeit",
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "online_seit": "2026-11-30",
+  "online_bis": "2027-03-31",
+  "antwort48": true,
+  "kategorie": "lkw",
+  "tour": "Nahverkehr",
+  "heimkehr": "Täglich",
+  "id": "lkw-ce-container-hannover",
+  "titel": "LKW-Fahrer CE (m/w/d) – Containertransport, mehrere Stellen",
+  "ort": "Hannover",
+  "fuehrerschein": [
+   "CE"
+  ],
+  "fahrzeug": "Container-LKW",
+  "lohn": "bis 3.500 € netto/Monat",
+  "top": true,
+  "punkte": [
+   "Transport und Auslieferung von Containern im Raum Hannover und Umgebung",
+   "Verdienst bis zu 3.500 € netto im Monat",
+   "Arbeitsbeginn täglich ca. 06:00 Uhr, Ende ca. 17:00 Uhr – je nach Aufträgen",
+   "180 bis 200 Arbeitsstunden im Monat",
+   "Berufserfahrung von Vorteil",
+   "Deutschkenntnisse wünschenswert, aber nicht zwingend",
+   "Sicherer, langfristiger Arbeitsplatz"
+  ]
+ },
+ {
+  "land": "DE",
+  "anstellung": "Vollzeit",
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "online_seit": "2026-11-30",
+  "online_bis": "2027-03-31",
+  "antwort48": true,
+  "kategorie": "lkw",
+  "tour": "Nahverkehr",
+  "heimkehr": "Täglich",
+  "id": "lkw-c-nahverkehr-koeln",
+  "titel": "LKW-Fahrer Klasse C (m/w/d) – Nahverkehr, Mo–Fr",
+  "ort": "Köln",
+  "fuehrerschein": [
+   "C"
+  ],
+  "fahrzeug": "Solo-LKW",
+  "lohn": "2.400–2.600 € netto/Monat",
+  "top": false,
+  "punkte": [
+   "Nahverkehr in Köln",
+   "2.400 bis 2.600 € netto im Monat",
+   "Montag bis Freitag, geregelte Arbeitstage",
+   "Start sofort möglich",
+   "Deutsch- oder Türkischkenntnisse",
+   "Langfristige Perspektive"
+  ]
  }
 ]
