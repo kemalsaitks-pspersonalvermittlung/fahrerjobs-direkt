@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Baut fahrerjobs-direkt (statische Seite) aus src/ ins Repo-Root (eine Ebene über _quelle/)."""
-import json, os, shutil, html, datetime, hashlib
+import json, os, re, shutil, html, datetime, hashlib, urllib.parse
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
 OUT = os.environ.get("FJ_OUT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEEP = ("fonts","_quelle","marketing","README.md","CNAME")  # bleibt beim Neubau erhalten (dazu alle Punkt-Dateien wie .git, .nojekyll, und die Google-Bestätigungsdatei google*.html)
@@ -66,13 +66,34 @@ def nav(prefix=""):
 <nav id="menu"><a href="{p}index.html#jobs">Jobs</a><a href="{p}index.html#bewerben">Für Fahrer</a><a href="{p}arbeitgeber.html">Für Arbeitgeber</a><a href="{p}arbeitgeber.html#preise">Preise</a><a href="{p}news.html">News</a><button class="inst" type="button" data-inst hidden>App laden</button><a class="btn y" href="{p}arbeitgeber.html#anzeige">Stellenanzeige aufgeben</a></nav>
 </div></header>'''
 
+# ---------------- Marken-Icons (Simple Icons, CC0) ----------------
+def _brand(n):
+    t = open(os.path.join(SRC, "brand", n + ".svg"), encoding="utf8").read()
+    return re.search(r'<path d="([^"]+)"', t).group(1)
+LI_PATH = "M6.9 8.9H3.6V20h3.3V8.9zM5.2 3.6a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-1.6-4.9-4.3-4.9-1.6 0-2.6.9-3 1.6V8.9H9.9V20h3.3v-5.8c0-1.5.3-3 2.2-3s1.9 1.8 1.9 3.1V20h3.3l-.2-6.4z"
+PAY_STYLE = {"visa":("Visa","#1A1F71","#fff"),"mastercard":("Mastercard","#EB001B","#fff"),"applepay":("Apple Pay","#000","#fff"),"klarna":("Klarna","#0B051D","#FFB3C7")}
+def pay_badges():
+    out = ""
+    for k in CFG.get("zahlungsarten", []):
+        name, fg, bg = PAY_STYLE[k]
+        out += f'<span class="pb" style="background:{bg}" title="{name}" role="img" aria-label="{name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="{fg}" d="{_brand(k)}"/></svg></span>'
+    return out + '<span class="pb pt">Überweisung</span>'
+def social_links():
+    S = CFG.get("social", {}); out = ""
+    for k, lab, path, bg in (("instagram","Instagram",_brand("instagram"),"radial-gradient(circle at 30% 110%,#fdf497 0,#fd5949 45%,#d6249f 60%,#285AEB 95%)"),("facebook","Facebook",_brand("facebook"),"#1877F2"),("linkedin","LinkedIn",LI_PATH,"#0A66C2")):
+        if S.get(k): out += f'<a class="so" href="{S[k]}" target="_blank" rel="noopener" aria-label="{lab}" style="background:{bg}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="{path}"/></svg></a>'
+    return out
+def wa_fab():
+    return f'<a class="wa-fab" href="{WA}?text=' + urllib.parse.quote("Hallo, ich habe eine Frage zu Fahrerjobs direkt.") + f'" target="_blank" rel="noopener" aria-label="WhatsApp: {TEL}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="{_brand("whatsapp")}"/></svg></a>'
+
 def foot(p=""):
     y = datetime.date.today().year
     return f'''<footer><div class="w"><div><a class="logo" href="{p}index.html">{LOGO}<b>FAHRERJOBS</b><i>DIREKT</i></a>
 <p style="max-width:420px">Das Stellenportal nur für Berufskraftfahrer – LKW, Bus und Zustellung. Ein Angebot von PS Personalvermittlung, Sulzfeld.</p>
 <p>© {y} PS Personalvermittlung · Inhaber Kemalj Sait</p></div>
 <div><nav><a href="{p}index.html#jobs">Jobs</a><a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a></nav>
-<p><a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p><p class="lng">{" · ".join(f'<a href="{p}{"" if l=="de" else l+"/"}index.html" hreflang="{l}">{LNAME[l]}</a>' for l in LANGS)}</p></div></div></footer>
+<p><a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></p><div class="soc">{social_links()}</div><p class="lng">{" · ".join(f'<a href="{p}{"" if l=="de" else l+"/"}index.html" hreflang="{l}">{LNAME[l]}</a>' for l in LANGS)}</p></div></div>
+<div class="w pays"><span class="pl">Sicher bezahlen</span>{pay_badges()}<span class="pl">Für Fahrer immer kostenlos.</span></div></footer>{wa_fab()}
 <div class="ios" id="iosHint" hidden role="dialog" aria-label="App installieren"><div><b>App auf den Home-Bildschirm</b><p>Tippe unten auf <span class="sh" aria-label="Teilen">⬆︎</span> <b>Teilen</b> und dann auf <b>„Zum Home-Bildschirm“</b>.</p><button type="button" class="btn y" id="iosOk">Verstanden</button></div></div>
 <script>window.SWP="{p}";</script><script src="{p}app.js?v={VER}"></script></body></html>'''
 
