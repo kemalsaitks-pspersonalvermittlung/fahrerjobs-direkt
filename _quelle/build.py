@@ -259,7 +259,7 @@ def werben():
     opts_pk = "".join(f'<option value="{k["key"]}">{E(k["name"])} – {k["preis"]} € / Monat</option>' for k in pk) + '<option value="beratung">Weiß ich noch nicht – bitte beraten</option>'
     return head("Werbung schalten bei Fahrerjobs direkt – Berufskraftfahrer erreichen", "Werbepartner werden: Krankenkassen, Versicherungen, Fahrschulen und Werkstätten erreichen Berufskraftfahrer aus der EU und dem Westbalkan – in 6 Sprachen, ab "+str(min(int(k["preis"]) for k in pk))+" € im Monat.", "werben.html") + nav() + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / Werbung schalten</div><div class="eye">Für Werbepartner</div>
-<h1>Berufskraftfahrer <em>erreichen.</em></h1><p class="lead" style="margin-top:22px">Fahrerjobs direkt ist das Jobportal nur für LKW-, Bus- und Zustellfahrer – in Deutsch, Englisch, Polnisch, Rumänisch, Albanisch und Bosnisch. Ihre Werbung erscheint dort, wo Fahrer nach ihrem nächsten Job suchen. Ohne Streuverlust.</p></div></section>
+<h1>Berufs&shy;kraftfahrer <em>erreichen.</em></h1><p class="lead" style="margin-top:22px">Fahrerjobs direkt ist das Jobportal nur für LKW-, Bus- und Zustellfahrer – in Deutsch, Englisch, Polnisch, Rumänisch, Albanisch und Bosnisch. Ihre Werbung erscheint dort, wo Fahrer nach ihrem nächsten Job suchen. Ohne Streuverlust.</p></div></section>
 <section style="padding-top:20px"><div class="w"><div class="eye rv">Für wen</div><h2 class="rv">Passt zu Fahrern. <em>Passt zu Ihnen.</em></h2>
 <div class="chips rv" style="margin-top:26px">{"".join(f'<span class="chip" style="cursor:default">{E(b)}</span>' for b in WP["branchen"])}</div>
 <div class="usp" style="grid-template-columns:repeat(3,1fr);margin-top:40px">
