@@ -1,5 +1,15 @@
 [
  {
+  "id": "maut-2027-litauen-niederlande",
+  "datum": "2026-11-29",
+  "tag": "Maut",
+  "fuer": "beide",
+  "titel": "Maut 2027: Litauen rechnet nach Kilometern ab, Niederlande beenden Maut-Rabatt",
+  "text": "Ab 1. Januar 2027 ersetzt Litauen die Vignette für Transporter und Lkw durch die streckenabhängige Maut „Via Toll“ auf rund 2.851 km Straßennetz – für einen Euro-VI-40-Tonner sind laut Übersicht 0,118 € je km ohne MwSt. fällig statt bisher 23 € pro Tag. In den Niederlanden endet zum Jahreswechsel der befristete Rabatt von 22,3 Prozent; dadurch steigt etwa der Satz für einen 40-t-Lkw Euro 6 (CO₂-Klasse 1) von 0,156 auf 0,206 € je km.",
+  "quelle": "routecalc.eu",
+  "url": "https://routecalc.eu/blog/lkw-maut-aenderungen-2027-europa/"
+ },
+ {
   "id": "oesterreich-maut-2027",
   "datum": "2026-11-27",
   "tag": "Maut",
