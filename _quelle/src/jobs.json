@@ -1,5 +1,83 @@
 [
  {
+  "id": "lkw-c-adr-nahverkehr-haan",
+  "titel": "LKW-Fahrer Klasse C mit ADR (m/w/d) – Nahverkehr, Mo–Fr",
+  "kategorie": "lkw",
+  "ort": "Haan (bei Düsseldorf)",
+  "land": "DE",
+  "fuehrerschein": [
+   "C",
+   "ADR"
+  ],
+  "tour": "Nahverkehr",
+  "heimkehr": "Täglich",
+  "fahrzeug": "LKW (Klasse C)",
+  "anstellung": "Vollzeit, Festanstellung",
+  "lohn": "2.700–3.200 € netto/Monat",
+  "punkte": [
+   "Nahverkehr ab Haan, Gefahrguttransporte (ADR)",
+   "2.700 bis 3.200 € netto im Monat (Steuerklasse 1), Samstagsarbeit wird zusätzlich vergütet",
+   "Montag bis Freitag, ca. 10 Stunden täglich",
+   "Voraussetzungen: Führerschein Klasse C, gültiger ADR-Schein, Deutsch mindestens B1",
+   "Nur für Bewerber mit Wohnsitz in der Nähe von Haan – keine Unterkunft, Anfahrt selbst organisiert",
+   "Start sofort – offizielle Festanstellung, pünktliche Gehaltszahlung, langfristige Zusammenarbeit"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": true,
+  "online_seit": "2026-12-01",
+  "online_bis": "2027-03-31",
+  "antwort48": true,
+  "google": {
+   "orte": [
+    {
+     "ort": "Haan",
+     "region": "Nordrhein-Westfalen"
+    }
+   ]
+  }
+ },
+ {
+  "id": "lkw-c-adr-nahverkehr-kassel",
+  "titel": "LKW-Fahrer Klasse C mit ADR (m/w/d) – Nahverkehr, Mo–Fr",
+  "kategorie": "lkw",
+  "ort": "Kassel",
+  "land": "DE",
+  "fuehrerschein": [
+   "C",
+   "ADR"
+  ],
+  "tour": "Nahverkehr",
+  "heimkehr": "Täglich",
+  "fahrzeug": "LKW (Klasse C)",
+  "anstellung": "Vollzeit, Festanstellung",
+  "lohn": "2.700–3.200 € netto/Monat",
+  "punkte": [
+   "Nahverkehr ab Kassel, Gefahrguttransporte (ADR)",
+   "2.700 bis 3.200 € netto im Monat (Steuerklasse 1), Samstagsarbeit wird zusätzlich vergütet",
+   "Montag bis Freitag, ca. 10 Stunden täglich",
+   "Voraussetzungen: Führerschein Klasse C, gültiger ADR-Schein, Deutsch mindestens B1",
+   "Nur für Bewerber mit Wohnsitz in der Nähe von Kassel – keine Unterkunft, Anfahrt selbst organisiert",
+   "Start sofort – offizielle Festanstellung, pünktliche Gehaltszahlung, langfristige Zusammenarbeit"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": true,
+  "online_seit": "2026-12-01",
+  "online_bis": "2027-03-31",
+  "antwort48": true,
+  "google": {
+   "orte": [
+    {
+     "ort": "Kassel",
+     "region": "Hessen"
+    }
+   ]
+  }
+ },
+ {
   "id": "lkw-ce-mittelrhein",
   "titel": "LKW-Fahrer CE (m/w/d)",
   "kategorie": "lkw",
