@@ -404,13 +404,29 @@ def danke(kind):
     return head("Danke | Fahrerjobs direkt", "Vielen Dank.", f"danke-{kind}.html", '<meta name="robots" content="noindex">') + nav() + f'<main><section class="ph" style="min-height:80vh"><div class="w">{body}</div></section></main><script>window.PAY={json.dumps(CFG["zahlungslinks"])};window.PREISE={json.dumps(preise_js(),ensure_ascii=False)};</script>' + foot()
 
 # ---------------- Stellen-Einzelseiten (Google for Jobs) ----------------
+def job_locations(j):
+    """Arbeitsort(e) für Google; Straße/PLZ nur, wenn in jobs.json hinterlegt (nie erfunden)."""
+    orte = j.get("google", {}).get("orte") or [{"ort": j["ort"]}]
+    out = []
+    for o in orte:
+        a = {"@type":"PostalAddress","addressLocality":o["ort"],"addressCountry":j["land"]}
+        for src, dst in (("region","addressRegion"),("plz","postalCode"),("strasse","streetAddress")):
+            if o.get(src): a[dst] = o[src]
+        out.append({"@type":"Place","address":a})
+    return out[0] if len(out) == 1 else out
 def jobpage(j):
     ld = {"@context":"https://schema.org/","@type":"JobPosting","title":j["titel"],
           "description":"<p>"+E(j["titel"])+" – "+E(j["tour"])+", "+E(j["ort"])+".</p><ul>"+"".join(f"<li>{E(x)}</li>" for x in j["punkte"])+"</ul><p>Führerschein: "+E(", ".join(j["fuehrerschein"]))+". Fahrzeug: "+E(j["fahrzeug"])+". Heimkehr: "+E(j["heimkehr"])+".</p>",
           "datePosted":j["online_seit"],"validThrough":j["online_bis"]+"T23:59","employmentType":"FULL_TIME",
           "hiringOrganization":{"@type":"Organization","name":"PS Personalvermittlung" if j["paket"]=="ps" else j["arbeitgeber"],"sameAs":"https://www.ps-personalvermittlung.de/" if j["paket"]=="ps" else None},
-          "jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":j["ort"],"addressCountry":j["land"]}},
+          "jobLocation":job_locations(j),
           "directApply":True,"industry":"Transport und Logistik"}
+    g = j.get("google", {})
+    if g.get("lohn_min"):  # nur belegte Bruttolöhne / Stundenlöhne, nie geschätzt
+        val = {"@type":"QuantitativeValue","unitText":g["lohn_einheit"]}
+        if g.get("lohn_max"): val.update(minValue=g["lohn_min"], maxValue=g["lohn_max"])
+        else: val["value"] = g["lohn_min"]
+        ld["baseSalary"] = {"@type":"MonetaryAmount","currency":"EUR","value":val}
     if ld["hiringOrganization"]["sameAs"] is None: del ld["hiringOrganization"]["sameAs"]
     if j.get("logo"): ld["hiringOrganization"]["logo"] = j["logo"] if j["logo"].startswith("http") else SITE + j["logo"]
     facts = "".join(f'<div><small>{k}</small><b>{E(v)}</b></div>' for k,v in [("Führerschein"," + ".join(j["fuehrerschein"])),("Tour",j["tour"]),("Heimkehr",j["heimkehr"]),("Fahrzeug",j["fahrzeug"]),("Anstellung",j["anstellung"]),("Lohn",j["lohn"])])
