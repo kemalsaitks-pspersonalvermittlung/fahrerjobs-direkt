@@ -1,5 +1,47 @@
 [
  {
+  "id": "lkw-ce-lebensmittel-moeckmuehl",
+  "titel": "LKW-Fahrer CE (m/w/d) – Lebensmitteltransport, 5 Stellen",
+  "kategorie": "lkw",
+  "ort": "Möckmühl (Landkreis Heilbronn)",
+  "land": "DE",
+  "fuehrerschein": [
+   "CE",
+   "Code 95",
+   "Fahrerkarte"
+  ],
+  "tour": "Ein- und Mehrtagestouren",
+  "heimkehr": "Nach Dienstplan",
+  "fahrzeug": "Sattel- und Jumbozug",
+  "anstellung": "Vollzeit, 40-Stunden-Woche",
+  "lohn": "3.000 € brutto + 14–26 € Spesen",
+  "punkte": [
+   "3.000 € brutto Grundgehalt im Monat plus 14–26 € Spesen",
+   "Ein- und Mehrtagestouren im Lebensmitteltransport mit Sattel- und Jumbozügen, gelegentlich Be- und Entladung",
+   "40-Stunden-Woche: 5 Arbeitstage und 2 freie Tage pro Woche, Einsatz Mo–So nach Dienstplan",
+   "Voraussetzungen: Führerschein CE, Code 95, gültige Fahrerkarte, Deutsch- oder Englischkenntnisse, Bereitschaft zu Schicht- und Wochenendarbeit",
+   "Erfahrung im Lebensmitteltransport von Vorteil",
+   "5 Fahrer gesucht – Start sofort, offizielle Festanstellung in Deutschland, langfristige Beschäftigung"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": true,
+  "online_seit": "2026-12-01",
+  "online_bis": "2027-03-31",
+  "antwort48": true,
+  "google": {
+   "orte": [
+    {
+     "ort": "Möckmühl",
+     "region": "Baden-Württemberg"
+    }
+   ],
+   "lohn_min": 3000,
+   "lohn_einheit": "MONTH"
+  }
+ },
+ {
   "id": "lkw-c-adr-nahverkehr-haan",
   "titel": "LKW-Fahrer Klasse C mit ADR (m/w/d) – Nahverkehr, Mo–Fr",
   "kategorie": "lkw",
