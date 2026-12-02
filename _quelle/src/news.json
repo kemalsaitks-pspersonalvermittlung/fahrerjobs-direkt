@@ -1,5 +1,25 @@
 [
  {
+  "id": "digitaler-fuehrerschein-2026",
+  "datum": "2026-12-02",
+  "tag": "Führerschein",
+  "fuer": "fahrer",
+  "titel": "Digitaler Führerschein soll bis Mitte Dezember in der i-Kfz-App starten",
+  "text": "Laut Bundesverkehrsministerium soll der Führerschein bis Mitte Dezember 2026 auf dem Smartphone verfügbar sein; bis das Lichtbild eingebunden ist, muss zusätzlich Ausweis oder Pass mitgeführt werden. Die digitale Version gilt zunächst nur in Deutschland – wer ins Ausland fährt, braucht weiterhin den Kartenführerschein.",
+  "quelle": "VerkehrsRundschau",
+  "url": "https://www.verkehrsrundschau.de/nachrichten/vermischtes/digitaler-fuehrerschein-soll-bis-mitte-dezember-starten-3942469"
+ },
+ {
+  "id": "eu-verkehrsverstoesse-2027",
+  "datum": "2026-12-02",
+  "tag": "Recht",
+  "fuer": "beide",
+  "titel": "Verkehrsverstöße im EU-Ausland: Verfolgung wird bis Juli 2027 ausgeweitet",
+  "text": "Nach einer EU-Richtlinie tauschen die Mitgliedstaaten künftig Halterdaten zu 18 Arten von Verkehrsverstößen aus, darunter zu dichtes Auffahren und gefährliches Überholen; Bußgelder aus anderen EU-Ländern können so häufiger vollstreckt werden. Die nationale Umsetzung muss bis 20. Juli 2027 erfolgen.",
+  "quelle": "VerkehrsRundschau",
+  "url": "https://verkehrsrundschau.de/nachrichten/vermischtes/spritpreis-fuehrerschein-bussgeldverfolgung-das-ist-2027-neu-im-verkehr-3944003"
+ },
+ {
   "id": "maut-2027-litauen-niederlande",
   "datum": "2026-12-01",
   "tag": "Maut",
