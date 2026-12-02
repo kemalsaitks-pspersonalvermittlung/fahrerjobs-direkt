@@ -611,5 +611,47 @@
    "lohn_min": 15.7,
    "lohn_einheit": "HOUR"
   }
+ },
+ {
+  "id": "lkw-c-nahverkehr-ginsheim",
+  "titel": "LKW-Fahrer C/CE (m/w/d) – Nahverkehr, feste Touren",
+  "kategorie": "lkw",
+  "ort": "Ginsheim-Gustavsburg (bei Mainz)",
+  "land": "DE",
+  "fuehrerschein": [
+   "C",
+   "CE",
+   "Code 95"
+  ],
+  "tour": "Nahverkehr, feste Kunden",
+  "heimkehr": "Täglich",
+  "fahrzeug": "LKW (vorbeladen)",
+  "anstellung": "Vollzeit, unbefristet",
+  "lohn": "3.000 € brutto/Monat",
+  "punkte": [
+   "3.000 € brutto pauschal pro Monat – inklusive jedem zweiten Samstag",
+   "Arbeitszeit nachts bzw. in den frühen Morgenstunden, Touren max. 5–7 Stunden, das Fahrzeug ist vorbeladen",
+   "Feste Touren: täglich dieselben Kunden im Nahverkehr, dauerhafter Arbeitsplatz",
+   "Im Schnitt 40 Stunden pro Woche, 24 Urlaubstage",
+   "Unterkunft in Mainz möglich (Eigenanteil 15 € pro Tag) – Deutschkenntnisse nicht zwingend",
+   "Voraussetzung: Arbeitserlaubnis für Deutschland ohne Visumverfahren (z. B. EU/EWR-Staatsangehörigkeit) – Start ab sofort bzw. Januar 2027"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "ps",
+  "top": true,
+  "online_seit": "2026-12-02",
+  "online_bis": "2027-03-31",
+  "antwort48": true,
+  "google": {
+   "orte": [
+    {
+     "ort": "Ginsheim-Gustavsburg",
+     "region": "Hessen"
+    }
+   ],
+   "lohn_min": 3000,
+   "lohn_einheit": "MONTH"
+  }
  }
 ]
