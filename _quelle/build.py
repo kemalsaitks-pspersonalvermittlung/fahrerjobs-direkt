@@ -67,7 +67,7 @@ VER = hashlib.md5((open(f"{SRC}/style.css","rb").read()+open(f"{SRC}/app.js","rb
 
 MARK = '<path d="M440 110 500 126 378 578 318 562Z M525 126 583 110 706 562 648 578Z M488 180h49v82h-49Z M488 323h49v82h-49Z M488 468h49v82h-49Z"/>'
 LOGO = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="200" fill="#FFC21A"/><g fill="#111" transform="translate(512 512) scale(1.32) translate(-512 -344)">'+MARK+'</g></svg>'
-HERO_ROAD = '<div class="hroad" aria-hidden="true"><svg viewBox="300 90 424 510" preserveAspectRatio="xMidYMax meet"><defs><clipPath id="rc"><path d="M500 126 378 578h270L525 126Z"/></clipPath><radialGradient id="rg" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#FFC21A" stop-opacity=".35"/><stop offset="1" stop-color="#FFC21A" stop-opacity="0"/></radialGradient></defs><rect x="300" y="90" width="424" height="510" fill="url(#rg)"/><path class="rb" d="M440 110 500 126 378 578 318 562Z M525 126 583 110 706 562 648 578Z"/><g clip-path="url(#rc)"><g class="rd"><path d="M488 37h49v82h-49Z M488 180h49v82h-49Z M488 323h49v82h-49Z M488 468h49v82h-49Z"/></g></g></svg></div>'
+HERO_ROAD = '<canvas id="hcv" aria-hidden="true"></canvas><div class="hshade" aria-hidden="true"></div>'
 
 def head(title, desc, path="", extra=""):
     return f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -171,12 +171,12 @@ def index():
 <main>
 <section class="hero">{HERO_ROAD}
 <div class="w">
-<p class="kick">Fahrerjobs direkt – das Jobportal nur für Berufskraftfahrer</p>
+<p class="kick">Das Jobportal nur für Berufskraftfahrer</p>
 <h1><span>Dein nächster</span><span>Job fährt</span><span>schon.</span></h1>
 <p class="lead">LKW, Bus und Zustellung. Jede Stelle zeigt sofort Lohn, Führerschein, Tour und Heimkehr. Bewerben dauert 60 Sekunden – ohne Konto, in 6 Sprachen.</p>
 <div class="lic"><p>Welchen Führerschein hast du?</p><div class="chips" id="licChips">{"".join(f'<button class="chip" type="button" aria-pressed="false" data-lic="{k}">{k}</button>' for k in ["B","C1","C","CE","D","DE","ADR","Code 95"])}</div></div>
 <div class="ctas"><a class="btn y" href="#jobs">Jobs finden</a><a class="btn o" href="#bewerben">Jetzt bewerben</a></div><p class="ag">Sie suchen Fahrer? <a href="arbeitgeber.html#anzeige">Stellenanzeige aufgeben</a></p>
-<div class="stats"><div><b id="cntJobs" data-count="{stats_jobs}">{stats_jobs}</b><span>offene Stellen</span></div><div><b>60 s</b><span>zur Bewerbung</span></div><div><b>0 €</b><span>für Fahrer</span></div></div>
+<dl class="hfacts"><div><dt>Offene Stellen</dt><dd id="cntJobs" data-count="{stats_jobs}">{stats_jobs}</dd></div><div><dt>Bewerbung</dt><dd>60 Sek.</dd></div><div><dt>Für Fahrer</dt><dd>kostenlos</dd></div></dl>
 </div></section>
 <div class="tickwrap" aria-hidden="true"><div class="tick"><div>{"".join(f"<span>{t}</span>" for t in ["NUR FAHRER","LKW CE","BUS D/DE","ZUSTELLUNG","CODE 95","ADR","EU · UK · WESTBALKAN","BEWERBEN IN 60 SEKUNDEN","KEIN KONTO","DIREKT ZUM ARBEITGEBER"]*2)}</div></div></div>
 

@@ -114,4 +114,34 @@ if(pb){var k=Q.get("paket")||"",P=(window.PREISE||{})[k],L=(window.PAY||{})[k];
  btns.forEach(function(b){b.addEventListener("click",function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;btns.forEach(function(x){x.hidden=true})})}else if(ios&&h){h.hidden=false}})});
  addEventListener("appinstalled",function(){btns.forEach(function(x){x.hidden=true})});
 })();
+
+/* Hero: Nachtautobahn in Perspektive (Canvas, ohne Video) */
+(function(){var c=document.getElementById("hcv");if(!c||!c.getContext)return;var x=c.getContext("2d"),D=Math.min(window.devicePixelRatio||1,2),red=matchMedia("(prefers-reduced-motion: reduce)").matches,W,H,hy,vx,f,L=3.7,cam=5.2,zn=2.2,zf=300,cars=[],vis=true,t0=performance.now(),raf=0;
+function rs(){W=c.clientWidth;H=c.clientHeight;c.width=Math.round(W*D);c.height=Math.round(H*D);x.setTransform(D,0,0,D,0,0);var m=W<900;hy=H*(m?.34:.44);vx=W*(m?.5:.7);f=(H-hy)*zn/cam*(m?.75:1.05)}
+function sp(c2){var g=document.createElement("canvas");g.width=g.height=64;var q=g.getContext("2d"),r=q.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,c2[0]);r.addColorStop(.18,c2[1]);r.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=r;q.fillRect(0,0,64,64);return g}
+var S1=sp(["#fffdf2","rgba(255,236,180,.55)"]),S2=sp(["#ffd86b","rgba(255,170,20,.5)"]);
+function px(X,z,h){var s=f/z;return[vx+X*s,hy+(cam-(h||0))*s,s]}
+function quad(X,w,z1,z2,col){var a=px(X-w,z1),b=px(X+w,z1),cc=px(X+w,z2),d=px(X-w,z2);x.fillStyle=col;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(cc[0],cc[1]);x.lineTo(d[0],d[1]);x.fill()}
+function car(i){var on=i%3===0;return{X:on?-L:(i%3===1?0:L),z:zn+Math.random()*zf,on:on,v:on?38+Math.random()*10:6+Math.random()*8}}
+for(var i=0;i<12;i++)cars.push(car(i));var HL=[];for(var i2=0;i2<70;i2++)HL.push([Math.random(),Math.random(),Math.random()]);
+function draw(t,dt){var sky=x.createLinearGradient(0,0,0,hy);sky.addColorStop(0,"#06080b");sky.addColorStop(1,"#14110a");x.fillStyle=sky;x.fillRect(0,0,W,hy+1);
+ var gl=x.createRadialGradient(vx,hy,0,vx,hy,Math.max(W,H)*.55);gl.addColorStop(0,"rgba(255,194,26,.28)");gl.addColorStop(.25,"rgba(255,150,20,.08)");gl.addColorStop(1,"rgba(255,150,20,0)");
+ var gr=x.createLinearGradient(0,hy,0,H);gr.addColorStop(0,"#0c0d0f");gr.addColorStop(1,"#17191d");x.fillStyle=gr;x.fillRect(0,hy,W,H-hy);
+ var e=1.5*L+.6,a=px(-e,zn),b=px(e,zn),cc=px(e,zf),d=px(-e,zf);var rd=x.createLinearGradient(0,hy,0,H);rd.addColorStop(0,"#121418");rd.addColorStop(1,"#22252b");x.fillStyle=rd;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(cc[0],cc[1]);x.lineTo(d[0],d[1]);x.fill();
+ var o=(t*.018)%12;
+ for(var z=zn-o;z<zf;z+=12){if(z+3<zn)continue;var al=Math.min(.85,26/z);quad(-.5*L,.07,Math.max(z,zn),z+3,"rgba(235,238,242,"+al+")");quad(.5*L,.07,Math.max(z,zn),z+3,"rgba(235,238,242,"+al+")")}
+ for(var k=0;k<40;k++){var z1=zn+k*k*.17,z2=zn+(k+1)*(k+1)*.17;if(z1>zf)break;var al2=Math.min(.95,30/z1);quad(-1.5*L,.09,z1,z2,"rgba(255,194,26,"+al2+")");quad(1.5*L,.09,z1,z2,"rgba(255,194,26,"+al2+")")}
+ var hz=x.createLinearGradient(0,hy-2,0,hy+3);hz.addColorStop(0,"rgba(255,194,26,0)");hz.addColorStop(.5,"rgba(255,194,26,.22)");hz.addColorStop(1,"rgba(255,194,26,0)");x.fillStyle=hz;x.fillRect(0,hy-2,W,5);
+ for(var q=0;q<HL.length;q++){var h=HL[q];x.fillStyle="rgba(255,"+(200+h[2]*40|0)+",140,"+(.25+.35*h[2]*(.6+.4*Math.sin(t*.002+q)))+")";x.fillRect(h[0]*W,hy-1-h[1]*H*.012,1.4,1.4)}
+ x.globalCompositeOperation="lighter";x.fillStyle=gl;x.fillRect(0,0,W,H);
+ cars.sort(function(p,q){return q.z-p.z});
+ cars.forEach(function(k2,j){k2.z+=(k2.on?-k2.v:k2.v)*dt;if(k2.z<zn*.9||k2.z>zf){var n=car(k2.on?0:(j%2?1:2));n.z=k2.on?zf-Math.random()*20:zn+4+Math.random()*10;cars[j]=Object.assign(k2,n)}
+  var fade=Math.min(1,(zf-k2.z)/60);[-.75,.75].forEach(function(dx){var p=px(k2.X+dx,k2.z,.7),r=Math.max(.9,(k2.on?.42:.3)*p[2]);x.globalAlpha=fade;x.drawImage(k2.on?S1:S2,p[0]-r*4,p[1]-r*4,r*8,r*8)});x.globalAlpha=1});
+ x.globalCompositeOperation="source-over"}
+var last=t0;function loop(n){var dt=Math.min(.05,(n-last)/1000);last=n;draw(n-t0,dt);if(vis&&!red)raf=requestAnimationFrame(loop)}
+rs();draw(0,0);if(!red){raf=requestAnimationFrame(loop)}
+addEventListener("resize",function(){rs();draw(performance.now()-t0,0)});
+if("IntersectionObserver"in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting&&!document.hidden;cancelAnimationFrame(raf);if(vis&&!red){last=performance.now();raf=requestAnimationFrame(loop)}}).observe(c);
+document.addEventListener("visibilitychange",function(){vis=!document.hidden;cancelAnimationFrame(raf);if(vis&&!red){last=performance.now();raf=requestAnimationFrame(loop)}});
+})();
 })();
