@@ -433,3 +433,5 @@ body.inhero .wa-fab{opacity:0;pointer-events:none}.wa-fab{transition:opacity .3s
 .ph h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 @media(max-width:600px){.ph h1{font-size:clamp(30px,9.4vw,44px)}}
 .mbar .btn{white-space:nowrap}
+.wteaser{margin-top:34px;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between;border:1.5px solid var(--sig);border-radius:var(--r);padding:22px 26px}.wteaser h3{font-size:26px;margin:0 0 6px}.wteaser p{margin:0;color:#C9D0DA;max-width:46em}
+@media(min-width:901px) and (max-width:1180px){.nav nav{gap:16px}.nav nav a{font-size:14px}}
