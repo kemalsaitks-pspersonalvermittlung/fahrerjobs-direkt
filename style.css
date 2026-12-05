@@ -1,7 +1,7 @@
 @font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"DM Sans";src:url(fonts/dmsans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 :root{--ink:#090B0E;--asph:#11151B;--panel:#161B23;--panel2:#1C222C;--line:rgba(255,255,255,.09);--sig:#FFC21A;--sig2:#FF8A00;--txt:#EEF1F5;--mute:#98A2B3;--ok:#3DDC97;--r:18px;--w:1200px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--txt);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{max-width:100%;display:block}a{color:inherit}
 .w{width:min(var(--w),100% - 48px);margin-inline:auto}
@@ -296,3 +296,20 @@ button.adx{font:inherit;text-align:left;width:100%;cursor:pointer}
 .psa-p .st b{text-decoration:line-through;color:var(--mute)}
 .adx.pool{border-color:rgba(201,162,75,.6);background:linear-gradient(135deg,#0E2748,#050C17)}
 @media(max-width:600px){.psa-p{grid-template-columns:1fr}.psa-p div{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 16px}.psa-p b{font-size:24px}.psa .btn{justify-self:stretch;text-align:center}}
+
+/* REDESIGN 2026-12: Original-Logo, Straßen-Hero, Jobkarten */
+.logo svg{width:40px;height:40px;flex:none;border-radius:9px}
+.logo .wm{display:flex;flex-direction:column;line-height:.9}.logo .wm b{font:400 19px Anton;letter-spacing:1.2px;color:#fff}.logo .wm b+b{color:var(--sig)}
+.hero{align-items:flex-end;background:radial-gradient(120% 80% at 78% 100%,#1a1606 0%,var(--ink) 60%)}
+.hero:after{background:linear-gradient(90deg,rgba(9,11,14,.92) 0%,rgba(9,11,14,.55) 48%,rgba(9,11,14,0) 75%)}
+.hroad{position:absolute;z-index:-3;right:-3%;bottom:0;height:92%;width:min(44vw,700px);pointer-events:none;-webkit-mask:linear-gradient(0deg,#000 55%,transparent);mask:linear-gradient(0deg,#000 55%,transparent)}
+.hroad svg{width:100%;height:100%;overflow:visible}
+.hroad .rb{fill:#FFC21A}.hroad .rd{fill:#FFC21A;animation:fjd 1.6s linear infinite}
+@keyframes fjd{from{transform:translateY(0)}to{transform:translateY(143px)}}
+.kick{font-weight:700;font-size:15px;color:var(--sig);margin:0 0 18px;max-width:40ch}
+.hero h1{font-size:clamp(54px,7.4vw,108px);line-height:1.14;letter-spacing:0}
+.hero .ag{margin:22px 0 0;color:var(--mute);font-size:15px}.hero .ag a{color:#fff;font-weight:700;text-underline-offset:4px}
+.job .pay{font:400 24px/1.1 Anton;letter-spacing:.3px;color:var(--sig)}
+.job .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.hroad{right:-30%;width:120vw;height:62%;opacity:.16}.hero:after{background:linear-gradient(0deg,rgba(9,11,14,.2),rgba(9,11,14,.6))}}
+@media(prefers-reduced-motion:reduce){.hroad .rd{animation:none}}

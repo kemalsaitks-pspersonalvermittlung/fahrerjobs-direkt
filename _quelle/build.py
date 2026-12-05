@@ -65,7 +65,9 @@ def news_cards(items, p=""):
 E = html.escape
 VER = hashlib.md5((open(f"{SRC}/style.css","rb").read()+open(f"{SRC}/app.js","rb").read())).hexdigest()[:8]
 
-LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#FFC21A"/><path d="M13 30 18 10h4l5 20" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M20 15v3M20 21v3M20 27v2" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>'
+MARK = '<path d="M440 110 500 126 378 578 318 562Z M525 126 583 110 706 562 648 578Z M488 180h49v82h-49Z M488 323h49v82h-49Z M488 468h49v82h-49Z"/>'
+LOGO = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="200" fill="#FFC21A"/><g fill="#111" transform="translate(512 512) scale(1.32) translate(-512 -344)">'+MARK+'</g></svg>'
+HERO_ROAD = '<div class="hroad" aria-hidden="true"><svg viewBox="300 90 424 510" preserveAspectRatio="xMidYMax meet"><defs><clipPath id="rc"><path d="M500 126 378 578h270L525 126Z"/></clipPath><radialGradient id="rg" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#FFC21A" stop-opacity=".35"/><stop offset="1" stop-color="#FFC21A" stop-opacity="0"/></radialGradient></defs><rect x="300" y="90" width="424" height="510" fill="url(#rg)"/><path class="rb" d="M440 110 500 126 378 578 318 562Z M525 126 583 110 706 562 648 578Z"/><g clip-path="url(#rc)"><g class="rd"><path d="M488 37h49v82h-49Z M488 180h49v82h-49Z M488 323h49v82h-49Z M488 468h49v82h-49Z"/></g></g></svg></div>'
 
 def head(title, desc, path="", extra=""):
     return f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -77,7 +79,7 @@ def head(title, desc, path="", extra=""):
 def nav(prefix=""):
     p = prefix
     return f'''<header class="nav" id="nav"><div class="w">
-<a class="logo" href="{p}index.html" aria-label="Fahrerjobs direkt – Startseite">{LOGO}<b>FAHRERJOBS</b><i>DIREKT</i></a>
+<a class="logo" href="{p}index.html" aria-label="Fahrerjobs direkt – Startseite">{LOGO}<span class="wm"><b>FAHRERJOBS</b><b>DIREKT</b></span></a>
 <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 <nav id="menu"><a href="{p}index.html#jobs">Jobs</a><a href="{p}index.html#bewerben">Für Fahrer</a><a href="{p}arbeitgeber.html">Für Arbeitgeber</a><a href="{p}arbeitgeber.html#preise">Preise</a><a href="{p}news.html">News</a><button class="inst" type="button" data-inst hidden>App laden</button><a class="btn y" href="{p}arbeitgeber.html#anzeige">Stellenanzeige aufgeben</a></nav>
 </div></header>'''
@@ -104,7 +106,7 @@ def wa_fab():
 
 def foot(p=""):
     y = datetime.date.today().year
-    return f'''<footer><div class="w"><div><a class="logo" href="{p}index.html">{LOGO}<b>FAHRERJOBS</b><i>DIREKT</i></a>
+    return f'''<footer><div class="w"><div><a class="logo" href="{p}index.html">{LOGO}<span class="wm"><b>FAHRERJOBS</b><b>DIREKT</b></span></a>
 <p style="max-width:420px">Das Stellenportal nur für Berufskraftfahrer – LKW, Bus und Zustellung. Ein Angebot von PS Personalvermittlung, Sulzfeld.</p>
 <p>© {y} PS Personalvermittlung · Inhaber Kemalj Sait</p></div>
 <div><nav><a href="{p}index.html#jobs">Jobs</a><a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}werben.html">Werbung schalten</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a></nav>
@@ -167,13 +169,13 @@ def index():
     stats_jobs = len(JOBS)
     return head("Fahrerjobs direkt – LKW-, Bus- und Zustellfahrer-Jobs | Nur Fahrer", "Das Jobportal nur für Berufskraftfahrer: LKW CE, Bus D, Zustellung. Bewerben in 60 Sekunden per Handy – kostenlos, ohne Konto. Für Arbeitgeber: Stellenanzeige ab "+p["start"]["preis"]+" €.", "", hreflang() + org_ld()) + nav() + f'''
 <main>
-<section class="hero"><video autoplay muted loop playsinline preload="metadata" poster="{MEDIA}lkw.jpg"><source src="{MEDIA}lkw.mp4" type="video/mp4"></video><div class="road" aria-hidden="true"></div>
+<section class="hero">{HERO_ROAD}
 <div class="w">
-<div class="eye">Nur Fahrer · LKW · Bus · Zustellung</div>
-<h1><span>Fahrerjobs.</span><span><em>Direkt.</em></span></h1>
-<p class="lead">Das Portal nur für Berufskraftfahrer. Jede Stelle zeigt sofort, was für Fahrer zählt: Führerschein, Tour, Heimkehr, Fahrzeug. Bewerben in 60 Sekunden – ohne Konto, in 6 Sprachen.</p>
+<p class="kick">Fahrerjobs direkt – das Jobportal nur für Berufskraftfahrer</p>
+<h1><span>Dein nächster</span><span>Job fährt</span><span>schon.</span></h1>
+<p class="lead">LKW, Bus und Zustellung. Jede Stelle zeigt sofort Lohn, Führerschein, Tour und Heimkehr. Bewerben dauert 60 Sekunden – ohne Konto, in 6 Sprachen.</p>
 <div class="lic"><p>Welchen Führerschein hast du?</p><div class="chips" id="licChips">{"".join(f'<button class="chip" type="button" aria-pressed="false" data-lic="{k}">{k}</button>' for k in ["B","C1","C","CE","D","DE","ADR","Code 95"])}</div></div>
-<div class="ctas"><a class="btn y" href="#jobs">Passende Jobs zeigen →</a><a class="btn o" href="arbeitgeber.html">Ich suche Fahrer</a></div>
+<div class="ctas"><a class="btn y" href="#jobs">Jobs finden</a><a class="btn o" href="#bewerben">Jetzt bewerben</a></div><p class="ag">Sie suchen Fahrer? <a href="arbeitgeber.html#anzeige">Stellenanzeige aufgeben</a></p>
 <div class="stats"><div><b id="cntJobs" data-count="{stats_jobs}">{stats_jobs}</b><span>offene Stellen</span></div><div><b>60 s</b><span>zur Bewerbung</span></div><div><b>0 €</b><span>für Fahrer</span></div></div>
 </div></section>
 <div class="tickwrap" aria-hidden="true"><div class="tick"><div>{"".join(f"<span>{t}</span>" for t in ["NUR FAHRER","LKW CE","BUS D/DE","ZUSTELLUNG","CODE 95","ADR","EU · UK · WESTBALKAN","BEWERBEN IN 60 SEKUNDEN","KEIN KONTO","DIREKT ZUM ARBEITGEBER"]*2)}</div></div></div>
@@ -481,7 +483,7 @@ def langpage(l):
     h = head(t["title"], t["desc"], f"{l}/", hreflang()).replace('<html lang="de">', f'<html lang="{l}">')
     return up(h) + nav("../") + f'''
 <main>
-<section class="hero"><video autoplay muted loop playsinline preload="metadata" poster="{MEDIA}lkw.jpg"><source src="{MEDIA}lkw.mp4" type="video/mp4"></video><div class="road" aria-hidden="true"></div>
+<section class="hero">{HERO_ROAD}
 <div class="w"><div class="eye">{E(t["eye"])}</div>
 <h1><span>{E(t["h1"][0])}</span><span><em>{E(t["h1"][1])}</em></span></h1>
 <p class="lead">{E(t["lead"])}</p>

@@ -1,5 +1,5 @@
 /* Fahrerjobs direkt – Service Worker (Offline + schnelles Laden) */
-var C="fj-15b81217",CORE=["./","./index.html","./arbeitgeber.html","./style.css?v=15b81217","./app.js?v=15b81217","./fonts/anton.woff2","./fonts/dmsans.woff2","./icons/icon-192.png"];
+var C="fj-299db553",CORE=["./","./index.html","./arbeitgeber.html","./style.css?v=299db553","./app.js?v=299db553","./fonts/anton.woff2","./fonts/dmsans.woff2","./icons/icon-192.png"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url);if(u.origin!==location.origin)return;
