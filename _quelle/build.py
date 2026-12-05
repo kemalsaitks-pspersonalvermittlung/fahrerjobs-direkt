@@ -294,14 +294,18 @@ def _wp_card(x, p=""):
 def _wp_house(p=""):
     ab = min(int(k["preis"]) for k in WP["pakete"])
     return f'<a class="adx house" href="{p}werben.html"><span class="ad">Werbefläche frei</span><div class="hd"><b>Ihre Werbung hier</b></div><p>Krankenkasse, Versicherung, Fahrschule oder Werkstatt? Erreichen Sie Berufskraftfahrer genau dort, wo sie nach Jobs suchen – in 6 Sprachen, ab {ab} € im Monat.</p><span class="go">Werbepartner werden <span aria-hidden="true">→</span></span></a>'
+def _ps_card(p=""):
+    """Eigenwerbung PS Personalvermittlung (originales Logo)."""
+    return f'<a class="adx ps" href="https://www.ps-personalvermittlung.de/" target="_blank" rel="noopener"><span class="ad">Anzeige</span><img class="pslogo" src="{p}logos/ps-personalvermittlung.png" alt="PS Personalvermittlung – Wir bringen zusammen, was zusammenpasst" loading="lazy" width="1020" height="240"><div class="hd"><b>Personal gesucht?</b></div><p>Wir vermitteln Fahrer und Fachkräfte direkt an Arbeitgeber – deutschlandweit, auch aus der EU und dem Westbalkan. Keine Zeitarbeit.</p><span class="go">Mehr erfahren <span aria-hidden="true">→</span></span></a>'
 def wp_ads(slot, p="", lang="de"):
     """Liste der Anzeigen-HTML für eine Fläche. slot: liste | stelle | news"""
     if not WP.get("aktiv"): return []
     ads = [x for x in WPL if slot == "liste" and (lang == "de" or x.get("paket") == "premium") or slot != "liste" and x.get("paket") == "premium"]
-    if ads: return [_wp_card(x, p) for x in ads]
-    return ([_wp_house(p)] + ([ps_aktion_kachel(p)] if PA_AKTIV else [])) if lang == "de" else []
+    # Bezahlte Werbepartner, sonst „Ihre Werbung hier“; Eigenwerbung PS immer dabei. Fahrer-Pool-Aktion nur im Arbeitgeberbereich.
+    if ads: return [_wp_card(x, p) for x in ads] + [_ps_card(p)]
+    return [_wp_house(p), _ps_card(p)] if lang == "de" else [_ps_card(p)]
 def wp_one(slot, p="", n=0):
-    a = [x for x in wp_ads(slot, p) if 'adx pool' not in x]; return a[n % len(a)] if a else ""
+    a = wp_ads(slot, p); return a[n % len(a)] if a else ""
 
 def werben():
     pk = WP["pakete"]
@@ -479,7 +483,7 @@ def jobpage(j):
 <aside class="side"><span class="eye" style="margin:0">Bewerben in 60 s</span><p style="margin:0">Kein Konto, kein Lebenslauf nötig. Wir melden uns per WhatsApp.</p>
 <a class="btn y" href="../index.html?job={E(j["id"])}#bewerben">Jetzt bewerben →</a><a class="btn o" href="{WA}?text={E(("Hallo, ich interessiere mich für: "+j["titel"]+" – "+j["ort"]).replace(" ","%20"))}" target="_blank" rel="noopener">Per WhatsApp fragen</a>
 <p class="note" style="margin:0">Online bis {datetime.date.fromisoformat(j["online_bis"]).strftime("%d.%m.%Y")}</p>
-<a class="note rep" href="mailto:{MAIL}?subject={E(("Anzeige melden: "+j["id"]).replace(" ","%20"))}&amp;body=Bitte%20beschreiben%20Sie%20kurz%2C%20was%20an%20dieser%20Anzeige%20unzul%C3%A4ssig%20ist%3A%20">⚑ Anzeige melden</a>{wp_one("stelle","../",JOBS.index(j) if j in JOBS else 0)}</aside></div><div class="w" style="padding-bottom:60px">{ps_aktion("../")}</div>
+<a class="note rep" href="mailto:{MAIL}?subject={E(("Anzeige melden: "+j["id"]).replace(" ","%20"))}&amp;body=Bitte%20beschreiben%20Sie%20kurz%2C%20was%20an%20dieser%20Anzeige%20unzul%C3%A4ssig%20ist%3A%20">⚑ Anzeige melden</a>{wp_one("stelle","../",JOBS.index(j) if j in JOBS else 0)}</aside></div>
 <div class="mbar"><div><small>Lohn</small><b>{E(j["lohn"])}</b></div><a class="btn y" href="../index.html?job={E(j["id"])}#bewerben">Jetzt bewerben</a></div></main>
 <script>(function(){{if(new Date("{j["online_bis"]}T23:59:59")>=new Date())return;var m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m);var l=document.querySelector('script[type="application/ld+json"]');l&&l.remove();var x=document.querySelector("main");x&&(x.innerHTML='<section class="ph" style="min-height:70vh"><div class="w"><div class="eye">Anzeige beendet</div><h1>Diese Stelle ist <em>nicht mehr online.</em></h1><p class="lead" style="margin-top:22px">Die Laufzeit dieser Anzeige ist abgelaufen. Aktuelle Fahrerjobs findest du hier:</p><p style="margin-top:30px"><a class="btn y" href="../index.html#jobs">Aktuelle Jobs ansehen</a></p></div></section>')}})();</script>''' + foot("../")
 
@@ -541,7 +545,7 @@ def newspage():
     return head("News für Berufskraftfahrer – Maut, Führerschein, Visum | Fahrerjobs direkt", "Aktuelle Meldungen für LKW- und Busfahrer und ihre Arbeitgeber: Maut, Führerschein, Code 95, Visum, Arbeitsmarkt – kurz erklärt mit Quelle.", "news.html") + nav() + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / News</div><div class="eye">Aktuell</div>
 <h1>News für <em>Fahrer.</em></h1><p class="lead" style="margin-top:22px">Täglich geprüft: Was sich bei Maut, Führerschein, Visum und Arbeitsmarkt ändert – in zwei Sätzen erklärt, immer mit Link zur Quelle.</p></div></section>
-<section style="padding-top:10px"><div class="w"><div class="news">{news_cards(NEWS)}</div><div style="margin-top:30px;max-width:560px">{wp_one("news")}</div>{ps_aktion()}
+<section style="padding-top:10px"><div class="w"><div class="news">{news_cards(NEWS)}</div><div style="margin-top:30px;max-width:560px">{wp_one("news")}</div>
 <p class="note" style="margin-top:30px">Zusammenfassungen von Fahrerjobs direkt. Maßgeblich ist immer die verlinkte Originalquelle. Stand: {fmt_d(TODAY.isoformat())}.</p></div></section></main>''' + foot()
 
 def preise_js():
