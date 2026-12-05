@@ -67,7 +67,24 @@ VER = hashlib.md5((open(f"{SRC}/style.css","rb").read()+open(f"{SRC}/app.js","rb
 
 MARK = '<path d="M440 110 500 126 378 578 318 562Z M525 126 583 110 706 562 648 578Z M488 180h49v82h-49Z M488 323h49v82h-49Z M488 468h49v82h-49Z"/>'
 LOGO = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="200" fill="#FFC21A"/><g fill="#111" transform="translate(512 512) scale(1.32) translate(-512 -344)">'+MARK+'</g></svg>'
-HERO_ROAD = '<canvas id="hcv" aria-hidden="true"></canvas><div class="hshade" aria-hidden="true"></div>'
+KATS = [("lkw","LKW","C · CE · Code 95"),("bus","Bus","D · DE · Linie & Reise"),("zustellung","Zustellung & Transporter","B · Kurier & Paket"),
+        ("stapler","Stapler","Staplerschein · Lager"),("taxi","Taxi","B + P-Schein"),("krankentransport","Krankentransport","B + P-Schein · Sanität"),
+        ("bagger","Bagger","Baumaschinen · Erdbau"),("kran","Kran","Kranschein · Mobil- & Turmkran")]
+LICS = ["B","C1","C","CE","D","DE","Code 95","ADR","P-Schein","Staplerschein","Kranschein","Baumaschinen"]
+def hero_d(eye, h1a, h1b, sub, ctas, p="", h2="#suche"):
+    """Signal-Hero: echtes LKW-Video in der Schrift FAHRERJOBS, Scroll-Flug durch das O ins Kinobild (Canvas in app.js)."""
+    return f"""<section class="hx" id="hx"><div class="stk">
+<video id="hv" muted playsinline loop preload="auto" poster="{p}media/lkw.jpg" data-src="{p}media/lkw-1280.mp4" data-src-m="{p}media/lkw-m.mp4" aria-label="LKW auf der Autobahn"></video>
+<canvas id="hcv" aria-hidden="true"></canvas><div class="hshade" id="hshade"></div><div class="hbar t" id="hbt"></div><div class="hbar b" id="hbb"></div>
+<div class="hl1" id="hl1"><div><p>{E(eye)}</p><div class="acts"><a class="btn k2" href="#jobs">{E(ctas[0])}</a><a class="btn o2" href="#alarm">{E(ctas[2])}</a></div></div><div class="hint" aria-hidden="true"><i></i>Scrollen</div></div>
+<div class="hcnt" id="hcnt"><b>{len(JOBS)}</b><span>offene Stellen</span></div>
+<div class="hl2" id="hl2"><p class="pre">Fahrerjobs direkt</p><h1><span class="ln"><span id="h1a">{E(h1a)}</span></span><span class="ln"><span id="h1b">{E(h1b)}</span></span></h1>
+<p class="sub">{E(sub)}</p><div class="acts"><a class="btn y" href="#jobs">{E(ctas[0])}</a><a class="btn g" href="{h2}">{E(ctas[1])}</a><a class="btn wa" href="#alarm">{E(ctas[2])}</a></div></div>
+<button class="vbtn" type="button" id="hvb" hidden>Video anhalten</button>
+</div></section>"""
+def job_band():
+    t = "".join(f'<span>{E(j["titel"].split(" (")[0])} · {E(j["ort"].split(" (")[0])}<b>{E(j["lohn"])}</b></span>' for j in JOBS[:10])
+    return f'<div class="jband" aria-hidden="true"><div>{t}{t}</div></div>'
 
 def head(title, desc, path="", extra=""):
     return f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -107,13 +124,13 @@ def wa_fab():
 def foot(p=""):
     y = datetime.date.today().year
     return f'''<footer><div class="w"><div><a class="logo" href="{p}index.html">{LOGO}<span class="wm"><b>FAHRERJOBS</b><b>DIREKT</b></span></a>
-<p style="max-width:420px">Das Stellenportal nur für Berufskraftfahrer – LKW, Bus und Zustellung. Ein Angebot von PS Personalvermittlung, Sulzfeld.</p>
+<p style="max-width:420px">Das Stellenportal nur für Fahrer – LKW, Bus, Zustellung, Taxi, Krankentransport, Stapler, Bagger und Kran. Ein Angebot von PS Personalvermittlung, Sulzfeld.</p>
 <p>© {y} PS Personalvermittlung · Inhaber Kemalj Sait</p></div>
-<div><nav><a href="{p}index.html#jobs">Jobs</a><a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}werben.html">Werbung schalten</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a></nav>
+<div><nav><a href="{p}index.html#jobs">Jobs</a><a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}werben.html">Werbung schalten</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a><a href="mailto:{MAIL}">Kontakt</a><button type="button" class="lnk" data-cookie>Cookie-Einstellungen</button></nav>
 <p><a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></p><div class="soc">{social_links()}</div><p class="lng">{" · ".join(f'<a href="{p}{"" if l=="de" else l+"/"}index.html" hreflang="{l}">{LNAME[l]}</a>' for l in LANGS)}</p></div></div>
 <div class="w pays"><span class="pl">Sicher bezahlen</span>{pay_badges()}<span class="pl">Für Fahrer immer kostenlos.</span></div></footer>{wa_fab()}
 <div class="ios" id="iosHint" hidden role="dialog" aria-label="App installieren"><div><b>App auf den Home-Bildschirm</b><p>Tippe unten auf <span class="sh" aria-label="Teilen">⬆︎</span> <b>Teilen</b> und dann auf <b>„Zum Home-Bildschirm“</b>.</p><button type="button" class="btn y" id="iosOk">Verstanden</button></div></div>
-<script>window.SWP="{p}";</script><script src="{p}app.js?v={VER}"></script></body></html>'''
+<script>window.SWP="{p}";window.FJ_TIKTOK={json.dumps(CFG.get("tracking",{}).get("tiktok_pixel",""))};</script><script src="{p}app.js?v={VER}"></script></body></html>'''
 
 # ---------------- Bewerbungsformular (mehrsprachig) ----------------
 EU = ["Belgien","Bulgarien","Dänemark","Deutschland","Estland","Finnland","Frankreich","Griechenland","Irland","Italien","Kroatien","Lettland","Litauen","Luxemburg","Malta","Niederlande","Österreich","Polen","Portugal","Rumänien","Schweden","Slowakei","Slowenien","Spanien","Tschechien","Ungarn","Zypern"]
@@ -131,13 +148,13 @@ APPLY = f'''<form class="f rv" id="apply" action="https://formsubmit.co/{MAIL}" 
 <div class="r2"><label><span data-t="tel">Telefon / WhatsApp *</span><input name="Telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 …" required></label>
 <label><span data-t="mail">E-Mail (optional)</span><input name="email" type="email" autocomplete="email"></label></div>
 <div><span class="note" data-t="lic" style="font-weight:700;color:#D5DBE4">Führerschein &amp; Nachweise</span><div class="ck" style="margin-top:8px">
-{"".join(f'<label><input type="checkbox" name="Fuehrerschein" value="{k}">{k}</label>' for k in ["B","C1","C","CE","D","DE","Code 95","ADR","Fahrerkarte"])}</div></div>
+{"".join(f'<label><input type="checkbox" name="Fuehrerschein" value="{k}">{k}</label>' for k in ["B","C1","C","CE","D","DE","Code 95","ADR","Fahrerkarte","P-Schein","Staplerschein","Kranschein","Baumaschinen"])}</div></div>
 <div class="r2"><label><span data-t="exp">Berufserfahrung als Fahrer</span><select name="Erfahrung"><option value="">–</option><option>unter 1 Jahr</option><option>1–3 Jahre</option><option>3–10 Jahre</option><option>über 10 Jahre</option></select></label>
 <label><span data-t="de">Deutschkenntnisse</span><select name="Deutsch"><option value="">–</option><option>keine</option><option>A1</option><option>A2</option><option>B1</option><option>B2 oder besser</option></select></label></div>
 <div class="r2"><label><span data-t="live">Ich wohne in *</span><select name="Wohnland" required>{COUNTRY_SELECT}</select></label>
 <label><span data-t="nat">Staatsangehörigkeit *</span><select name="Staatsangehoerigkeit" required>{COUNTRY_SELECT}</select></label></div>
 <p class="note" id="geo" hidden style="color:#FFB4A0;font-weight:700" data-t="geo">Wir vermitteln aktuell nur Fahrer mit Wohnsitz oder Staatsangehörigkeit in der EU, im Westbalkan oder im Vereinigten Königreich.</p>
-<label><span data-t="tour">Wunsch</span><select name="Wunsch"><option value="">–</option><option>Nahverkehr – jeden Abend zu Hause</option><option>Fernverkehr</option><option>Linienbus / Reisebus</option><option>Zustellung / Kurier</option><option>Egal – Hauptsache guter Job</option></select></label>
+<label><span data-t="tour">Wunsch</span><select name="Wunsch"><option value="">–</option><option>Nahverkehr – jeden Abend zu Hause</option><option>Fernverkehr</option><option>Linienbus / Reisebus</option><option>Zustellung / Kurier</option><option>Staplerfahrer</option><option>Taxifahrer</option><option>Krankentransport</option><option>Baggerfahrer</option><option>Kranfahrer</option><option>Egal – Hauptsache guter Job</option></select></label>
 <div class="r2"><label class="file"><span data-t="cv">Lebenslauf (optional)</span><input type="file" name="Lebenslauf" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic"></label>
 <label class="file"><span data-t="lf">Führerschein-Foto (optional)</span><input type="file" name="Fuehrerschein_Foto" accept=".pdf,.jpg,.jpeg,.png,.heic"></label></div>
 <label class="cons"><input type="checkbox" name="JobAlarm" value="JA"><span data-t="alarm">Ja, schickt mir neue passende Jobs per WhatsApp (Job-Alarm, jederzeit abbestellbar).</span></label>
@@ -166,47 +183,62 @@ def org_ld():
 
 def index():
     p = CFG["preise"]
-    stats_jobs = len(JOBS)
-    return head("Fahrerjobs direkt – LKW-, Bus- und Zustellfahrer-Jobs | Nur Fahrer", "Das Jobportal nur für Berufskraftfahrer: LKW CE, Bus D, Zustellung. Bewerben in 60 Sekunden per Handy – kostenlos, ohne Konto. Für Arbeitgeber: Stellenanzeige ab "+p["start"]["preis"]+" €.", "", hreflang() + org_ld()) + nav() + f'''
+    kc = {k: sum(1 for j in JOBS if j["kategorie"]==k) for k,_,_ in KATS}
+    return head("Fahrerjobs direkt – LKW-, Bus-, Taxi-, Stapler- und Kranfahrer-Jobs | Nur Fahrer", "Das Jobportal nur für Fahrer: LKW CE, Bus D, Zustellung, Taxi, Krankentransport, Stapler, Bagger und Kran. Bewerben in 60 Sekunden per Handy – kostenlos, ohne Konto. Für Arbeitgeber: Stellenanzeige ab "+p["start"]["preis"]+" €.", "", hreflang() + org_ld()) + nav() + f'''
 <main>
-<section class="hero">{HERO_ROAD}
-<div class="w">
-<p class="kick">Das Jobportal nur für Berufskraftfahrer</p>
-<h1><span>Dein nächster</span><span>Job fährt</span><span>schon.</span></h1>
-<p class="lead">LKW, Bus und Zustellung. Jede Stelle zeigt sofort Lohn, Führerschein, Tour und Heimkehr. Bewerben dauert 60 Sekunden – ohne Konto, in 6 Sprachen.</p>
-<div class="lic"><p>Welchen Führerschein hast du?</p><div class="chips" id="licChips">{"".join(f'<button class="chip" type="button" aria-pressed="false" data-lic="{k}">{k}</button>' for k in ["B","C1","C","CE","D","DE","ADR","Code 95"])}</div></div>
-<div class="ctas"><a class="btn y" href="#jobs">Jobs finden</a><a class="btn o" href="#bewerben">Jetzt bewerben</a></div><p class="ag">Sie suchen Fahrer? <a href="arbeitgeber.html#anzeige">Stellenanzeige aufgeben</a></p>
-<dl class="hfacts"><div><dt>Offene Stellen</dt><dd id="cntJobs" data-count="{stats_jobs}">{stats_jobs}</dd></div><div><dt>Bewerbung</dt><dd>60 Sek.</dd></div><div><dt>Für Fahrer</dt><dd>kostenlos</dd></div></dl>
-</div></section>
-<div class="tickwrap" aria-hidden="true"><div class="tick"><div>{"".join(f"<span>{t}</span>" for t in ["NUR FAHRER","LKW CE","BUS D/DE","ZUSTELLUNG","CODE 95","ADR","EU · UK · WESTBALKAN","BEWERBEN IN 60 SEKUNDEN","KEIN KONTO","DIREKT ZUM ARBEITGEBER"]*2)}</div></div></div>
+{hero_d("Das Jobportal nur für Fahrer: LKW, Bus, Zustellung, Taxi, Krankentransport, Stapler, Bagger und Kran. Lohn, Tour und Heimkehr auf einen Blick.", "Dein nächster Job", "wartet schon.", "Finde passende Fahrerjobs. Direkt. Einfach. Ohne unnötige Umwege.", ["Jobs entdecken","Passenden Job finden","WhatsApp-Jobalarm aktivieren"])}
+{job_band()}
 
-<section class="cats-s" style="padding-bottom:0"><div class="w"><div class="cats">
-{"".join(f'<button type="button" class="cat rv" data-go="{k}"><video muted loop playsinline preload="none" poster="{MEDIA}{v}.jpg" data-src="{MEDIA}{v}.mp4"></video><span class="cn" data-cnt="{k}">0</span><b>{t}</b><i>{s}</i><span class="ar">Stellen ansehen →</span></button>' for k,v,t,s in [("lkw","lkw","LKW","C · CE · Code 95"),("bus","bus","Bus","D · DE · Linie & Reise"),("zustellung","zustell","Zustellung","B · Kurier & Paket")])}
+<section id="suche" class="s-suche"><div class="w">
+<h2 class="rv">Finde den Job, <em>der zu dir passt.</em></h2>
+<div class="con rv" role="search">
+<div class="cf"><span class="fl" id="lk">Berufsgruppe</span><div class="seg" id="cat" role="group" aria-labelledby="lk"><button type="button" aria-pressed="true" data-c="">Alle <i>{len(JOBS)}</i></button>{"".join(f'<button type="button" aria-pressed="false" data-c="{k}">{E(t)} <i>{kc[k]}</i></button>' for k,t,_ in KATS)}</div></div>
+<div class="cf"><span class="fl" id="ll">Dein Führerschein / Schein</span><div class="chips" id="licChips" role="group" aria-labelledby="ll">{"".join(f'<button class="chip" type="button" aria-pressed="false" data-lic="{k}">{k}</button>' for k in ["B","C1","C","CE","D","DE","ADR","Code 95"])}</div></div>
+<div class="cf r-in"><label class="fl" for="q">Einsatzort oder Stichwort</label><input class="search" id="q" type="search" placeholder="z. B. Hannover, Berlin, Polen, Container"></div>
+<div class="cf r-tg"><label class="tog"><input type="checkbox" id="home"> Jeden Abend zu Hause</label><label class="tog"><input type="checkbox" id="lohn"> Nur mit Lohnangabe</label></div>
+<a class="btn y hits" href="#jobs"><b id="hits">{len(JOBS)}</b> passende Stellen ansehen</a>
 </div></div></section>
-<section id="jobs"><div class="w">
-<div class="eye rv">Aktuelle Stellen</div><h2 class="rv">Finde deinen <em>nächsten Bock.</em></h2>
-<div class="bar rv"><div class="seg" id="cat" role="group" aria-label="Kategorie"><button aria-pressed="true" data-c="">Alle</button><button aria-pressed="false" data-c="lkw">LKW</button><button aria-pressed="false" data-c="bus">Bus</button><button aria-pressed="false" data-c="zustellung">Zustellung</button></div>
-<label class="tog"><input type="checkbox" id="home"> Jeden Abend zu Hause</label><label class="tog"><input type="checkbox" id="lohn"> Nur mit Lohnangabe</label>
-<input class="search" id="q" type="search" placeholder="Ort, Land oder Stichwort …" aria-label="Jobs durchsuchen"></div>
+
+<section id="jobs" class="s-jobs"><div class="w">
+<div class="sh rv"><h2>Aktuelle <em>Top-Jobs.</em></h2><p class="note">Alle Stellen kommen direkt aus unserer Stellendatenbank. Abgelaufene Anzeigen verschwinden automatisch.</p></div>
 <div class="jobs" id="joblist"></div>
 </div></section>
 
 {partner_block()}
-{alarm_block("de")}
+
+<section class="s-why"><div class="w">
+<h2 class="rv">Warum <em>Fahrerjobs direkt?</em></h2>
+<div class="why">
+<div class="rv"><h3>Nur Fahrer</h3><p>Keine Bürojobs. Nur Stellen, bei denen du fährst oder eine Maschine bedienst – LKW, Bus, Zustellung, Taxi, Krankentransport, Stapler, Bagger und Kran.</p></div>
+<div class="rv"><h3>Fakten zuerst</h3><p>Lohn, Führerschein, Tour, Heimkehr und Fahrzeug stehen auf jeder Stelle – bevor du dich bewirbst.</p></div>
+<div class="rv"><h3>In 60 Sekunden beworben</h3><p>Name, Nummer, Führerschein – fertig. Kein Konto, kein Lebenslauf nötig. In 6 Sprachen.</p></div>
+<div class="rv"><h3>Gemacht fürs Handy</h3><p>Stellen ansehen, filtern und bewerben direkt auf dem Smartphone – auch als App auf dem Startbildschirm.</p></div>
+</div></div></section>
+
+<section class="s-prof"><div class="w prof">
+<div class="rv"><h2>Dein Profil. <em>Deine Kontrolle.</em></h2>
+<p class="lead">Nach deiner Bewerbung sehen Arbeitgeber nur ein anonymes Fahrerprofil: Führerschein, Erfahrung, Sprachen, Verfügbarkeit und Wunschregion. Name, Telefonnummer, Foto und Lebenslauf bleiben bei uns – bis du einem Arbeitgeber zustimmst.</p>
+<p><a class="btn y" href="#bewerben">Profil in 60 Sekunden anlegen</a></p></div>
+<figure class="pcard rv" aria-label="Beispiel eines anonymen Fahrerprofils"><figcaption>Beispiel – so sieht ein anonymes Profil aus (keine echte Person)</figcaption>
+<div class="pc-h"><span class="pc-av" aria-hidden="true"></span><div><b>LKW-Fahrer CE</b><span class="red" aria-label="Name verborgen"></span></div><span class="pc-ok">Code 95</span></div>
+<dl><div><dt>Führerschein</dt><dd>CE · Code 95 · Fahrerkarte</dd></div><div><dt>Erfahrung</dt><dd>3–10 Jahre</dd></div><div><dt>Sprachen</dt><dd>Deutsch A2 · Englisch</dd></div><div><dt>Verfügbar</dt><dd>ab sofort</dd></div><div><dt>Wunschregion</dt><dd>Nahverkehr, Raum Stuttgart</dd></div><div><dt>Kontakt</dt><dd><span class="red"></span> erst nach deinem OK</dd></div></dl>
+</figure></div></section>
+
+{jobalarm_block()}
+
+<section class="s-app" id="app"><div class="w app2">
+<div class="rv"><h2>Deine Jobs. Dein Smartphone. <em>Deine nächste Chance.</em></h2>
+<p class="lead">Fahrerjobs direkt läuft wie eine App: aufs Handy legen, mit einem Tipp öffnen, Stellen ansehen und bewerben. Keine Anmeldung, kein App-Store.</p>
+<div class="instx"><button class="btn y" type="button" data-inst hidden>App installieren</button>
+<div class="how"><div><b>iPhone (Safari)</b><span>Unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</span></div><div><b>Android (Chrome)</b><span>Menü ⋮ öffnen, dann „App installieren“ oder „Zum Startbildschirm“.</span></div></div></div></div>
+<div class="phone rv" aria-hidden="true"><div class="ph-s"><div class="ph-t">{LOGO}<span class="wm"><b>FAHRERJOBS</b><b>DIREKT</b></span></div>{"".join(f'<div class="ph-j"><b>{E(j["titel"].split(" (")[0])}</b><span>{E(j["ort"].split(" (")[0])}</span><i>{E(j["lohn"])}</i></div>' for j in JOBS[:4])}</div></div>
+</div></section>
+
 <section class="news-s" style="padding-top:0"><div class="w">
 <div class="eye rv">Aktuell</div><h2 class="rv">Was Fahrer <em>wissen müssen.</em></h2>
 <p class="lead rv" style="margin-top:18px">Maut, Führerschein, Visum, Arbeitsmarkt – täglich geprüft, kurz erklärt, mit Quelle.</p>
 <div class="news">{news_cards(NEWS[:3])}</div>
 <p class="rv" style="margin-top:26px"><a class="btn o" href="news.html">Alle Meldungen →</a></p></div></section>
-
-<section style="padding-top:0"><div class="w">
-<div class="eye rv">Warum hier</div><h2 class="rv">Gebaut für Fahrer. <em>Nicht für Lebensläufe.</em></h2>
-<div class="usp">
-<div class="rv"><span class="n">01</span><h3>Nur Fahrer</h3><p>Keine Bürojobs, kein Suchen. Nur LKW, Bus und Zustellung – jede Stelle passt zu deinem Führerschein.</p></div>
-<div class="rv"><span class="n">02</span><h3>Fakten zuerst</h3><p>Tour, Heimkehr, Fahrzeug und Führerschein stehen auf jeder Karte. Kein Kleingedrucktes.</p></div>
-<div class="rv"><span class="n">03</span><h3>60 Sekunden</h3><p>Name, Nummer, Führerschein – fertig. Lebenslauf geht auch als Handyfoto. In 6 Sprachen.</p></div>
-<div class="rv"><span class="n">04</span><h3>Echte Begleitung</h3><p>Hinter dem Portal steht PS Personalvermittlung: Hilfe bei Visum, Anerkennung und Code 95.</p></div>
-</div></div></section>
 
 {visum_teaser("de")}
 <section id="bewerben" style="background:var(--asph)"><div class="w ap">
@@ -226,10 +258,13 @@ def index():
 {ps_aktion()}
 </div></section>
 
-<section style="padding-top:0"><div class="w"><div class="eye rv">Fragen</div><h2 class="rv">Kurz <em>erklärt.</em></h2>
+<section style="padding-top:0"><div class="w"><h2 class="rv">Häufige <em>Fragen.</em></h2>
 <div class="faq rv">
 <details><summary>Kostet mich als Fahrer etwas?</summary><p>Nein. Für Fahrer ist alles kostenlos – Bewerbung, Beratung und Vermittlung.</p></details>
 <details><summary>Wer sieht meine Daten?</summary><p>Arbeitgeber sehen nur ein anonymes Profil: Führerschein, Erfahrung, Sprachen, Region. Name und Telefonnummer gibt es erst, wenn du zustimmst.</p></details>
+<details><summary>Wie funktioniert der WhatsApp-Jobalarm?</summary><p>Du trägst deine Nummer und deine Wünsche ein. Geht eine neue passende Stelle online, bekommst du eine WhatsApp-Nachricht. Mit „STOP“ meldest du dich jederzeit ab.</p></details>
+<details><summary>Gibt es eine App?</summary><p>Ja. Du kannst Fahrerjobs direkt über den Browser auf deinen Startbildschirm legen und wie eine App nutzen – ohne App-Store.</p></details>
+<details><summary>Welche Fahrerjobs gibt es?</summary><p>LKW (C, CE), Bus (D, DE), Zustellung und Transporter (B), Taxi und Krankentransport (P-Schein), Stapler, Bagger und Kran. Neue Berufsgruppen zeigen wir, sobald dort Stellen online sind.</p></details>
 <details><summary>Ich komme aus dem Westbalkan oder aus Großbritannien – geht das?</summary><p>Ja. Wir vermitteln Fahrer aus der EU, dem Westbalkan und Großbritannien und helfen bei Visum, Anerkennung des Führerscheins und Code 95.</p></details>
 <details><summary>Wie schnell ist eine Anzeige online?</summary><p>Nach der Zahlung prüfen wir die Anzeige kurz und schalten sie in der Regel am selben Werktag frei.</p></details>
 </div></div></section>
@@ -381,9 +416,9 @@ def arbeitgeber():
 <div class="r2"><label>Firma *<input name="Firma" autocomplete="organization" required></label><label>Ansprechpartner *<input name="Ansprechpartner" autocomplete="name" required></label></div>
 <div class="r2"><label>E-Mail (für Rechnung) *<input name="email" type="email" autocomplete="email" required></label><label>Telefon *<input name="Telefon" type="tel" autocomplete="tel" required></label></div>
 <label>Rechnungsadresse *<input name="Rechnungsadresse" autocomplete="street-address" placeholder="Straße, PLZ Ort" required></label>
-<div id="stelle"><div class="r2"><label>Stellentitel *<input name="Stellentitel" placeholder="z. B. LKW-Fahrer CE Nahverkehr" required></label><label>Einsatzort *<input name="Einsatzort" placeholder="Ort / Region" required></label></div>
-<div style="margin-top:14px"><span class="note" style="font-weight:700;color:#D5DBE4">Benötigter Führerschein</span><div class="ck" style="margin-top:8px">{"".join(f'<label><input type="checkbox" name="Fuehrerschein" value="{k}">{k}</label>' for k in ["B","C1","C","CE","D","DE","Code 95","ADR"])}</div></div>
-<div class="r2" style="margin-top:14px"><label>Tour<select name="Tour"><option>Nahverkehr</option><option>Regionalverkehr</option><option>Fernverkehr</option><option>Linienverkehr</option><option>Reiseverkehr</option><option>Zustellung</option></select></label>
+<div id="stelle"><label style="margin-bottom:14px">Berufsgruppe *<select name="Berufsgruppe" required><option value="">Bitte wählen</option>{"".join(f'<option value="{k}">{E(t)}</option>' for k,t,s in KATS)}</select></label><div class="r2"><label>Stellentitel *<input name="Stellentitel" placeholder="z. B. LKW-Fahrer CE Nahverkehr" required></label><label>Einsatzort *<input name="Einsatzort" placeholder="Ort / Region" required></label></div>
+<div style="margin-top:14px"><span class="note" style="font-weight:700;color:#D5DBE4">Benötigter Führerschein</span><div class="ck" style="margin-top:8px">{"".join(f'<label><input type="checkbox" name="Fuehrerschein" value="{k}">{k}</label>' for k in LICS)}</div></div>
+<div class="r2" style="margin-top:14px"><label>Tour<select name="Tour"><option>Nahverkehr</option><option>Regionalverkehr</option><option>Fernverkehr</option><option>Linienverkehr</option><option>Reiseverkehr</option><option>Zustellung</option><option>Lager / Betriebsgelände</option><option>Baustelle</option><option>Personenbeförderung</option></select></label>
 <label>Heimkehr *<select name="Heimkehr" required><option value="">Bitte wählen</option><option>Täglich</option><option>Wochenende</option><option>Alle 2 Wochen</option><option>Nach festem Rhythmus (in Beschreibung)</option></select></label></div>
 <label style="margin-top:14px">Fahrzeug *<input name="Fahrzeug" placeholder="z. B. Sattelzug, Wechselbrücke, Linienbus" required></label>
 <div class="r3" style="margin-top:14px"><label>Lohn von (€ brutto) *<input name="Lohn_von" type="number" inputmode="numeric" min="1" step="any" placeholder="z. B. 3200" required></label><label>bis (€ brutto)<input name="Lohn_bis" type="number" inputmode="numeric" min="1" step="any" placeholder="z. B. 3800"></label><label>pro<select name="Lohn_Einheit"><option>Monat</option><option>Stunde</option></select></label></div>
@@ -397,9 +432,12 @@ def arbeitgeber():
 </div></section></main>
 <script>window.PAY={json.dumps(CFG["zahlungslinks"])};window.PREISE={json.dumps(preise_js(),ensure_ascii=False)};</script>''' + foot()
 
+def offline():
+    return head("Offline | Fahrerjobs direkt", "Keine Verbindung.", "offline.html", '<meta name="robots" content="noindex">') + nav() + '<main><section class="ph" style="min-height:80vh"><div class="w"><div class="eye">Keine Verbindung</div><h1>Gerade <em>offline.</em></h1><p class="lead" style="margin-top:22px">Sobald dein Handy wieder Netz hat, lädt Fahrerjobs direkt die aktuellen Stellen. Bewerben geht nur mit Verbindung – so geht keine Bewerbung verloren.</p><p style="margin-top:30px"><a class="btn y" href="index.html">Erneut versuchen</a></p></div></section></main>' + foot()
+
 def danke(kind):
     if kind == "fahrer":
-        body = '<div class="eye">Bewerbung angekommen</div><h1>Danke!<br><em>Wir melden uns.</em></h1><p class="lead" style="margin-top:22px">Wir schauen uns deine Angaben an und melden uns per WhatsApp oder Telefon – meist innerhalb eines Werktags.</p><p style="margin-top:30px"><a class="btn y" href="index.html#jobs">Weitere Jobs ansehen</a></p>'
+        body = '<div class="eye">Bewerbung angekommen</div><h1>Danke!<br><em>Wir melden uns.</em></h1><p class="lead" style="margin-top:22px">Wir schauen uns deine Angaben an und melden uns per WhatsApp oder Telefon – meist innerhalb eines Werktags.</p><p style="margin-top:30px"><a class="btn y" href="index.html#jobs">Weitere Jobs ansehen</a></p><script>if(/[?&]alarm=1/.test(location.search)){document.currentScript.parentNode.querySelector(".eye").textContent="Jobalarm angemeldet";document.currentScript.parentNode.querySelector("h1").innerHTML="Danke!<br><em>Dein Jobalarm ist aktiv.</em>";document.currentScript.parentNode.querySelector(".lead").textContent="Wir haben deine Anmeldung bekommen. Geht eine neue Stelle online, die zu deinen Angaben passt, bekommst du eine WhatsApp-Nachricht. Abmelden jederzeit mit STOP."}</script>'
     else:
         body = '''<div class="eye">Fast geschafft</div><h1>Jetzt <em>bezahlen.</em></h1><p class="lead" style="margin-top:22px" id="pmsg">Ihre Anzeige ist bei uns angekommen. Mit der Zahlung wird sie zur Freischaltung vorgemerkt.</p>
 <p style="margin-top:30px" id="pbox"></p><p class="note" style="margin-top:18px">Sie erhalten die Rechnung per E-Mail. Fragen: '''+TEL+''' · '''+MAIL+'''</p>'''+ps_aktion()
@@ -434,13 +472,14 @@ def jobpage(j):
     facts = "".join(f'<div><small>{k}</small><b>{E(v)}</b></div>' for k,v in [("Führerschein"," + ".join(j["fuehrerschein"])),("Tour",j["tour"]),("Heimkehr",j["heimkehr"]),("Fahrzeug",j["fahrzeug"]),("Anstellung",j["anstellung"]),("Lohn",j["lohn"])])
     return head(f'{j["titel"]} – {j["ort"]} | Fahrerjobs direkt', f'{j["titel"]} in {j["ort"]}: {j["tour"]}, Führerschein {" + ".join(j["fuehrerschein"])}. Jetzt in 60 Sekunden bewerben.', f'stellen/{j["id"]}.html', f'<meta property="og:image:alt" content="{E(j["titel"])}"><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>').replace(MEDIA+"lkw.jpg", SITE+"social/"+j["id"]+".png").replace('href="style.css','href="../style.css').replace('href="fonts/','href="../fonts/').replace('href="manifest.webmanifest','href="../manifest.webmanifest').replace('href="icons/','href="../icons/') + nav("../") + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="../index.html">Start</a> / <a href="../index.html#jobs">Jobs</a> / {E(j["titel"])}</div>
-<div class="eye">{E(j["ort"])}</div><h1>{E(j["titel"])}</h1></div></section>
+<div class="eye">{E(j["ort"])}</div><h1>{E(j["titel"])}</h1><div class="jhead"><span class="jpay">{E(j["lohn"])}</span><span>{E(dict((k,t) for k,t,s in KATS).get(j["kategorie"],""))}</span><span>{E(j["anstellung"])}</span><span>{E(" + ".join(j["fuehrerschein"]))}</span></div></div></section>
 <div class="w jd"><div><p class="lead">{E(j["tour"])} · {E(j["anstellung"])} · {E(j["arbeitgeber"])}</p>{badges(j)}<div class="facts">{facts}</div>
 <h3 style="font-size:28px;margin-top:20px">Das bringst du mit / das erwartet dich</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in j["punkte"])}</ul></div>
 <aside class="side"><span class="eye" style="margin:0">Bewerben in 60 s</span><p style="margin:0">Kein Konto, kein Lebenslauf nötig. Wir melden uns per WhatsApp.</p>
 <a class="btn y" href="../index.html?job={E(j["id"])}#bewerben">Jetzt bewerben →</a><a class="btn o" href="{WA}?text={E(("Hallo, ich interessiere mich für: "+j["titel"]+" – "+j["ort"]).replace(" ","%20"))}" target="_blank" rel="noopener">Per WhatsApp fragen</a>
 <p class="note" style="margin:0">Online bis {datetime.date.fromisoformat(j["online_bis"]).strftime("%d.%m.%Y")}</p>
-<a class="note rep" href="mailto:{MAIL}?subject={E(("Anzeige melden: "+j["id"]).replace(" ","%20"))}&amp;body=Bitte%20beschreiben%20Sie%20kurz%2C%20was%20an%20dieser%20Anzeige%20unzul%C3%A4ssig%20ist%3A%20">⚑ Anzeige melden</a>{wp_one("stelle","../",JOBS.index(j) if j in JOBS else 0)}</aside></div><div class="w" style="padding-bottom:60px">{ps_aktion("../")}</div></main>
+<a class="note rep" href="mailto:{MAIL}?subject={E(("Anzeige melden: "+j["id"]).replace(" ","%20"))}&amp;body=Bitte%20beschreiben%20Sie%20kurz%2C%20was%20an%20dieser%20Anzeige%20unzul%C3%A4ssig%20ist%3A%20">⚑ Anzeige melden</a>{wp_one("stelle","../",JOBS.index(j) if j in JOBS else 0)}</aside></div><div class="w" style="padding-bottom:60px">{ps_aktion("../")}</div>
+<div class="mbar"><div><small>Lohn</small><b>{E(j["lohn"])}</b></div><a class="btn y" href="../index.html?job={E(j["id"])}#bewerben">Jetzt bewerben</a></div></main>
 <script>(function(){{if(new Date("{j["online_bis"]}T23:59:59")>=new Date())return;var m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m);var l=document.querySelector('script[type="application/ld+json"]');l&&l.remove();var x=document.querySelector("main");x&&(x.innerHTML='<section class="ph" style="min-height:70vh"><div class="w"><div class="eye">Anzeige beendet</div><h1>Diese Stelle ist <em>nicht mehr online.</em></h1><p class="lead" style="margin-top:22px">Die Laufzeit dieser Anzeige ist abgelaufen. Aktuelle Fahrerjobs findest du hier:</p><p style="margin-top:30px"><a class="btn y" href="../index.html#jobs">Aktuelle Jobs ansehen</a></p></div></section>')}})();</script>''' + foot("../")
 
 # ---------------- Rechtliches ----------------
@@ -483,12 +522,7 @@ def langpage(l):
     h = head(t["title"], t["desc"], f"{l}/", hreflang()).replace('<html lang="de">', f'<html lang="{l}">')
     return up(h) + nav("../") + f'''
 <main>
-<section class="hero">{HERO_ROAD}
-<div class="w"><div class="eye">{E(t["eye"])}</div>
-<h1><span>{E(t["h1"][0])}</span><span><em>{E(t["h1"][1])}</em></span></h1>
-<p class="lead">{E(t["lead"])}</p>
-<div class="ctas" style="margin-top:30px"><a class="btn y" href="#jobs">{E(t["cta"][0])}</a><a class="btn o" href="#bewerben">{E(t["cta"][1])}</a></div>
-<p class="note" style="margin-top:26px">{E(t["geo"])}</p></div></section>
+{hero_d(t["eye"], t["h1"][0], t["h1"][1], t["lead"], [t["cta"][0], t["cta"][1], ALARM[l][2]], "../", "#bewerben")}
 <section style="padding-top:40px"><div class="w"><div class="usp" style="grid-template-columns:repeat(3,1fr)">{"".join(f'<div class="rv"><span class="n">0{i+1}</span><h3>{E(a)}</h3><p>{E(c)}</p></div>' for i,(a,c) in enumerate(t["why"]))}</div></div></section>
 <section id="jobs" style="padding-top:0"><div class="w"><div class="eye rv">{E(t["jobs"])}</div><p class="note rv" style="margin-bottom:22px">{E(t["note"])}</p><div class="jobs" id="joblist"></div></div></section>
 {partner_block("../")}
@@ -528,8 +562,30 @@ def alarm_block(l):
     t = ALARM[l]; ch = CFG.get("whatsapp_kanal",{}).get(l,"")
     import urllib.parse
     href = ch or (WA + "?text=" + urllib.parse.quote("JOB-ALARM – " + t[3]))
-    return f'''<section class="alarm-s" style="padding-top:0"><div class="w"><div class="alarm rv"><div class="al-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+    return f'''<section class="alarm-s" id="alarm" style="padding-top:0"><div class="w"><div class="alarm rv"><div class="al-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
 <div><h2>{E(t[0])}</h2><p>{E(t[1])}</p></div><a class="btn wa" href="{E(href)}" target="_blank" rel="noopener">{E(t[2])} →</a></div></div></section>'''
+
+ALARM_VERSION = "Jobalarm-Einwilligung v1 (05.12.2026)"
+ALARM_TEXT = "Ja, ich möchte den WhatsApp-Jobalarm von PS Personalvermittlung (Fahrerjobs direkt). Ich bekomme nur dann eine Nachricht, wenn eine neue Stelle online geht, die zu meinen Angaben passt – keine Werbung. Abmelden jederzeit mit der Nachricht STOP."
+def jobalarm_block():
+    """WhatsApp-Jobalarm: freiwillige Anmeldung mit eigener, getrennter Einwilligung (Nachweis per E-Mail mit Zeitstempel und Textversion)."""
+    return f"""<section class="s-alarm" id="alarm"><div class="w al2">
+<div class="rv"><h2>Keinen passenden Job <em>mehr verpassen.</em></h2>
+<p class="lead">Erhalte passende neue Fahrerjobs direkt über WhatsApp. Du sagst uns, was du suchst – wir melden uns nur, wenn eine neue Stelle dazu passt.</p>
+<ul class="al-pts"><li>Nur passende neue Stellen, keine Werbung</li><li>Abmelden jederzeit mit <b>STOP</b></li><li>Kostenlos, deine Nummer geht an keinen Arbeitgeber</li></ul></div>
+<form class="f al-f rv" id="alarmf" action="https://formsubmit.co/{MAIL}" method="POST" novalidate>
+<input type="hidden" name="_subject" value="Job-Alarm Anmeldung (Fahrerjobs)"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<input type="hidden" name="Quelle" value="fahrerjobs-direkt.de Job-Alarm"><input type="hidden" name="Einwilligungstext" value="{E(ALARM_VERSION)}: {E(ALARM_TEXT)}"><input type="hidden" name="Kampagne" value="">
+<label>Mobilnummer mit Ländervorwahl *<input name="WhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 170 1234567" pattern="\\+[0-9 ]{{8,20}}" required><small class="hlp">Mit + und Ländervorwahl, z. B. +49, +48, +40, +355</small></label>
+<label>Berufsgruppe *<select name="Berufsgruppe" required><option value="">Bitte wählen</option>{"".join(f'<option value="{E(t)}">{E(t)}</option>' for k,t,s in KATS)}</select></label>
+<div><span class="fl">Führerschein / Schein</span><div class="ck">{"".join(f'<label><input type="checkbox" name="Fuehrerschein" value="{k}">{k}</label>' for k in LICS)}</div></div>
+<div class="r2"><label>Wunschregion<input name="Region" placeholder="z. B. Raum Stuttgart oder PLZ 70"></label><label>Umkreis<select name="Umkreis"><option>bis 25 km</option><option selected>bis 50 km</option><option>bis 100 km</option><option>ganz Deutschland</option><option>auch Ausland</option></select></label></div>
+<label>Arbeitszeit<select name="Arbeitszeit"><option value="">egal</option><option>Vollzeit</option><option>Teilzeit</option><option>Minijob</option></select></label>
+<label class="cons"><input type="checkbox" name="Einwilligung_Jobalarm" value="JA" required><span>{E(ALARM_TEXT)} Details: <a href="datenschutz.html#jobalarm">Datenschutz</a>.</span></label>
+<p class="ferr" role="alert" hidden></p>
+<button class="btn wa" type="submit">WhatsApp-Jobalarm aktivieren</button>
+</form></div></section>"""
 
 VIS = json.load(open(f"{SRC}/visum.json", encoding="utf8"))
 VTEASE = {"de":["Visum-Lotse","Vom Westbalkan zum Fahrerjob in Deutschland – Schritt für Schritt, für jedes Land."],
@@ -616,10 +672,11 @@ def build():
     for f in ("style.css","app.js"): shutil.copy(f"{SRC}/{f}", f"{OUT}/{f}")
     shutil.copytree(f"{SRC}/icons", f"{OUT}/icons"); shutil.copy(f"{SRC}/icons/favicon.ico", f"{OUT}/favicon.ico"); open(f"{OUT}/favicon.svg","w").write(LOGO.replace(' aria-hidden="true"',' xmlns="http://www.w3.org/2000/svg"'))
     if os.path.isdir(f"{SRC}/logos"): shutil.copytree(f"{SRC}/logos", f"{OUT}/logos")
+    shutil.copytree(f"{SRC}/media", f"{OUT}/media")
     import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import social
     for j in JOBS: social.make(j, f"{OUT}/social", SITE.replace("https://www.","").rstrip("/"))
-    man = {"name":"Fahrerjobs direkt – Jobs nur für Fahrer","short_name":"Fahrerjobs","description":"LKW-, Bus- und Zustellfahrer-Jobs. Bewerben in 60 Sekunden.","lang":"de","start_url":"./index.html?app=1","scope":"./","id":"./","display":"standalone","orientation":"portrait","background_color":"#090B0E","theme_color":"#090B0E","categories":["business","productivity"],
+    man = {"name":"Fahrerjobs direkt – Jobs nur für Fahrer","short_name":"Fahrerjobs","description":"Fahrerjobs: LKW, Bus, Zustellung, Taxi, Krankentransport, Stapler, Bagger, Kran. Bewerben in 60 Sekunden.","lang":"de","start_url":"./index.html?app=1","scope":"./","id":"./","display":"standalone","orientation":"portrait","background_color":"#050506","theme_color":"#050506","categories":["business","productivity"],
       "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
       "shortcuts":[{"name":"Jobs ansehen","url":"./index.html#jobs"},{"name":"Bewerben","url":"./index.html#bewerben"},{"name":"Anzeige aufgeben","url":"./arbeitgeber.html#anzeige"}]}
     json.dump(man, open(f"{OUT}/manifest.webmanifest","w",encoding="utf8"), ensure_ascii=False, indent=1)
@@ -628,6 +685,7 @@ def build():
     pages = {"index.html":index(),"arbeitgeber.html":arbeitgeber(),"danke-fahrer.html":danke("fahrer"),"danke-arbeitgeber.html":danke("arbeitgeber"),
              "impressum.html":legal("impressum"),"datenschutz.html":legal("datenschutz"),"agb.html":legal("agb"),"zahlung.html":legal("zahlung")}
     pages["news.html"] = newspage()
+    pages["offline.html"] = offline()
     if WP.get("aktiv"): pages["werben.html"] = werben()
     for n,c in pages.items(): open(f"{OUT}/{n}","w",encoding="utf8").write(c)
     os.makedirs(f"{OUT}/visum", exist_ok=True)

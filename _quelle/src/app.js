@@ -33,9 +33,9 @@ if(list){
    return '<a class="job" href="'+(window.JOBBASE||"")+'stellen/'+esc(j.id)+'.html">'+(j.top?'<span class="badge">'+(L.top||"TOP-JOB")+'</span>':'')+
    '<div class="hd"><div class="lg">'+(j.logo?'<img src="'+esc(/^https?:/.test(j.logo)?j.logo:(window.JOBBASE||"")+j.logo)+'" alt="">':esc(ini))+'</div><div><h3>'+esc(j.titel)+'</h3><div class="who">'+esc(j.ort)+' · '+esc(j.arbeitgeber)+'</div></div></div>'+
    (j.lohn?'<div class="pay">'+esc(j.lohn)+'</div>':'')+(fok(j)||j.antwort48?'<div class="fbs">'+(fok(j)?'<span class="fb">✓ '+(L.fakt||"Fakten komplett")+'</span>':'')+(j.antwort48?'<span class="fb">⏱ '+(L.ans||"Antwort in 48 h")+'</span>':'')+'</div>':'')+'<div class="facts"><div><small>'+(L.lic||"Führerschein")+'</small><b>'+esc(j.fuehrerschein.join(" + "))+'</b></div><div><small>'+(L.tour||"Tour")+'</small><b>'+esc(j.tour)+'</b></div><div><small>'+(L.home||"Heimkehr")+'</small><b>'+esc(j.heimkehr)+'</b></div><div><small>'+(L.veh||"Fahrzeug")+'</small><b>'+esc(j.fahrzeug)+'</b></div></div>'+
-   '<div class="meta">'+esc(j.anstellung||"")+(j.online_seit?'<span>'+(L.since||"online seit")+' '+j.online_seit.split("-").reverse().slice(0,2).join(".")+'.</span>':'')+'</div><span class="go">'+(L.go||"Details & bewerben")+' <span aria-hidden="true">→</span></span></a>'}).reduce(function(o,c,i,arr){o.push(c);var A=window.ADS;if(A&&A.length&&i===Math.min(2,arr.length-1))o.push(A[Math.floor(Math.random()*A.length)]);return o},[]).join("")
-   :'<div class="empty"><b style="color:#fff;font-size:18px">Gerade keine passende Stelle.</b><br>Bewirb dich trotzdem – wir melden uns, sobald etwas Passendes reinkommt.<br><br><a class="btn y" href="#bewerben">Initiativ bewerben</a></div>';
-  var c=$("#cntJobs");c&&(c.textContent=jobs.length)}
+   '<div class="meta"><span>'+esc(j.anstellung||"")+'</span>'+(j.online_seit?'<span>'+(L.since||"online seit")+' '+j.online_seit.split("-").reverse().slice(0,2).join(".")+'.</span>':'')+'</div><span class="go">'+(L.go||"Details & bewerben")+' <span aria-hidden="true">→</span></span></a>'}).reduce(function(o,c,i,arr){o.push(c);var A=window.ADS;if(A&&A.length&&i===Math.min(2,arr.length-1))o.push(A[Math.floor(Math.random()*A.length)]);return o},[]).join("")
+   :'<div class="empty"><b style="color:#fff;font-size:18px">Gerade keine passende Stelle.</b><br>Bewirb dich trotzdem – wir melden uns, sobald etwas Passendes reinkommt.<br><br><a class="btn y" href="#bewerben">Initiativ bewerben</a> <a class="btn wa" href="#alarm">Jobalarm aktivieren</a></div>';
+  var c=$("#cntJobs");c&&(c.textContent=jobs.length);var hc=$("#hits");hc&&(hc.textContent=r.length)}
  $$("#cat button").forEach(function(b){b.addEventListener("click",function(){$$("#cat button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});st.cat=b.dataset.c;render()})});
  $("#home")&&$("#home").addEventListener("change",function(e){st.home=e.target.checked;render()});
  $("#lohn")&&$("#lohn").addEventListener("change",function(e){st.lohn=e.target.checked;render()});
@@ -115,33 +115,77 @@ if(pb){var k=Q.get("paket")||"",P=(window.PREISE||{})[k],L=(window.PAY||{})[k];
  addEventListener("appinstalled",function(){btns.forEach(function(x){x.hidden=true})});
 })();
 
-/* Hero: Nachtautobahn in Perspektive (Canvas, ohne Video) */
-(function(){var c=document.getElementById("hcv");if(!c||!c.getContext)return;var x=c.getContext("2d"),D=Math.min(window.devicePixelRatio||1,2),red=matchMedia("(prefers-reduced-motion: reduce)").matches,W,H,hy,vx,f,L=3.7,cam=5.2,zn=2.2,zf=300,cars=[],vis=true,t0=performance.now(),raf=0;
-function rs(){W=c.clientWidth;H=c.clientHeight;c.width=Math.round(W*D);c.height=Math.round(H*D);x.setTransform(D,0,0,D,0,0);var m=W<900;hy=H*(m?.34:.44);vx=W*(m?.5:.7);f=(H-hy)*zn/cam*(m?.75:1.05)}
-function sp(c2){var g=document.createElement("canvas");g.width=g.height=64;var q=g.getContext("2d"),r=q.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,c2[0]);r.addColorStop(.18,c2[1]);r.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=r;q.fillRect(0,0,64,64);return g}
-var S1=sp(["#fffdf2","rgba(255,236,180,.55)"]),S2=sp(["#ffd86b","rgba(255,170,20,.5)"]);
-function px(X,z,h){var s=f/z;return[vx+X*s,hy+(cam-(h||0))*s,s]}
-function quad(X,w,z1,z2,col){var a=px(X-w,z1),b=px(X+w,z1),cc=px(X+w,z2),d=px(X-w,z2);x.fillStyle=col;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(cc[0],cc[1]);x.lineTo(d[0],d[1]);x.fill()}
-function car(i){var on=i%3===0;return{X:on?-L:(i%3===1?0:L),z:zn+Math.random()*zf,on:on,v:on?38+Math.random()*10:6+Math.random()*8}}
-for(var i=0;i<12;i++)cars.push(car(i));var HL=[];for(var i2=0;i2<70;i2++)HL.push([Math.random(),Math.random(),Math.random()]);
-function draw(t,dt){var sky=x.createLinearGradient(0,0,0,hy);sky.addColorStop(0,"#06080b");sky.addColorStop(1,"#14110a");x.fillStyle=sky;x.fillRect(0,0,W,hy+1);
- var gl=x.createRadialGradient(vx,hy,0,vx,hy,Math.max(W,H)*.55);gl.addColorStop(0,"rgba(255,194,26,.28)");gl.addColorStop(.25,"rgba(255,150,20,.08)");gl.addColorStop(1,"rgba(255,150,20,0)");
- var gr=x.createLinearGradient(0,hy,0,H);gr.addColorStop(0,"#0c0d0f");gr.addColorStop(1,"#17191d");x.fillStyle=gr;x.fillRect(0,hy,W,H-hy);
- var e=1.5*L+.6,a=px(-e,zn),b=px(e,zn),cc=px(e,zf),d=px(-e,zf);var rd=x.createLinearGradient(0,hy,0,H);rd.addColorStop(0,"#121418");rd.addColorStop(1,"#22252b");x.fillStyle=rd;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(cc[0],cc[1]);x.lineTo(d[0],d[1]);x.fill();
- var o=(t*.018)%12;
- for(var z=zn-o;z<zf;z+=12){if(z+3<zn)continue;var al=Math.min(.85,26/z);quad(-.5*L,.07,Math.max(z,zn),z+3,"rgba(235,238,242,"+al+")");quad(.5*L,.07,Math.max(z,zn),z+3,"rgba(235,238,242,"+al+")")}
- for(var k=0;k<40;k++){var z1=zn+k*k*.17,z2=zn+(k+1)*(k+1)*.17;if(z1>zf)break;var al2=Math.min(.95,30/z1);quad(-1.5*L,.09,z1,z2,"rgba(255,194,26,"+al2+")");quad(1.5*L,.09,z1,z2,"rgba(255,194,26,"+al2+")")}
- var hz=x.createLinearGradient(0,hy-2,0,hy+3);hz.addColorStop(0,"rgba(255,194,26,0)");hz.addColorStop(.5,"rgba(255,194,26,.22)");hz.addColorStop(1,"rgba(255,194,26,0)");x.fillStyle=hz;x.fillRect(0,hy-2,W,5);
- for(var q=0;q<HL.length;q++){var h=HL[q];x.fillStyle="rgba(255,"+(200+h[2]*40|0)+",140,"+(.25+.35*h[2]*(.6+.4*Math.sin(t*.002+q)))+")";x.fillRect(h[0]*W,hy-1-h[1]*H*.012,1.4,1.4)}
- x.globalCompositeOperation="lighter";x.fillStyle=gl;x.fillRect(0,0,W,H);
- cars.sort(function(p,q){return q.z-p.z});
- cars.forEach(function(k2,j){k2.z+=(k2.on?-k2.v:k2.v)*dt;if(k2.z<zn*.9||k2.z>zf){var n=car(k2.on?0:(j%2?1:2));n.z=k2.on?zf-Math.random()*20:zn+4+Math.random()*10;cars[j]=Object.assign(k2,n)}
-  var fade=Math.min(1,(zf-k2.z)/60);[-.75,.75].forEach(function(dx){var p=px(k2.X+dx,k2.z,.7),r=Math.max(.9,(k2.on?.42:.3)*p[2]);x.globalAlpha=fade;x.drawImage(k2.on?S1:S2,p[0]-r*4,p[1]-r*4,r*8,r*8)});x.globalAlpha=1});
- x.globalCompositeOperation="source-over"}
-var last=t0;function loop(n){var dt=Math.min(.05,(n-last)/1000);last=n;draw(n-t0,dt);if(vis&&!red)raf=requestAnimationFrame(loop)}
-rs();draw(0,0);if(!red){raf=requestAnimationFrame(loop)}
-addEventListener("resize",function(){rs();draw(performance.now()-t0,0)});
-if("IntersectionObserver"in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting&&!document.hidden;cancelAnimationFrame(raf);if(vis&&!red){last=performance.now();raf=requestAnimationFrame(loop)}}).observe(c);
-document.addEventListener("visibilitychange",function(){vis=!document.hidden;cancelAnimationFrame(raf);if(vis&&!red){last=performance.now();raf=requestAnimationFrame(loop)}});
+
+
+/* Signal-Hero: echtes LKW-Video in der Schrift FAHRERJOBS, Scroll-Flug durch das O ins Kinobild */
+(function(){var hx=$("#hx"),v=$("#hv"),cv=$("#hcv");if(!hx||!v||!cv||!cv.getContext)return;
+ var x=cv.getContext("2d"),Y="#FFC21A",RED=matchMedia("(prefers-reduced-motion: reduce)").matches,nav=$("#nav"),vb=$("#hvb");
+ v.muted=true;v.src=innerWidth<760?v.dataset.srcM:v.dataset.src;
+ var V=document.createElement("canvas"),vx=V.getContext("2d"),M=document.createElement("canvas"),mx=M.getContext("2d"),D=Math.min(window.devicePixelRatio||1,2),W,H,lines,fs,ox,oy,tx,ty,lh,mob,P=0,vis=true,raf=0;
+ function lx(k){return mob?tx:tx+(W*.92-mx.measureText(lines[k]).width)/2}
+ function lay(){W=cv.clientWidth;H=cv.clientHeight;[cv,V,M].forEach(function(c){c.width=Math.round(W*D);c.height=Math.round(H*D)});mob=W<760;lines=mob?["FAHRER","JOBS"]:["FAHRERJOBS"];
+  mx.font="400 100px Anton";var wm=0;lines.forEach(function(l){wm=Math.max(wm,mx.measureText(l).width)});fs=100*W*(mob?.9:.92)/wm;lh=fs*.98;
+  ty=mob?H*.14+fs*.84:H*.36-lh*lines.length/2+fs*.84;tx=(W-W*(mob?.9:.92))/2;mx.font="400 "+fs+"px Anton";
+  var L=lines.length-1,o=lines[L].indexOf("O");ox=lx(L)+mx.measureText(lines[L].slice(0,o)).width+mx.measureText("O").width*.13;oy=ty+L*lh-fs*.36}
+ function duo(a){vx.setTransform(D,0,0,D,0,0);vx.globalCompositeOperation="source-over";vx.globalAlpha=1;var r=Math.max(W/(v.videoWidth||1280),H/(v.videoHeight||720)),w=(v.videoWidth||1280)*r,h=(v.videoHeight||720)*r;
+  vx.fillStyle="#000";vx.fillRect(0,0,W,H);if(v.readyState>=2)vx.drawImage(v,(W-w)/2,(H-h)/2,w,h);
+  vx.globalCompositeOperation="saturation";vx.fillStyle="#000";vx.fillRect(0,0,W,H);vx.globalCompositeOperation="multiply";vx.fillStyle="#7d7d7d";vx.fillRect(0,0,W,H);
+  vx.globalCompositeOperation="color-dodge";vx.fillStyle="#555";vx.fillRect(0,0,W,H);vx.globalCompositeOperation="multiply";vx.globalAlpha=a;vx.fillStyle=Y;vx.fillRect(0,0,W,H);vx.globalAlpha=1}
+ function cl(a,b,p){return Math.min(1,Math.max(0,(p-a)/(b-a)))}function ez(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
+ function draw(){var p=RED?0:P;x.setTransform(D,0,0,D,0,0);x.globalAlpha=1;x.globalCompositeOperation="source-over";var fly=ez(cl(.04,.62,p)),full=cl(.5,.6,p),k=1+fly*fly*90;
+  duo(1-.82*cl(.5,.9,p));x.fillStyle=Y;x.fillRect(0,0,W,H);
+  if(full<1){mx.setTransform(D,0,0,D,0,0);mx.globalCompositeOperation="source-over";mx.clearRect(0,0,W,H);mx.setTransform(D*k,0,0,D*k,D*(ox-ox*k),D*(oy-oy*k));mx.fillStyle="#000";mx.font="400 "+fs+"px Anton";
+   lines.forEach(function(l,i){mx.fillText(l,lx(i),ty+i*lh)});mx.setTransform(1,0,0,1,0,0);mx.globalCompositeOperation="source-in";mx.drawImage(V,0,0);x.drawImage(M,0,0,W,H);
+   var da=1-cl(.03,.2,p);if(da>0){var L=lines.length,ds=fs*(L>1?.62:.5);x.save();x.setTransform(D*k,0,0,D*k,D*(ox-ox*k),D*(oy-oy*k));x.font="400 "+ds+"px Anton";var dw=x.measureText("DIREKT").width,re=lx(L-1)+mx.measureText(lines[L-1]).width;
+    x.globalAlpha=da;x.fillStyle="#050506";x.fillText("DIREKT",L>1?lx(0):re-dw,ty+(L-1)*lh+ds*1.02);x.restore()}}
+  if(full>0){x.globalAlpha=full;x.drawImage(V,0,0,W,H);x.globalAlpha=1}
+  var s=cl(.62,.82,p),l1=$("#hl1"),l2=$("#hl2");l1.style.opacity=1-cl(.02,.16,p);l1.style.transform="translateY("+(-cl(.02,.16,p)*30)+"px)";l1.style.visibility=p>.18?"hidden":"visible";
+  $("#hshade").style.opacity=s;$("#hbt").style.height=$("#hbb").style.height=(s*9)+"vh";l2.style.opacity=s;l2.style.visibility=s>.05?"visible":"hidden";
+  $("#h1a").style.transform="translateY("+((1-cl(.64,.8,p))*110)+"%)";$("#h1b").style.transform="translateY("+((1-cl(.7,.88,p))*110)+"%)";$("#hcnt").style.opacity=cl(.75,.92,p);
+  nav&&nav.classList.toggle("on-y",full<.5&&scrollY<hx.offsetHeight-100);vb.style.opacity=s>.5||RED?1:0;vb.style.pointerEvents=s>.5||RED?"auto":"none";document.body.classList.toggle("inhero",p<.9&&scrollY<hx.offsetHeight-innerHeight)}
+ function scr(){var r=hx.getBoundingClientRect(),run=hx.offsetHeight-innerHeight;P=run>0?Math.min(1,Math.max(0,-r.top/run)):0}
+ function loop(){scr();draw();raf=vis?requestAnimationFrame(loop):0}
+ function lab(){vb.textContent=v.paused?"Video abspielen":"Video anhalten"}
+ vb.hidden=false;vb.addEventListener("click",function(){v.paused?v.play():v.pause();lab()});v.addEventListener("play",lab);v.addEventListener("pause",lab);
+ function start(){lay();if(RED){hx.classList.add("still");$("#hl2").style.visibility="hidden";v.addEventListener("loadeddata",draw);draw();lab();return}var pr=v.play();pr&&pr.catch(lab);lab();loop()}
+ (document.fonts&&document.fonts.load?document.fonts.load("400 100px Anton").then(start,start):start());
+ addEventListener("resize",function(){lay();draw()});
+ if("IntersectionObserver"in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(RED)return;if(vis&&!raf){raf=requestAnimationFrame(loop)}vis?v.play().catch(function(){}):v.pause()}).observe(hx);
+})();
+
+/* Kampagnen-Parameter (UTM) bei internen Links und Formularen erhalten – ohne Speicherung auf dem Gerät */
+(function(){var Q=new URLSearchParams(location.search),U=new URLSearchParams();["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){Q.get(k)&&U.set(k,Q.get(k))});
+ var us=U.toString();
+ $$("form").forEach(function(f){if(!f.action||f.action.indexOf("formsubmit")<0)return;var h=f.querySelector('input[name="Kampagne"]');if(!us)return;if(!h){h=document.createElement("input");h.type="hidden";h.name="Kampagne";f.appendChild(h)}h.value=decodeURIComponent(us)});
+ if(!us)return;window.FJ_UTM=us;
+ $$("a[href]").forEach(function(a){var u;try{u=new URL(a.getAttribute("href"),location.href)}catch(e){return}if(u.origin!==location.origin||!/(\.html|\/)$/.test(u.pathname))return;U.forEach(function(v,k){u.searchParams.set(k,v)});a.href=u.pathname+u.search+u.hash});
+})();
+
+/* Formulare: verständliche Fehler, Upload-Prüfung, kein doppeltes Absenden */
+(function(){var MAXMB=5;
+ $$("form.f").forEach(function(f){var btn=f.querySelector('button[type="submit"]');var er=f.querySelector(".ferr");if(!er){er=document.createElement("p");er.className="ferr";er.setAttribute("role","alert");er.hidden=true;btn&&btn.parentNode.insertBefore(er,btn)}
+  f.addEventListener("input",function(e){e.target.classList&&e.target.classList.remove("bad")});
+  f.addEventListener("change",function(e){var i=e.target;if(i.type==="file"){var big=i.files&&i.files[0]&&i.files[0].size>MAXMB*1048576;i.setCustomValidity(big?"Datei zu groß (höchstens "+MAXMB+" MB)":"");i.classList.toggle("bad",!!big)}});
+  f.addEventListener("submit",function(e){var pre=e.defaultPrevented;var bad=[];
+   $$('input[type="file"]',f).forEach(function(i){i.setCustomValidity(i.files&&i.files[0]&&i.files[0].size>MAXMB*1048576?"Datei zu groß":"")});
+   $$("input,select,textarea",f).forEach(function(i){if(i.type!=="hidden"&&i.name&&i.name[0]!=="_"&&!i.checkValidity()){i.classList.add("bad");bad.push(i)}});
+   if(bad.length){e.preventDefault();var lab=function(i){var l=i.closest("label");return l?(l.querySelector("span")||l).textContent.replace(/\s+/g," ").replace("*","").trim().slice(0,60):i.name};
+    er.textContent="Bitte prüfen: "+bad.slice(0,4).map(lab).join(", ")+(bad.some(function(i){return i.type==="file"})?" (Dateien höchstens "+MAXMB+" MB, gern als Handyfoto)":"")+".";er.hidden=false;bad[0].focus();return}
+   er.hidden=true;if(pre)return;if(f.dataset.sent){e.preventDefault();return}f.dataset.sent="1";if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent="Wird gesendet …"}});
+ });
+ addEventListener("pageshow",function(){$$("form.f").forEach(function(f){delete f.dataset.sent;var b=f.querySelector('button[type="submit"]');if(b&&b.dataset.t){b.disabled=false;b.textContent=b.dataset.t}})});
+ var al=$("#alarmf");if(al){al.addEventListener("submit",function(e){if(al._honey.value){e.preventDefault();return}al._next.value=new URL("danke-fahrer.html?alarm=1"+(window.FJ_UTM?"&"+window.FJ_UTM:""),location.href).href},true)}
+})();
+
+/* Cookie-Einstellungen / Einwilligung: Tracking (z. B. TikTok-Pixel) startet nur nach Zustimmung */
+(function(){var PX=window.FJ_TIKTOK||"",K="fj-consent";function get(){try{return JSON.parse(localStorage.getItem(K)||"null")}catch(e){return null}}function set(m){try{localStorage.setItem(K,JSON.stringify({v:1,marketing:!!m,ts:new Date().toISOString()}))}catch(e){}}
+ function load(){if(!PX||window.ttq)return;!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var s=d.createElement("script");s.async=!0;s.src="https://analytics.tiktok.com/i18n/pixel/events.js?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(s,a)};ttq.load(PX);ttq.page();if(/danke-/.test(location.pathname))ttq.track("SubmitForm")}(window,document,"ttq")}
+ var dlg=document.createElement("div");dlg.className="cdlg";dlg.setAttribute("role","dialog");dlg.setAttribute("aria-label","Cookie-Einstellungen");dlg.hidden=true;
+ function show(full){var c=get();dlg.innerHTML=PX?'<div><b>Cookies und Tracking</b><p>Wir möchten messen, über welche Werbeanzeige (TikTok) du zu uns kommst. Das passiert nur, wenn du zustimmst. Notwendige Funktionen laufen immer.</p>'+(full?'<label class="tog"><input type="checkbox" checked disabled> Notwendig (immer aktiv)</label><label class="tog"><input type="checkbox" id="cmk"'+(c&&c.marketing?" checked":"")+'> Marketing (TikTok-Pixel)</label>':'')+'<div class="cb"><button type="button" class="btn y" data-c="all">Alle akzeptieren</button><button type="button" class="btn y" data-c="nec">Nur notwendige</button>'+(full?'<button type="button" class="btn o" data-c="save">Auswahl speichern</button>':'<button type="button" class="btn o" data-c="set">Einstellungen</button>')+'</div><p class="note"><a href="'+(window.SWP||"")+'datenschutz.html">Datenschutz</a></p></div>'
+  :'<div><b>Cookie-Einstellungen</b><p>Diese Website setzt keine Cookies oder Tracking-Dienste für Statistik oder Werbung ein. Es ist daher keine Einwilligung nötig. Kommt ein solcher Dienst hinzu, kannst du hier zustimmen oder ablehnen.</p><div class="cb"><button type="button" class="btn y" data-c="close">Verstanden</button></div></div>';dlg.hidden=false;var f=dlg.querySelector("button");f&&f.focus()}
+ dlg.addEventListener("click",function(e){var b=e.target.closest("button[data-c]");if(!b)return;var c=b.dataset.c,was=get();if(c==="set"){show(true);return}
+  if(c==="all")set(true);else if(c==="nec")set(false);else if(c==="save")set($("#cmk",dlg).checked);dlg.hidden=true;var now=get();if(now&&now.marketing)load();else if(was&&was.marketing)location.reload()});
+ document.body.appendChild(dlg);$$("[data-cookie]").forEach(function(b){b.addEventListener("click",function(){show(true)})});
+ if(PX){var c=get();if(!c)show(false);else if(c.marketing)load()}
 })();
 })();
