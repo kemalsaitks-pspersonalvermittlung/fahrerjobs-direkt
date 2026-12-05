@@ -98,7 +98,7 @@ def nav(prefix=""):
     return f'''<header class="nav" id="nav"><div class="w">
 <a class="logo" href="{p}index.html" aria-label="Fahrerjobs direkt – Startseite">{LOGO}<span class="wm"><b>FAHRERJOBS</b><b>DIREKT</b></span></a>
 <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-<nav id="menu"><a href="{p}index.html#jobs">Jobs</a><a href="{p}index.html#bewerben">Für Fahrer</a><a href="{p}arbeitgeber.html">Für Arbeitgeber</a><a href="{p}arbeitgeber.html#preise">Preise</a><a href="{p}werben.html">Werbung schalten</a><a href="{p}news.html">News</a><button class="inst" type="button" data-inst hidden>App laden</button><a class="btn y" href="{p}arbeitgeber.html#anzeige">Stellenanzeige aufgeben</a></nav>
+<nav id="menu"><a href="{p}index.html#jobs">Jobs</a><a href="{p}index.html#bewerben">Für Fahrer</a><a href="{p}arbeitgeber.html">Für Arbeitgeber</a><a href="{p}arbeitgeber.html#preise">Preise</a><a href="{p}werben.html">Werbung</a><a href="{p}news.html">News</a><button class="inst" type="button" data-inst hidden>App laden</button><a class="btn y" href="{p}arbeitgeber.html#anzeige">Stellenanzeige aufgeben</a></nav>
 </div></header>'''
 
 # ---------------- Marken-Icons (Simple Icons, CC0) ----------------
@@ -311,7 +311,7 @@ def werben():
     opts_pk = "".join(f'<option value="wp_{k["key"]}">{E(k["name"])} – {k["preis"]} € / Monat</option>' for k in pk) + '<option value="beratung">Weiß ich noch nicht – bitte beraten</option>'
     return head("Werbung schalten bei Fahrerjobs direkt – Berufskraftfahrer erreichen", "Werbepartner werden: Krankenkassen, Versicherungen, Fahrschulen und Werkstätten erreichen Berufskraftfahrer aus der EU, dem Westbalkan und Großbritannien – in 6 Sprachen, ab "+str(min(int(k["preis"]) for k in pk))+" € im Monat.", "werben.html") + nav() + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / Werbung schalten</div><div class="eye">Für Werbepartner</div>
-<h1>Berufs&shy;kraftfahrer <em>erreichen.</em></h1><p class="lead" style="margin-top:22px">Fahrerjobs direkt ist das Jobportal nur für LKW-, Bus- und Zustellfahrer – in Deutsch, Englisch, Polnisch, Rumänisch, Albanisch und Bosnisch. Ihre Werbung erscheint dort, wo Fahrer nach ihrem nächsten Job suchen. Ohne Streuverlust.</p></div></section>
+<h1>Berufs&shy;kraftfahrer <em>erreichen.</em></h1><p class="lead" style="margin-top:22px">Fahrerjobs direkt ist das Jobportal nur für Fahrer – LKW, Bus, Zustellung, Taxi, Krankentransport, Stapler, Bagger und Kran – in Deutsch, Englisch, Polnisch, Rumänisch, Albanisch und Bosnisch. Ihre Werbung erscheint dort, wo Fahrer nach ihrem nächsten Job suchen. Ohne Streuverlust.</p></div></section>
 <section style="padding-top:20px"><div class="w"><div class="eye rv">Für wen</div><h2 class="rv">Passt zu Fahrern. <em>Passt zu Ihnen.</em></h2>
 <div class="chips rv" style="margin-top:26px">{"".join(f'<span class="chip" style="cursor:default">{E(b)}</span>' for b in WP["branchen"])}</div>
 <div class="usp" style="grid-template-columns:repeat(3,1fr);margin-top:40px">
