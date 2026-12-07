@@ -270,6 +270,10 @@ def index():
 <details><summary>Wie schnell ist eine Anzeige online?</summary><p>Nach der Zahlung prüfen wir die Anzeige kurz und schalten sie in der Regel am selben Werktag frei.</p></details>
 </div></div></section>
 
+<section id="kontakt" style="padding-top:0"><div class="w"><div class="eye rv">Kontakt</div><h2 class="rv">Ihr direkter <em>Ansprechpartner.</em></h2>
+<img src="logos/kemalj-fahrerjobs-direkt.jpg" srcset="logos/kemalj-fahrerjobs-direkt-836.jpg 836w, logos/kemalj-fahrerjobs-direkt.jpg 1672w" sizes="(max-width: 1100px) 100vw, 1100px" width="1672" height="941" loading="lazy" alt="Kemalj Sait, Inhaber von PS Personalvermittlung und Fahrerjobs direkt – Ihr nächster Job beginnt hier." style="display:block;width:100%;height:auto;border-radius:14px">
+<p style="margin-top:22px"><b>Kemalj Sait</b> · Inhaber PS Personalvermittlung · Fahrerjobs direkt<br><a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p>
+<p style="margin-top:14px"><a class="btn y" href="{WA}" target="_blank" rel="noopener">Per WhatsApp schreiben</a> <a class="btn o" href="kontakt.html">Alle Kontaktwege</a></p></div></section>
 <section style="padding-top:0"><div class="w"><div class="cta rv"><h2>Fahrer gesucht?<br>Hier sind sie.</h2><a class="btn" href="arbeitgeber.html#anzeige">Anzeige aufgeben →</a></div></div></section>
 </main>
 <script>window.JOBS={json.dumps(JOBS,ensure_ascii=False)};window.I18N={json.dumps(I18N,ensure_ascii=False)};window.ADS={json.dumps(wp_ads("liste"),ensure_ascii=False)};</script>''' + foot()
@@ -517,7 +521,7 @@ def kontakt():
     body = f'''<h2>Für Fahrer</h2><p>Bewerben geht am schnellsten direkt über eine Stelle oder das Formular auf der Startseite – in 60 Sekunden, ohne Konto, kostenlos. <a href="index.html#bewerben">Jetzt bewerben →</a></p>
 <h2>Für Unternehmen</h2><p>Sie suchen Fahrer oder möchten eine Stellenanzeige schalten? Ich berate Sie persönlich. <a href="arbeitgeber.html">Zu den Anzeigen-Paketen →</a></p>
 <p>Wir sind Direktvermittler – keine Zeitarbeit. Der Arbeitsvertrag wird direkt zwischen Ihnen und dem Mitarbeiter geschlossen.</p>'''
-    return head("Kontakt – Kemalj Sait | Fahrerjobs direkt","Kontakt zu Fahrerjobs direkt: Inhaber Kemalj Sait, PS Personalvermittlung. Telefon, WhatsApp und E-Mail für Fahrer und Unternehmen.","kontakt.html",f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>') + nav() + f'<main><section class="ph"><div class="w"><div class="eye">Kontakt</div><h1>Ihr direkter <em>Ansprechpartner.</em></h1></div></section><div class="w legal">{card}{body}</div></main>' + foot()
+    return head("Kontakt – Kemalj Sait | Fahrerjobs direkt","Kontakt zu Fahrerjobs direkt: Inhaber Kemalj Sait, PS Personalvermittlung. Telefon, WhatsApp und E-Mail für Fahrer und Unternehmen.","kontakt.html",f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>') + nav() + f'<main><section class="ph"><div class="w"><div class="eye">Kontakt</div><h1>Ihr direkter <em>Ansprechpartner.</em></h1></div></section><div class="w legal"><img src="logos/kemalj-fahrerjobs-direkt.jpg" srcset="logos/kemalj-fahrerjobs-direkt-836.jpg 836w, logos/kemalj-fahrerjobs-direkt.jpg 1672w" sizes="(max-width: 1100px) 100vw, 1100px" width="1672" height="941" alt="Kemalj Sait, Inhaber von PS Personalvermittlung und Fahrerjobs direkt – Ihr nächster Job beginnt hier." style="display:block;width:100%;height:auto;border-radius:14px"><div style="height:28px"></div>{card}{body}</div></main>' + foot()
 
 # ---------------- Rechtliches ----------------
 LEGAL = json.load(open(f"{SRC}/legal.json", encoding="utf8"))
