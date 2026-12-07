@@ -126,7 +126,7 @@ def foot(p=""):
     return f'''<footer><div class="w"><div><a class="logo" href="{p}index.html">{LOGO}<span class="wm"><b>FAHRERJOBS</b><b>DIREKT</b></span></a>
 <p style="max-width:420px">Das Stellenportal nur für Fahrer – LKW, Bus, Zustellung, Taxi, Krankentransport, Stapler, Bagger und Kran. Ein Angebot von PS Personalvermittlung, Sulzfeld.</p>
 <p>© {y} PS Personalvermittlung · Inhaber Kemalj Sait</p></div>
-<div><nav><a href="{p}index.html#jobs">Jobs</a><a href="{p}lkw-fahrer-jobs.html">LKW-Fahrer Jobs</a><a href="{p}busfahrer-jobs.html">Busfahrer Jobs</a><a href="{p}zustellfahrer-jobs.html">Zustellfahrer Jobs</a><a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}werben.html">Werbung schalten</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a><a href="mailto:{MAIL}">Kontakt</a><button type="button" class="lnk" data-cookie>Cookie-Einstellungen</button></nav>
+<div><nav><a href="{p}index.html#jobs">Jobs</a><a href="{p}lkw-fahrer-jobs.html">LKW-Fahrer Jobs</a><a href="{p}busfahrer-jobs.html">Busfahrer Jobs</a><a href="{p}zustellfahrer-jobs.html">Zustellfahrer Jobs</a><a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}werben.html">Werbung schalten</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a><a href="{p}kontakt.html">Kontakt</a><button type="button" class="lnk" data-cookie>Cookie-Einstellungen</button></nav>
 <p><a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></p><div class="soc">{social_links()}</div><p class="lng">{" · ".join(f'<a href="{p}{"" if l=="de" else l+"/"}index.html" hreflang="{l}">{LNAME[l]}</a>' for l in LANGS)}</p></div></div>
 <div class="w pays"><span class="pl">Sicher bezahlen</span>{pay_badges()}<span class="pl">Für Fahrer immer kostenlos.</span></div></footer>{wa_fab()}
 <div class="ios" id="iosHint" hidden role="dialog" aria-label="App installieren"><div><b>App auf den Home-Bildschirm</b><p>Tippe unten auf <span class="sh" aria-label="Teilen">⬆︎</span> <b>Teilen</b> und dann auf <b>„Zum Home-Bildschirm“</b>.</p><button type="button" class="btn y" id="iosOk">Verstanden</button></div></div>
@@ -505,6 +505,20 @@ def catpage(slug):
 <h2>So funktioniert die Bewerbung</h2><p>Kein Konto und kein langer Lebenslauf nötig. Du gibst Führerschein, Region und Handynummer an. Wir leiten deine Bewerbung nur mit deiner Zustimmung an den Arbeitgeber weiter. Die Bewerbung ist für Fahrer kostenlos.</p>
 <h2>Direktvermittlung statt Zeitarbeit</h2><p>Fahrerjobs direkt ist ein Angebot von PS Personalvermittlung. Wir vermitteln direkt an Arbeitgeber, der Arbeitsvertrag wird unmittelbar mit dem Arbeitgeber geschlossen. Wir sind kein Zeitarbeitsunternehmen.</p></div></main>''' + foot()
 
+# ---------------- Kontakt ----------------
+def kontakt():
+    ld = {"@context":"https://schema.org","@type":"ContactPage","name":"Kontakt – Fahrerjobs direkt","mainEntity":{"@type":"Person","name":"Kemalj Sait","jobTitle":"Inhaber","image":SITE+"logos/kemalj-sait.jpg","telephone":TEL,"email":MAIL,"worksFor":{"@type":"Organization","name":"PS Personalvermittlung","url":"https://www.ps-personalvermittlung.de/"}}}
+    card = f'''<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin:10px 0 34px">
+<img src="logos/kemalj-sait.jpg" alt="Kemalj Sait, Inhaber von PS Personalvermittlung und Fahrerjobs direkt" width="220" height="220" loading="lazy" style="width:220px;height:220px;border-radius:50%;object-fit:cover;border:4px solid #FFC21A;flex:none">
+<div style="min-width:240px;flex:1"><h2 style="margin:0">Kemalj Sait</h2><p style="margin:6px 0 16px"><b>Inhaber</b> · PS Personalvermittlung · Fahrerjobs direkt</p>
+<p style="margin:0 0 6px">Telefon: <a href="tel:{TEL.replace(' ','')}">{TEL}</a></p><p style="margin:0 0 6px">E-Mail: <a href="mailto:{MAIL}">{MAIL}</a></p>
+<p style="margin:0 0 18px">PS Personalvermittlung · Bahnhofstraße 2 · 75056 Sulzfeld</p>
+<p style="margin:0"><a class="btn y" href="{WA}" target="_blank" rel="noopener">Per WhatsApp schreiben</a> <a class="btn o" href="tel:{TEL.replace(' ','')}">Anrufen</a></p></div></div>'''
+    body = f'''<h2>Für Fahrer</h2><p>Bewerben geht am schnellsten direkt über eine Stelle oder das Formular auf der Startseite – in 60 Sekunden, ohne Konto, kostenlos. <a href="index.html#bewerben">Jetzt bewerben →</a></p>
+<h2>Für Unternehmen</h2><p>Sie suchen Fahrer oder möchten eine Stellenanzeige schalten? Ich berate Sie persönlich. <a href="arbeitgeber.html">Zu den Anzeigen-Paketen →</a></p>
+<p>Wir sind Direktvermittler – keine Zeitarbeit. Der Arbeitsvertrag wird direkt zwischen Ihnen und dem Mitarbeiter geschlossen.</p>'''
+    return head("Kontakt – Kemalj Sait | Fahrerjobs direkt","Kontakt zu Fahrerjobs direkt: Inhaber Kemalj Sait, PS Personalvermittlung. Telefon, WhatsApp und E-Mail für Fahrer und Unternehmen.","kontakt.html",f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>') + nav() + f'<main><section class="ph"><div class="w"><div class="eye">Kontakt</div><h1>Ihr direkter <em>Ansprechpartner.</em></h1></div></section><div class="w legal">{card}{body}</div></main>' + foot()
+
 # ---------------- Rechtliches ----------------
 LEGAL = json.load(open(f"{SRC}/legal.json", encoding="utf8"))
 def legal(key):
@@ -717,10 +731,13 @@ def build():
     for l in LANGS[1:]:
         os.makedirs(f"{OUT}/{l}", exist_ok=True); open(f"{OUT}/{l}/index.html","w",encoding="utf8").write(langpage(l))
     for j in JOBS: open(f"{OUT}/stellen/{j['id']}.html","w",encoding="utf8").write(jobpage(j))
+    open(f"{OUT}/kontakt.html","w",encoding="utf8").write(kontakt())
     for sl in CATPAGES: open(f"{OUT}/{sl}.html","w",encoding="utf8").write(catpage(sl))
     # Sitemap + Job-Feed (für Jobbörsen)
-    urls = ["", *[f"{k}.html" for k in CATPAGES], "arbeitgeber.html", "werben.html", "news.html", "zahlung.html", "visum/"] + [f"visum/{c['slug']}.html" for c in VIS["laender"]] + [f"{l}/" for l in LANGS[1:]] + [f"stellen/{j['id']}.html" for j in JOBS]
+    urls = ["", *[f"{k}.html" for k in CATPAGES], "kontakt.html", "arbeitgeber.html", "werben.html", "news.html", "zahlung.html", "visum/"] + [f"visum/{c['slug']}.html" for c in VIS["laender"]] + [f"{l}/" for l in LANGS[1:]] + [f"stellen/{j['id']}.html" for j in JOBS]
     open(f"{OUT}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>" for u in urls)+"</urlset>")
+    INDEXNOW_KEY = "6be701a24e5d4d36b41cd4551d2a09fe"  # IndexNow-Schluessel (Bing & Co.), muss im Root bleiben
+    open(f"{OUT}/{INDEXNOW_KEY}.txt","w").write(INDEXNOW_KEY)
     open(f"{OUT}/CNAME","w").write((os.environ.get("FJ_CNAME") or "www.fahrerjobs-direkt.de").strip()+"\n")
     open(f"{OUT}/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /danke-fahrer.html\nDisallow: /danke-arbeitgeber.html\nDisallow: /_quelle/\nSitemap: {SITE}sitemap.xml\n")
     write_feeds()
