@@ -487,6 +487,24 @@ def jobpage(j):
 <div class="mbar"><div><small>Lohn</small><b>{E(j["lohn"])}</b></div><a class="btn y" href="../index.html?job={E(j["id"])}#bewerben">Jetzt bewerben</a></div></main>
 <script>(function(){{if(new Date("{j["online_bis"]}T23:59:59")>=new Date())return;var m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m);var l=document.querySelector('script[type="application/ld+json"]');l&&l.remove();var x=document.querySelector("main");x&&(x.innerHTML='<section class="ph" style="min-height:70vh"><div class="w"><div class="eye">Anzeige beendet</div><h1>Diese Stelle ist <em>nicht mehr online.</em></h1><p class="lead" style="margin-top:22px">Die Laufzeit dieser Anzeige ist abgelaufen. Aktuelle Fahrerjobs findest du hier:</p><p style="margin-top:30px"><a class="btn y" href="../index.html#jobs">Aktuelle Jobs ansehen</a></p></div></section>')}})();</script>''' + foot("../")
 
+# ---------------- Themenseiten (SEO) ----------------
+CATPAGES = {
+ "lkw-fahrer-jobs":("lkw","LKW-Fahrer Jobs in Deutschland – CE, Code 95 | Fahrerjobs direkt","LKW-Fahrer-Jobs: aktuelle Stellen für Fahrer mit Klasse C/CE und Code 95 in Deutschland – mit Lohn, Tour und Heimkehr. In 60 Sekunden bewerben.","LKW-Fahrer Jobs","Aktuelle Stellen für Berufskraftfahrer mit Führerschein C oder CE und Code 95. Bei jeder Anzeige siehst du sofort Lohn, Tourart, Heimkehr und Fahrzeug."),
+ "busfahrer-jobs":("bus","Busfahrer Jobs in Deutschland – Führerschein D/DE | Fahrerjobs direkt","Busfahrer-Jobs: aktuelle Stellen für Fahrer mit Klasse D/DE in Linien- und Reiseverkehr in Deutschland. In 60 Sekunden bewerben.","Busfahrer Jobs","Aktuelle Stellen für Busfahrer mit Führerschein D oder DE im Linien- und Reiseverkehr. Lohn, Einsatzort und Voraussetzungen stehen direkt in der Anzeige."),
+ "zustellfahrer-jobs":("zustellung","Zustellfahrer & Transporter Jobs in Deutschland | Fahrerjobs direkt","Zustellfahrer-Jobs: aktuelle Stellen für Paket-, Kurier- und Transporterfahrer in Deutschland. In 60 Sekunden bewerben.","Zustellfahrer Jobs","Aktuelle Stellen für Paketzusteller, Kurier- und Transporterfahrer. Lohn, Einsatzort und Voraussetzungen stehen direkt in der Anzeige."),
+}
+def catpage(slug):
+    kat,title,desc,h1,lead = CATPAGES[slug]
+    js = [j for j in JOBS if j["kategorie"]==kat]
+    items = "".join(f'<li><a href="stellen/{E(j["id"])}.html"><b>{E(j["titel"])}</b></a><br><small>{E(j["ort"])} · {E(j["lohn"])} · {E(" + ".join(j["fuehrerschein"]))}</small></li>' for j in js) or '<li>Aktuell ist keine Stelle in dieser Gruppe online. Melde dich für den Jobalarm an, wir schreiben dir, sobald eine passende Stelle online geht.</li>'
+    ld = {"@context":"https://schema.org","@type":"ItemList","name":h1,"itemListElement":[{"@type":"ListItem","position":i+1,"url":SITE+"stellen/"+j["id"]+".html"} for i,j in enumerate(js)]}
+    return head(title, desc, slug+".html", f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>') + nav() + f'''
+<main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / {E(h1)}</div><div class="eye">Nur Fahrer · Direkt beim Arbeitgeber</div><h1>{E(h1)}</h1><p class="lead">{E(lead)}</p></div></section>
+<div class="w legal"><h2>Aktuelle Stellen ({len(js)})</h2><ul>{items}</ul>
+<p><a class="btn y" href="index.html#bewerben">Jetzt in 60 Sekunden bewerben →</a> <a class="btn o" href="index.html#alarm">Jobalarm per WhatsApp</a></p>
+<h2>So funktioniert die Bewerbung</h2><p>Kein Konto und kein langer Lebenslauf nötig. Du gibst Führerschein, Region und Handynummer an. Wir leiten deine Bewerbung nur mit deiner Zustimmung an den Arbeitgeber weiter. Die Bewerbung ist für Fahrer kostenlos.</p>
+<h2>Direktvermittlung statt Zeitarbeit</h2><p>Fahrerjobs direkt ist ein Angebot von PS Personalvermittlung. Wir vermitteln direkt an Arbeitgeber, der Arbeitsvertrag wird unmittelbar mit dem Arbeitgeber geschlossen. Wir sind kein Zeitarbeitsunternehmen.</p></div></main>''' + foot()
+
 # ---------------- Rechtliches ----------------
 LEGAL = json.load(open(f"{SRC}/legal.json", encoding="utf8"))
 def legal(key):
@@ -699,9 +717,10 @@ def build():
     for l in LANGS[1:]:
         os.makedirs(f"{OUT}/{l}", exist_ok=True); open(f"{OUT}/{l}/index.html","w",encoding="utf8").write(langpage(l))
     for j in JOBS: open(f"{OUT}/stellen/{j['id']}.html","w",encoding="utf8").write(jobpage(j))
+    for sl in CATPAGES: open(f"{OUT}/{sl}.html","w",encoding="utf8").write(catpage(sl))
     # Sitemap + Job-Feed (für Jobbörsen)
-    urls = ["", "arbeitgeber.html", "werben.html", "news.html", "zahlung.html", "visum/"] + [f"visum/{c['slug']}.html" for c in VIS["laender"]] + [f"{l}/" for l in LANGS[1:]] + [f"stellen/{j['id']}.html" for j in JOBS]
-    open(f"{OUT}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls)+"</urlset>")
+    urls = ["", *[f"{k}.html" for k in CATPAGES], "arbeitgeber.html", "werben.html", "news.html", "zahlung.html", "visum/"] + [f"visum/{c['slug']}.html" for c in VIS["laender"]] + [f"{l}/" for l in LANGS[1:]] + [f"stellen/{j['id']}.html" for j in JOBS]
+    open(f"{OUT}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>" for u in urls)+"</urlset>")
     open(f"{OUT}/CNAME","w").write((os.environ.get("FJ_CNAME") or "www.fahrerjobs-direkt.de").strip()+"\n")
     open(f"{OUT}/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /danke-fahrer.html\nDisallow: /danke-arbeitgeber.html\nDisallow: /_quelle/\nSitemap: {SITE}sitemap.xml\n")
     write_feeds()
