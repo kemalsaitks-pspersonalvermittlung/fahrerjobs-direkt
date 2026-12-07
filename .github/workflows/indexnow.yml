@@ -1,0 +1,30 @@
+# Meldet neue und geaenderte Seiten automatisch an Suchmaschinen per IndexNow
+# (Bing, Yandex, Seznam, Naver u. a.). Von Kemalj Sait freigegeben am 07.12.2026.
+# Google nutzt IndexNow nicht - dort zaehlt die Sitemap in der Search Console.
+name: Seiten an Suchmaschinen melden
+on:
+  push:
+    branches: [main]
+    paths: ["sitemap.xml", "stellen/**", "*-jobs.html", "index.html"]
+  workflow_dispatch: {}
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Warten, bis GitHub Pages die neue Version ausliefert
+        run: sleep 90
+      - name: URLs aus der Sitemap an IndexNow senden
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          key = "6be701a24e5d4d36b41cd4551d2a09fe"
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf8").read())
+          body = json.dumps({"host": "www.fahrerjobs-direkt.de", "key": key,
+                             "keyLocation": f"https://www.fahrerjobs-direkt.de/{key}.txt",
+                             "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print("IndexNow:", r.status, len(urls), "URLs gemeldet")
+          PY
