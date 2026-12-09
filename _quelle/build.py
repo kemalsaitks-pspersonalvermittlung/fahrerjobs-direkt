@@ -36,7 +36,7 @@ def ps_aktion(p=""):
 <div class="psa-r"><div class="psa-p">{pz}</div><a class="btn y" href="{_pa_link(p)}">{E(PA["cta"])} →</a><p class="note">{E(PA["hinweis"])}</p></div></div>'''
 def ps_aktion_kachel(p=""):
     if not PA_AKTIV: return ""
-    return f'<a class="adx pool" href="{_pa_link(p)}"><span class="ad">Für Arbeitgeber</span><div class="hd"><b>Fahrer für 3.000 € statt 5.000 €</b></div><p>{E(PA["kachel"])}</p><span class="go">{E(PA["cta"])} <span aria-hidden="true">→</span></span></a>'
+    return f'<a class="adx pool" href="{_pa_link(p)}"><span class="ad">Für Arbeitgeber</span><div class="hd"><b>Fahrer für 2.999 € statt 4.999 €</b></div><p>{E(PA["kachel"])}</p><span class="go">{E(PA["cta"])} <span aria-hidden="true">→</span></span></a>'
 
 def gratis_box():
     if not GRATIS_AKTIV: return ""

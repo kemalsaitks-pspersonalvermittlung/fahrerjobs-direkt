@@ -52,7 +52,7 @@
     "Alle Blindprofile: Führerschein, Erfahrung, Sprachen, Region",
     "Neue Profile jede Woche",
     "Kontakt nach Zustimmung des Fahrers",
-    "Bei Einstellung: Pool-Honorar 3.000 € statt regulär 5.000 €",
+    "Bei Einstellung: Pool-Honorar 2.999 € statt regulär 4.999 €",
     "Monatlich kündbar"
    ]
   }
@@ -162,7 +162,7 @@
   "aktiv": true,
   "bis": "2027-03-31",
   "eye": "Aktion für Arbeitgeber · Fahrer-Pool",
-  "titel": "Fahrer einstellen für 3.000 € statt 5.000 €.",
+  "titel": "Fahrer einstellen für 2.999 € statt 4.999 €.",
   "text": "Mit dem Fahrer-Pool sehen Sie geprüfte, anonyme Profile von LKW- und Busfahrern aus der EU, dem Westbalkan und Großbritannien – bevor sie woanders unterschreiben. Stellen Sie einen Fahrer ein, zahlen Sie nur das reduzierte Pool-Honorar. Direktvermittlung, keine Zeitarbeit.",
   "preise": [
    [
@@ -172,19 +172,19 @@
    ],
    [
     "Pro Einstellung",
-    "3.000 €",
+    "2.999 €",
     ""
    ],
    [
     "Regulär",
-    "5.000 €",
+    "4.999 €",
     "s"
    ]
   ],
   "hinweis": "Honorar pro eingestelltem Fahrer · Pool monatlich kündbar · nur für Unternehmen · Gründungspreis bei Buchung bis 31.03.2027 · bis 31.12.2026 ohne USt (§ 19 UStG), ab 01.01.2027 zzgl. USt.",
   "link": "arbeitgeber.html?paket=abo#anzeige",
   "cta": "Fahrer-Pool buchen",
-  "kachel": "Fahrer einstellen für 3.000 € statt 5.000 € – mit dem Fahrer-Pool sehen Sie geprüfte Fahrerprofile, bevor andere sie anrufen. Ab 149 € im Monat, monatlich kündbar."
+  "kachel": "Fahrer einstellen für 2.999 € statt 4.999 € – mit dem Fahrer-Pool sehen Sie geprüfte Fahrerprofile, bevor andere sie anrufen. Ab 149 € im Monat, monatlich kündbar."
  },
  "tracking": {
   "tiktok_pixel": "",
