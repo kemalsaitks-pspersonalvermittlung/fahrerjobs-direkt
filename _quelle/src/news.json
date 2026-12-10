@@ -1,5 +1,15 @@
 [
  {
+  "id": "maut-fahrleistung-nov-2026",
+  "datum": "2026-12-10",
+  "tag": "Markt",
+  "fuer": "beide",
+  "titel": "Lkw-Maut-Fahrleistungsindex sinkt im November um 1,1 Prozent",
+  "text": "Die Fahrleistung mautpflichtiger Lkw auf deutschen Autobahnen lag im November 2026 saison- und kalenderbereinigt 1,1 Prozent unter dem Oktober und damit auf dem Niveau des Vorjahresmonats. Erfasst werden Lkw mit mindestens vier Achsen; der Index gilt als Frühindikator für die Industrieproduktion.",
+  "quelle": "VerkehrsRundschau (BALM/Destatis)",
+  "url": "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/lkw-maut-fahrleistungsindex-leicht-gesunken-3952566"
+ },
+ {
   "id": "eu-unterwegskontrollen-2026",
   "datum": "2026-12-09",
   "tag": "Recht",
