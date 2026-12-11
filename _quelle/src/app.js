@@ -63,7 +63,7 @@ if(ap){
   if(!ap.checkValidity()||!geo()){e.preventDefault();ap.reportValidity();return}
   var fs=$$('input[name="Fuehrerschein"]:checked',ap).map(function(i){return i.value}).join(", ")||"ohne Angabe";
   ap._subject.value="Neue Bewerbung (Fahrerjobs): "+ap.Name.value.trim()+" – "+fs+" ("+ap.Wohnland.value+")"+(ap.Arbeitgeber_Job?" [Job "+ap.Arbeitgeber_Job.value+"]":"");
-  ap._next.value=new URL((window.JOBBASE||"")+"danke-fahrer.html",location.href).href});
+  ap._next.value=new URL((window.JOBBASE||"")+"danke-fahrer.html?l="+encodeURIComponent((ap.Sprache.value||"DE").toLowerCase()),location.href).href});
 }
 
 /* Arbeitgeber-Anzeige */
@@ -171,7 +171,7 @@ if(pb){var k=Q.get("paket")||"",P=(window.PREISE||{})[k],L=(window.PAY||{})[k];
    $$("input,select,textarea",f).forEach(function(i){if(i.type!=="hidden"&&i.name&&i.name[0]!=="_"&&!i.checkValidity()){i.classList.add("bad");bad.push(i)}});
    if(bad.length){e.preventDefault();var lab=function(i){var l=i.closest("label");return l?(l.querySelector("span")||l).textContent.replace(/\s+/g," ").replace("*","").trim().slice(0,60):i.name};
     er.textContent="Bitte prüfen: "+bad.slice(0,4).map(lab).join(", ")+(bad.some(function(i){return i.type==="file"})?" (Dateien höchstens "+MAXMB+" MB, gern als Handyfoto)":"")+".";er.hidden=false;bad[0].focus();return}
-   er.hidden=true;if(pre)return;if(f.dataset.sent){e.preventDefault();return}f.dataset.sent="1";if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent="Wird gesendet …"}});
+   er.hidden=true;if(pre)return;if(f.dataset.sent){e.preventDefault();return}f.dataset.sent="1";if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent=({EN:"Sending …",PL:"Wysyłanie …",RO:"Se trimite …",SQ:"Duke u dërguar …",BS:"Šalje se …"})[f.Sprache&&f.Sprache.value]||"Wird gesendet …"}});
  });
  addEventListener("pageshow",function(){$$("form.f").forEach(function(f){delete f.dataset.sent;var b=f.querySelector('button[type="submit"]');if(b&&b.dataset.t){b.disabled=false;b.textContent=b.dataset.t}})});
  var al=$("#alarmf");if(al){al.addEventListener("submit",function(e){if(al._honey.value){e.preventDefault();return}al._next.value=new URL("danke-fahrer.html?alarm=1"+(window.FJ_UTM?"&"+window.FJ_UTM:""),location.href).href},true)}
