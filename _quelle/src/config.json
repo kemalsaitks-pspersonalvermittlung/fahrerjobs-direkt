@@ -188,6 +188,8 @@
  },
  "tracking": {
   "tiktok_pixel": "",
-  "hinweis": "Pixel-ID erst nach Freigabe eintragen. Ohne ID: kein Tracking, kein Banner."
+  "google_ads": "AW-18640391840",
+  "google_ads_conversion": "AW-18640391840/hRCyCOqhtc4dEKCdt7hF",
+  "hinweis": "Pixel-ID erst nach Freigabe eintragen. Ohne ID: kein Tracking, kein Banner. Google Ads laedt nur auf Arbeitgeber-Seiten und nur nach Einwilligung."
  }
 }

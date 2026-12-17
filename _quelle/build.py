@@ -130,7 +130,7 @@ def foot(p=""):
 <p><a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></p><div class="soc">{social_links()}</div><p class="lng">{" · ".join(f'<a href="{p}{"" if l=="de" else l+"/"}index.html" hreflang="{l}">{LNAME[l]}</a>' for l in LANGS)}</p></div></div>
 <div class="w pays"><span class="pl">Sicher bezahlen</span>{pay_badges()}<span class="pl">Für Fahrer immer kostenlos.</span></div></footer>{wa_fab()}
 <div class="ios" id="iosHint" hidden role="dialog" aria-label="App installieren"><div><b>App auf den Home-Bildschirm</b><p>Tippe unten auf <span class="sh" aria-label="Teilen">⬆︎</span> <b>Teilen</b> und dann auf <b>„Zum Home-Bildschirm“</b>.</p><button type="button" class="btn y" id="iosOk">Verstanden</button></div></div>
-<script>window.SWP="{p}";window.FJ_TIKTOK={json.dumps(CFG.get("tracking",{}).get("tiktok_pixel",""))};</script><script src="{p}app.js?v={VER}"></script></body></html>'''
+<script>window.SWP="{p}";window.FJ_TIKTOK={json.dumps(CFG.get("tracking",{}).get("tiktok_pixel",""))};window.FJ_GADS={json.dumps(CFG.get("tracking",{}).get("google_ads",""))};window.FJ_GADS_CONV={json.dumps(CFG.get("tracking",{}).get("google_ads_conversion",""))};</script><script src="{p}app.js?v={VER}"></script></body></html>'''
 
 # ---------------- Bewerbungsformular (mehrsprachig) ----------------
 EU = ["Belgien","Bulgarien","Dänemark","Deutschland","Estland","Finnland","Frankreich","Griechenland","Irland","Italien","Kroatien","Lettland","Litauen","Luxemburg","Malta","Niederlande","Österreich","Polen","Portugal","Rumänien","Schweden","Slowakei","Slowenien","Spanien","Tschechien","Ungarn","Zypern"]
