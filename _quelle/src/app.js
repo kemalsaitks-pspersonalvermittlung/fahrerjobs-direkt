@@ -65,6 +65,18 @@ if(ap){
   ap._subject.value="Neue Bewerbung (Fahrerjobs): "+ap.Name.value.trim()+" – "+fs+" ("+ap.Wohnland.value+")"+(ap.Arbeitgeber_Job?" [Job "+ap.Arbeitgeber_Job.value+"]":"");
   ap._next.value=new URL((window.JOBBASE||"")+"danke-fahrer.html?l="+encodeURIComponent((ap.Sprache.value||"DE").toLowerCase()),location.href).href});
 }
+/* Danke-Seite: Unterlagen per WhatsApp nachreichen, wenn die Anhänge nicht ankamen */
+if(/(danke-(fahrer|arbeitgeber)|werben)\.html$/.test(location.pathname)&&Q.get("docs")==="wa"){(function(){var D={sie:["Ihre Angaben sind angekommen, aber Ihr Logo konnten wir leider nicht empfangen. Bitte senden Sie es uns kurz per WhatsApp oder an info@ps-personalvermittlung.de.","Logo per WhatsApp senden","Guten Tag, hier ist unser Logo für die Anzeige bei Fahrerjobs direkt."],
+  de:["Deine Bewerbung ist da, aber deine Unterlagen (Lebenslauf, Führerschein) konnten wir leider nicht empfangen. Schick sie uns bitte kurz per WhatsApp.","Unterlagen per WhatsApp senden","Hallo, hier sind meine Unterlagen zur Bewerbung bei Fahrerjobs direkt."],
+  en:["We received your application, but unfortunately not your documents (CV, driving licence). Please send them to us via WhatsApp.","Send documents via WhatsApp","Hello, here are my documents for my application at Fahrerjobs direkt."],
+  pl:["Twoje zgłoszenie dotarło, ale niestety nie otrzymaliśmy dokumentów (CV, prawo jazdy). Wyślij je nam proszę przez WhatsApp.","Wyślij dokumenty przez WhatsApp","Dzień dobry, przesyłam moje dokumenty do zgłoszenia w Fahrerjobs direkt."],
+  ro:["Am primit candidatura ta, dar din păcate nu și documentele (CV, permis). Te rugăm să ni le trimiți pe WhatsApp.","Trimite documentele pe WhatsApp","Bună ziua, vă trimit documentele pentru candidatura mea la Fahrerjobs direkt."],
+  sq:["Aplikimi yt arriti, por fatkeqësisht dokumentet (CV, patenta) nuk na arritën. Të lutem na i dërgo në WhatsApp.","Dërgo dokumentet në WhatsApp","Përshëndetje, ja dokumentet e mia për aplikimin në Fahrerjobs direkt."],
+  bs:["Tvoja prijava je stigla, ali nažalost nismo primili tvoje dokumente (biografija, vozačka dozvola). Molimo pošalji nam ih preko WhatsAppa.","Pošalji dokumente preko WhatsAppa","Pozdrav, šaljem svoje dokumente za prijavu na Fahrerjobs direkt."]};
+ var t=/danke-fahrer/.test(location.pathname)?D[(Q.get("l")||"de").toLowerCase()]||D.de:D.sie,ld=$("#pbox")||$("main .lead")||$(".lead");if(!ld)return;
+ var p=document.createElement("p");p.className="lead";p.style.marginTop="18px";p.textContent=t[0];
+ var a=document.createElement("a");a.className="btn y";a.target="_blank";a.rel="noopener";a.href="https://wa.me/491739505568?text="+encodeURIComponent(t[2]);a.textContent=t[1];
+ var w=document.createElement("p");w.style.marginTop="18px";w.appendChild(a);ld.parentNode.insertBefore(p,ld.nextSibling);p.parentNode.insertBefore(w,p.nextSibling)})()}
 
 /* Arbeitgeber-Anzeige */
 var po=$("#post");
@@ -163,6 +175,33 @@ if(pb){var k=Q.get("paket")||"",P=(window.PREISE||{})[k],L=(window.PAY||{})[k];
 
 /* Formulare: verständliche Fehler, Upload-Prüfung, kein doppeltes Absenden */
 (function(){var MAXMB=5;
+ /* Versand im Hintergrund. Reihenfolge: mit Anhängen -> ohne Anhänge (mit Vermerk) -> WhatsApp mit ausgefüllten Angaben.
+    So geht auch bei einer Störung des Formulardienstes keine Anfrage verloren. */
+ var TX={DE:["Wird gesendet …","Wird gesendet. Das kann bis zu 3 Minuten dauern – bitte die Seite nicht schließen.","Das Senden hat leider nicht geklappt. Schick uns deine Angaben bitte mit einem Klick per WhatsApp:","Per WhatsApp senden"],
+  SIE:["Wird gesendet …","Wird gesendet. Das kann bis zu 3 Minuten dauern – bitte schließen Sie die Seite nicht.","Das Senden hat leider nicht geklappt. Bitte senden Sie uns Ihre Angaben mit einem Klick per WhatsApp:","Per WhatsApp senden"],
+  EN:["Sending …","Sending. This can take up to 3 minutes – please do not close the page.","Sorry, sending did not work. Please send us your details via WhatsApp with one click:","Send via WhatsApp"],
+  PL:["Wysyłanie …","Wysyłanie. Może to potrwać do 3 minut – nie zamykaj strony.","Niestety wysyłanie się nie powiodło. Wyślij nam swoje dane jednym kliknięciem przez WhatsApp:","Wyślij przez WhatsApp"],
+  RO:["Se trimite …","Se trimite. Poate dura până la 3 minute – te rugăm să nu închizi pagina.","Din păcate, trimiterea nu a reușit. Trimite-ne datele tale cu un clic pe WhatsApp:","Trimite pe WhatsApp"],
+  SQ:["Duke u dërguar …","Duke u dërguar. Mund të zgjasë deri në 3 minuta – të lutem mos e mbyll faqen.","Fatkeqësisht dërgimi nuk funksionoi. Na i dërgo të dhënat me një klik në WhatsApp:","Dërgo në WhatsApp"],
+  BS:["Šalje se …","Šalje se. To može potrajati do 3 minute – molimo ne zatvaraj stranicu.","Nažalost, slanje nije uspjelo. Pošalji nam svoje podatke jednim klikom preko WhatsAppa:","Pošalji preko WhatsAppa"]};
+ function tx(f,i){var l=f.id==="apply"?f.Sprache.value:f.id==="alarmf"?"DE":"SIE";return(TX[l]||TX.DE)[i]}
+ function post(f,fd,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms);
+  return fetch(f.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",body:fd,headers:{Accept:"application/json"},signal:c.signal}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=="true")throw new Error("Versand "+r.status)})}).then(function(){clearTimeout(t)},function(x){clearTimeout(t);throw x})}
+ function send(f,btn,er){var st=f.querySelector(".fst");
+  if(!st){st=document.createElement("p");st.className="note fst";st.setAttribute("role","status");btn.parentNode.insertBefore(st,btn.nextSibling)}
+  st.textContent=tx(f,1);
+  var files=$$('input[type="file"]',f).filter(function(i){return i.files&&i.files[0]}),names=files.map(function(i){return i.files[0].name}).join(", ");
+  /* leere Dateifelder nicht mitschicken */
+  function data(mit){var fd=new FormData(f);$$('input[type="file"]',f).forEach(function(i){if(!mit||files.indexOf(i)<0)fd.delete(i.name)});
+   if(!mit&&files.length){fd.set("_subject",f._subject.value+" [ohne Anhang]");fd.append("Hinweis","Anhang konnte technisch nicht übertragen werden ("+names+"). Absender wurde gebeten, ihn per WhatsApp zu schicken.")}return fd}
+  /* Bei schnellem Serverfehler einmal wiederholen, nach Zeitüberschreitung nicht (Mail könnte schon raus sein) */
+  function text(){return post(f,data(false),120000).catch(function(x){if(x&&x.name==="AbortError")throw x;return new Promise(function(r){setTimeout(r,3000)}).then(function(){return post(f,data(false),120000)})})}
+  function done(docs){var u=new URL(f._next.value,location.href);if(docs)u.searchParams.set("docs","wa");location.href=u.href}
+  (files.length?post(f,data(true),75000).then(function(){done(false)},function(){return text().then(function(){done(true)})}):text().then(function(){done(false)}))
+  .catch(function(){delete f.dataset.sent;btn.disabled=false;btn.textContent=btn.dataset.lbl;st.textContent="";
+   var z=[f._subject.value];new FormData(f).forEach(function(v,k){if(typeof v==="string"&&v&&k[0]!=="_"&&!/^(Quelle|Einwilligungstext|Kampagne)$/.test(k))z.push(k+": "+v)});
+   er.textContent=tx(f,2)+" ";var a=document.createElement("a");a.className="btn y";a.style.marginTop="12px";a.href="https://wa.me/491739505568?text="+encodeURIComponent(z.join("\n").slice(0,1500));a.target="_blank";a.rel="noopener";a.textContent=tx(f,3);
+   er.appendChild(document.createElement("br"));er.appendChild(a);er.hidden=false;er.scrollIntoView({block:"center"})})}
  $$("form.f").forEach(function(f){var btn=f.querySelector('button[type="submit"]');var er=f.querySelector(".ferr");if(!er){er=document.createElement("p");er.className="ferr";er.setAttribute("role","alert");er.hidden=true;btn&&btn.parentNode.insertBefore(er,btn)}
   f.addEventListener("input",function(e){e.target.classList&&e.target.classList.remove("bad")});
   f.addEventListener("change",function(e){var i=e.target;if(i.type==="file"){var big=i.files&&i.files[0]&&i.files[0].size>MAXMB*1048576;i.setCustomValidity(big?"Datei zu groß (höchstens "+MAXMB+" MB)":"");i.classList.toggle("bad",!!big)}});
@@ -171,9 +210,11 @@ if(pb){var k=Q.get("paket")||"",P=(window.PREISE||{})[k],L=(window.PAY||{})[k];
    $$("input,select,textarea",f).forEach(function(i){if(i.type!=="hidden"&&i.name&&i.name[0]!=="_"&&!i.checkValidity()){i.classList.add("bad");bad.push(i)}});
    if(bad.length){e.preventDefault();var lab=function(i){var l=i.closest("label");return l?(l.querySelector("span")||l).textContent.replace(/\s+/g," ").replace("*","").trim().slice(0,60):i.name};
     er.textContent="Bitte prüfen: "+bad.slice(0,4).map(lab).join(", ")+(bad.some(function(i){return i.type==="file"})?" (Dateien höchstens "+MAXMB+" MB, gern als Handyfoto)":"")+".";er.hidden=false;bad[0].focus();return}
-   er.hidden=true;if(pre)return;if(f.dataset.sent){e.preventDefault();return}f.dataset.sent="1";if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent=({EN:"Sending …",PL:"Wysyłanie …",RO:"Se trimite …",SQ:"Duke u dërguar …",BS:"Šalje se …"})[f.Sprache&&f.Sprache.value]||"Wird gesendet …"}});
+   er.hidden=true;if(pre)return;if(f.dataset.sent){e.preventDefault();return}
+   f.dataset.sent="1";if(btn){btn.disabled=true;btn.dataset.lbl=btn.textContent;btn.textContent=tx(f,0)}
+   if(window.fetch&&window.AbortController&&window.FormData&&FormData.prototype.delete&&f.action.indexOf("formsubmit.co/")>0){e.preventDefault();send(f,btn,er)}});
  });
- addEventListener("pageshow",function(){$$("form.f").forEach(function(f){delete f.dataset.sent;var b=f.querySelector('button[type="submit"]');if(b&&b.dataset.t){b.disabled=false;b.textContent=b.dataset.t}})});
+ addEventListener("pageshow",function(){$$("form.f").forEach(function(f){delete f.dataset.sent;var b=f.querySelector('button[type="submit"]');if(b&&b.dataset.lbl){b.disabled=false;b.textContent=b.dataset.lbl}})});
  var al=$("#alarmf");if(al){al.addEventListener("submit",function(e){if(al._honey.value){e.preventDefault();return}al._next.value=new URL("danke-fahrer.html?alarm=1"+(window.FJ_UTM?"&"+window.FJ_UTM:""),location.href).href},true)}
 })();
 
