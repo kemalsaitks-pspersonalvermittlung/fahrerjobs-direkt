@@ -723,6 +723,7 @@ def build():
     json.dump(man, open(f"{OUT}/manifest.webmanifest","w",encoding="utf8"), ensure_ascii=False, indent=1)
     open(f"{OUT}/sw.js","w",encoding="utf8").write(open(f"{SRC}/sw.js",encoding="utf8").read().replace("__VER__",VER))
     json.dump(JOBS, open(f"{OUT}/jobs.json","w",encoding="utf8"), ensure_ascii=False, indent=1)
+    open(f"{OUT}/upload-ok.html","w").write('<!doctype html><html lang="de"><meta charset="utf-8"><meta name="robots" content="noindex"><title>OK</title>OK</html>')
     pages = {"index.html":index(),"arbeitgeber.html":arbeitgeber(),"danke-fahrer.html":danke("fahrer"),"danke-arbeitgeber.html":danke("arbeitgeber"),
              "impressum.html":legal("impressum"),"datenschutz.html":legal("datenschutz"),"agb.html":legal("agb"),"zahlung.html":legal("zahlung")}
     pages["news.html"] = newspage()
@@ -743,7 +744,7 @@ def build():
     INDEXNOW_KEY = "6be701a24e5d4d36b41cd4551d2a09fe"  # IndexNow-Schluessel (Bing & Co.), muss im Root bleiben
     open(f"{OUT}/{INDEXNOW_KEY}.txt","w").write(INDEXNOW_KEY)
     open(f"{OUT}/CNAME","w").write((os.environ.get("FJ_CNAME") or "www.fahrerjobs-direkt.de").strip()+"\n")
-    open(f"{OUT}/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /danke-fahrer.html\nDisallow: /danke-arbeitgeber.html\nDisallow: /_quelle/\nSitemap: {SITE}sitemap.xml\n")
+    open(f"{OUT}/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /danke-fahrer.html\nDisallow: /danke-arbeitgeber.html\nDisallow: /upload-ok.html\nDisallow: /_quelle/\nSitemap: {SITE}sitemap.xml\n")
     write_feeds()
     print("ok", len(pages)+len(JOBS), "Seiten")
 

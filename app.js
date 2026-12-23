@@ -187,17 +187,27 @@ if(pb){var k=Q.get("paket")||"",P=(window.PREISE||{})[k],L=(window.PAY||{})[k];
  function tx(f,i){var l=f.id==="apply"?f.Sprache.value:f.id==="alarmf"?"DE":"SIE";return(TX[l]||TX.DE)[i]}
  function post(f,fd,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms);
   return fetch(f.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",body:fd,headers:{Accept:"application/json"},signal:c.signal}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=="true")throw new Error("Versand "+r.status)})}).then(function(){clearTimeout(t)},function(x){clearTimeout(t);throw x})}
+ /* Anhänge: normaler Formularversand in einem unsichtbaren Rahmen. Der /ajax/-Weg von FormSubmit lässt Dateien
+    stillschweigend weg! Erfolg = Rahmen landet auf unserer eigenen Danke-Seite, bei Serverfehler ist er fremd. */
+ function upload(f,ms){return new Promise(function(ok,no){var i=document.createElement("iframe"),n="fjup"+Date.now(),weg=false,ziel=f._next.value,tg=f.getAttribute("target"),
+   leer=$$('input[type="file"]',f).filter(function(x){return!(x.files&&x.files[0])});
+  i.name=n;i.hidden=true;i.style.display="none";i.setAttribute("aria-hidden","true");document.body.appendChild(i);
+  function ende(fn,x){clearTimeout(t);i.onload=null;setTimeout(function(){i.remove()},0);fn(x)}
+  var t=setTimeout(function(){ende(no,new Error("Zeit"))},ms);
+  i.onload=function(){if(!weg)return;var h="";try{h=i.contentWindow.location.href}catch(e){}if(h==="about:blank")return;h.indexOf(location.origin+"/")===0?ende(ok):ende(no,new Error("Server"))};
+  f._next.value=new URL((window.JOBBASE||"")+"upload-ok.html",location.href).href;f.target=n;leer.forEach(function(x){x.disabled=true});weg=true;
+  HTMLFormElement.prototype.submit.call(f);
+  f._next.value=ziel;tg===null?f.removeAttribute("target"):f.setAttribute("target",tg);leer.forEach(function(x){x.disabled=false})})}
  function send(f,btn,er){var st=f.querySelector(".fst");
   if(!st){st=document.createElement("p");st.className="note fst";st.setAttribute("role","status");btn.parentNode.insertBefore(st,btn.nextSibling)}
   st.textContent=tx(f,1);
   var files=$$('input[type="file"]',f).filter(function(i){return i.files&&i.files[0]}),names=files.map(function(i){return i.files[0].name}).join(", ");
-  /* leere Dateifelder nicht mitschicken */
-  function data(mit){var fd=new FormData(f);$$('input[type="file"]',f).forEach(function(i){if(!mit||files.indexOf(i)<0)fd.delete(i.name)});
-   if(!mit&&files.length){fd.set("_subject",f._subject.value+" [ohne Anhang]");fd.append("Hinweis","Anhang konnte technisch nicht übertragen werden ("+names+"). Absender wurde gebeten, ihn per WhatsApp zu schicken.")}return fd}
+  function data(){var fd=new FormData(f);$$('input[type="file"]',f).forEach(function(i){fd.delete(i.name)});
+   if(files.length){fd.set("_subject",f._subject.value+" [ohne Anhang]");fd.append("Hinweis","Anhang konnte technisch nicht übertragen werden ("+names+"). Absender wurde gebeten, ihn per WhatsApp zu schicken.")}return fd}
   /* Bei schnellem Serverfehler einmal wiederholen, nach Zeitüberschreitung nicht (Mail könnte schon raus sein) */
-  function text(){return post(f,data(false),120000).catch(function(x){if(x&&x.name==="AbortError")throw x;return new Promise(function(r){setTimeout(r,3000)}).then(function(){return post(f,data(false),120000)})})}
+  function text(){return post(f,data(),120000).catch(function(x){if(x&&x.name==="AbortError")throw x;return new Promise(function(r){setTimeout(r,3000)}).then(function(){return post(f,data(),120000)})})}
   function done(docs){var u=new URL(f._next.value,location.href);if(docs)u.searchParams.set("docs","wa");location.href=u.href}
-  (files.length?post(f,data(true),75000).then(function(){done(false)},function(){return text().then(function(){done(true)})}):text().then(function(){done(false)}))
+  (files.length?upload(f,75000).then(function(){done(false)},function(){return text().then(function(){done(true)})}):text().then(function(){done(false)}))
   .catch(function(){delete f.dataset.sent;btn.disabled=false;btn.textContent=btn.dataset.lbl;st.textContent="";
    var z=[f._subject.value];new FormData(f).forEach(function(v,k){if(typeof v==="string"&&v&&k[0]!=="_"&&!/^(Quelle|Einwilligungstext|Kampagne)$/.test(k))z.push(k+": "+v)});
    er.textContent=tx(f,2)+" ";var a=document.createElement("a");a.className="btn y";a.style.marginTop="12px";a.href="https://wa.me/491739505568?text="+encodeURIComponent(z.join("\n").slice(0,1500));a.target="_blank";a.rel="noopener";a.textContent=tx(f,3);
