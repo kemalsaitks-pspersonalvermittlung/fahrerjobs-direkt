@@ -177,13 +177,13 @@ if(pb){var k=Q.get("paket")||"",P=(window.PREISE||{})[k],L=(window.PAY||{})[k];
 (function(){var MAXMB=5;
  /* Versand im Hintergrund. Reihenfolge: mit Anhängen -> ohne Anhänge (mit Vermerk) -> WhatsApp mit ausgefüllten Angaben.
     So geht auch bei einer Störung des Formulardienstes keine Anfrage verloren. */
- var TX={DE:["Wird gesendet …","Wird gesendet. Das kann bis zu 3 Minuten dauern – bitte die Seite nicht schließen.","Das Senden hat leider nicht geklappt. Schick uns deine Angaben bitte mit einem Klick per WhatsApp:","Per WhatsApp senden"],
-  SIE:["Wird gesendet …","Wird gesendet. Das kann bis zu 3 Minuten dauern – bitte schließen Sie die Seite nicht.","Das Senden hat leider nicht geklappt. Bitte senden Sie uns Ihre Angaben mit einem Klick per WhatsApp:","Per WhatsApp senden"],
-  EN:["Sending …","Sending. This can take up to 3 minutes – please do not close the page.","Sorry, sending did not work. Please send us your details via WhatsApp with one click:","Send via WhatsApp"],
-  PL:["Wysyłanie …","Wysyłanie. Może to potrwać do 3 minut – nie zamykaj strony.","Niestety wysyłanie się nie powiodło. Wyślij nam swoje dane jednym kliknięciem przez WhatsApp:","Wyślij przez WhatsApp"],
-  RO:["Se trimite …","Se trimite. Poate dura până la 3 minute – te rugăm să nu închizi pagina.","Din păcate, trimiterea nu a reușit. Trimite-ne datele tale cu un clic pe WhatsApp:","Trimite pe WhatsApp"],
-  SQ:["Duke u dërguar …","Duke u dërguar. Mund të zgjasë deri në 3 minuta – të lutem mos e mbyll faqen.","Fatkeqësisht dërgimi nuk funksionoi. Na i dërgo të dhënat me një klik në WhatsApp:","Dërgo në WhatsApp"],
-  BS:["Šalje se …","Šalje se. To može potrajati do 3 minute – molimo ne zatvaraj stranicu.","Nažalost, slanje nije uspjelo. Pošalji nam svoje podatke jednim klikom preko WhatsAppa:","Pošalji preko WhatsAppa"]};
+ var TX={DE:["Wird gesendet …","Wird gesendet. Das kann bis zu 4 Minuten dauern – bitte die Seite nicht schließen.","Das Senden hat leider nicht geklappt. Schick uns deine Angaben bitte mit einem Klick per WhatsApp:","Per WhatsApp senden"],
+  SIE:["Wird gesendet …","Wird gesendet. Das kann bis zu 4 Minuten dauern – bitte schließen Sie die Seite nicht.","Das Senden hat leider nicht geklappt. Bitte senden Sie uns Ihre Angaben mit einem Klick per WhatsApp:","Per WhatsApp senden"],
+  EN:["Sending …","Sending. This can take up to 4 minutes – please do not close the page.","Sorry, sending did not work. Please send us your details via WhatsApp with one click:","Send via WhatsApp"],
+  PL:["Wysyłanie …","Wysyłanie. Może to potrwać do 4 minut – nie zamykaj strony.","Niestety wysyłanie się nie powiodło. Wyślij nam swoje dane jednym kliknięciem przez WhatsApp:","Wyślij przez WhatsApp"],
+  RO:["Se trimite …","Se trimite. Poate dura până la 4 minute – te rugăm să nu închizi pagina.","Din păcate, trimiterea nu a reușit. Trimite-ne datele tale cu un clic pe WhatsApp:","Trimite pe WhatsApp"],
+  SQ:["Duke u dërguar …","Duke u dërguar. Mund të zgjasë deri në 4 minuta – të lutem mos e mbyll faqen.","Fatkeqësisht dërgimi nuk funksionoi. Na i dërgo të dhënat me një klik në WhatsApp:","Dërgo në WhatsApp"],
+  BS:["Šalje se …","Šalje se. To može potrajati do 4 minute – molimo ne zatvaraj stranicu.","Nažalost, slanje nije uspjelo. Pošalji nam svoje podatke jednim klikom preko WhatsAppa:","Pošalji preko WhatsAppa"]};
  function tx(f,i){var l=f.id==="apply"?f.Sprache.value:f.id==="alarmf"?"DE":"SIE";return(TX[l]||TX.DE)[i]}
  function post(f,fd,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms);
   return fetch(f.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",body:fd,headers:{Accept:"application/json"},signal:c.signal}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=="true")throw new Error("Versand "+r.status)})}).then(function(){clearTimeout(t)},function(x){clearTimeout(t);throw x})}
@@ -205,9 +205,14 @@ if(pb){var k=Q.get("paket")||"",P=(window.PREISE||{})[k],L=(window.PAY||{})[k];
   function data(){var fd=new FormData(f);$$('input[type="file"]',f).forEach(function(i){fd.delete(i.name)});
    if(files.length){fd.set("_subject",f._subject.value+" [ohne Anhang]");fd.append("Hinweis","Anhang konnte technisch nicht übertragen werden ("+names+"). Absender wurde gebeten, ihn per WhatsApp zu schicken.")}return fd}
   /* Bei schnellem Serverfehler einmal wiederholen, nach Zeitüberschreitung nicht (Mail könnte schon raus sein) */
-  function text(){return post(f,data(),120000).catch(function(x){if(x&&x.name==="AbortError")throw x;return new Promise(function(r){setTimeout(r,3000)}).then(function(){return post(f,data(),120000)})})}
+  function text(){return post(f,data(),170000).catch(function(x){if(x&&x.name==="AbortError")throw x;return new Promise(function(r){setTimeout(r,3000)}).then(function(){return post(f,data(),170000)})})}
   function done(docs){var u=new URL(f._next.value,location.href);if(docs)u.searchParams.set("docs","wa");location.href=u.href}
-  (files.length?upload(f,75000).then(function(){done(false)},function(){return text().then(function(){done(true)})}):text().then(function(){done(false)}))
+  /* FormSubmit braucht oft über eine Minute: Upload läuft bis 220 s weiter, nach 100 s geht zusätzlich die Fassung ohne Anhang raus. Wer zuerst fertig ist, zählt. */
+  function mitDatei(){return new Promise(function(ok,no){var offen=2,an=false,fertig=false;
+   function weg(){if(!--offen)no(new Error("Versand"))}
+   function ersatz(){if(an||fertig)return;an=true;text().then(function(){fertig=true;ok(true)},weg)}
+   upload(f,220000).then(function(){fertig=true;ok(false)},function(){ersatz();weg()});setTimeout(ersatz,100000)})}
+  (files.length?mitDatei():text().then(function(){return false})).then(done)
   .catch(function(){delete f.dataset.sent;btn.disabled=false;btn.textContent=btn.dataset.lbl;st.textContent="";
    var z=[f._subject.value];new FormData(f).forEach(function(v,k){if(typeof v==="string"&&v&&k[0]!=="_"&&!/^(Quelle|Einwilligungstext|Kampagne)$/.test(k))z.push(k+": "+v)});
    er.textContent=tx(f,2)+" ";var a=document.createElement("a");a.className="btn y";a.style.marginTop="12px";a.href="https://wa.me/491739505568?text="+encodeURIComponent(z.join("\n").slice(0,1500));a.target="_blank";a.rel="noopener";a.textContent=tx(f,3);
