@@ -1,7 +1,7 @@
 /* Fahrerjobs direkt – Service Worker (App, Offline-Seite, schnelles Laden)
    Seiten: immer zuerst aus dem Netz (aktuelle Stellen), nur ohne Netz aus dem Speicher.
    Nie gespeichert: Formulare (POST), fremde Server, Videos (zu groß, Teilabrufe). Keine Bewerberdaten im Speicher. */
-var C="fj-9a24f390",CORE=["./","./index.html","./offline.html","./arbeitgeber.html","./style.css?v=9a24f390","./app.js?v=9a24f390","./fonts/anton.woff2","./fonts/dmsans.woff2","./icons/icon-192.png","./media/lkw.jpg"];
+var C="fj-6642b174",CORE=["./","./index.html","./offline.html","./arbeitgeber.html","./style.css?v=6642b174","./app.js?v=6642b174","./fonts/anton.woff2","./fonts/dmsans.woff2","./icons/icon-192.png","./media/lkw.jpg"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url);if(u.origin!==location.origin)return;

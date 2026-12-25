@@ -34,8 +34,10 @@ if(list){
   cards.forEach(function(c){c.hidden=true});
   r.forEach(function(c,i){c.hidden=!alle&&i>=ERST;
    var m=c.querySelector(".mt");m.hidden=!kl.length;if(kl.length){var f=c.dataset.zu?c.dataset.zu.split(",").filter(function(x){return st.lic.indexOf(x)<0}):[];m.className="mt"+(f.length?" nd":"");m.textContent=f.length?"Klasse passt. Zusätzlich nötig: "+f.join(" und "):"Passt zu deinen Scheinen"}});
-  /* Werbung erst nach den ersten 6 Stellen, danach nach je 6 weiteren */
-  ads.forEach(function(a,k){var n=r[Math.min(ERST*(k+1),r.length)-1];a.hidden=!n||(k>0&&(!alle||r.length<=ERST*k));a.style.display=a.hidden?"none":"";if(n)n.parentNode.insertBefore(a,n.nextSibling)});
+  /* Eigenwerbung PS immer sichtbar nach der ersten Kartenreihe, übrige Werbung nach je 6 Stellen */
+  var ps=ads.filter(function(a){return a.classList.contains("ps")})[0],rest=ads.filter(function(a){return a!==ps}),sp=getComputedStyle(list).gridTemplateColumns.split(" ").length;
+  var setz=function(a,pos,weg){var n=r[Math.min(pos,r.length)-1];a.hidden=!n||weg;a.style.display=a.hidden?"none":"";if(n)n.parentNode.insertBefore(a,n.nextSibling)};
+  rest.forEach(function(a,k){setz(a,ERST*(k+1),k>0&&(!alle||r.length<=ERST*k))});if(ps)setz(ps,sp===2?4:3,false);
   more.hidden=alle||r.length<=ERST;more.style.display=more.hidden?"none":"";more.textContent=(L0.all||"Alle {n} Stellen zeigen").replace("{n}",r.length);
   if(!more.hidden)list.insertBefore(more,r[ERST-1].nextSibling);
   if(r.length)leer.remove();else list.appendChild(leer);
