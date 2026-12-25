@@ -59,6 +59,65 @@ def badges(j, L=None):
     if fakten_ok(j): out += f'<span class="fb">✓ {L["fakt"]}</span>'
     if j.get("antwort48"): out += f'<span class="fb">⏱ {L["ans"]}</span>'
     return f'<div class="fbs">{out}</div>' if out else ""
+# ---------------- Stellenkarten im Ortsschild-Look (einzige Vorlage für alle Seiten; app.js filtert nur) ----------------
+LBL_DE = {"fakt":"Fakten komplett","ans":"Antwort in 48 h","lic":"Führerschein","tour":"Tour","home":"Heimkehr","veh":"Fahrzeug","go":"Details & bewerben","top":"TOP-JOB","job":"Stelle","pay":"Lohn","save":"Merken","saved":"Gemerkt","share":"Teilen","cmp":"Vergleichen","all":"Alle {n} Stellen zeigen","mine":"Gemerkte Stellen","rm":"Entfernen","close":"Schließen","max":"Es werden die ersten 3 gemerkten Stellen verglichen."}
+LBL_X = {
+ "en":{"job":"Job","pay":"Pay","save":"Save","saved":"Saved","share":"Share","cmp":"Compare","all":"Show all {n} jobs","mine":"Saved jobs","rm":"Remove","close":"Close","max":"The first 3 saved jobs are compared."},
+ "pl":{"job":"Oferta","pay":"Płaca","save":"Zapisz","saved":"Zapisano","share":"Udostępnij","cmp":"Porównaj","all":"Pokaż wszystkie oferty ({n})","mine":"Zapisane oferty","rm":"Usuń","close":"Zamknij","max":"Porównujemy 3 pierwsze zapisane oferty."},
+ "ro":{"job":"Ofertă","pay":"Salariu","save":"Salvează","saved":"Salvat","share":"Distribuie","cmp":"Compară","all":"Arată toate ofertele ({n})","mine":"Oferte salvate","rm":"Șterge","close":"Închide","max":"Se compară primele 3 oferte salvate."},
+ "sq":{"job":"Vendi i punës","pay":"Paga","save":"Ruaj","saved":"U ruajt","share":"Shpërndaj","cmp":"Krahaso","all":"Shfaq të gjitha ofertat ({n})","mine":"Ofertat e ruajtura","rm":"Hiq","close":"Mbyll","max":"Krahasohen 3 ofertat e para të ruajtura."},
+ "bs":{"job":"Posao","pay":"Plata","save":"Sačuvaj","saved":"Sačuvano","share":"Podijeli","cmp":"Uporedi","all":"Prikaži sve oglase ({n})","mine":"Sačuvani oglasi","rm":"Ukloni","close":"Zatvori","max":"Porede se prva 3 sačuvana oglasa."}}
+def lbl(l="de"): return LBL_DE if l == "de" else {**LBL_DE, **LP[l]["lbl"], **LBL_X[l]}
+def _svg(d): return f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+I_HOME = _svg('<path d="M4 11.5 12 4l8 7.5M6 10v10h12V10M10 20v-6h4v6"/>')
+I_LIC = _svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15c.5-1.6 3.5-1.6 4 0M9 11.6a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8M14 10h4M14 14h3"/>')
+I_VEH = _svg('<path d="M2 6h12v10H2zM14 10h4l4 3.5V16h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>')
+I_TOUR = _svg('<path d="M8 21 10 3M16 21 14 3M12 5v2M12 11v2M12 17v2"/>')
+I_SAVE = _svg('<path d="M6 4h12v16l-6-4.5L6 20z"/>')
+I_SHARE = _svg('<circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="m8.2 10.8 6.6-3.6M8.2 13.2l6.6 3.6"/>')
+def schild(j):
+    """Ort -> (große Zeile, kleine Zeile) wie auf einem Ortsschild. Nur vorhandene Angaben."""
+    import re
+    o = j["ort"].strip(); orte = j.get("google", {}).get("orte") or []
+    if len(orte) > 1: return f"{len(orte)} Standorte", ", ".join(x["ort"] for x in orte)
+    m = re.match(r"^(.*?)\s*\((.*)\)$", o) or re.match(r"^(.*?) (bei .*)$", o) or re.match(r"^(.*?), (.*)$", o)
+    a, b = (m.group(1), m.group(2)) if m else (o, "")
+    reg = orte[0].get("region", "") if orte else ""
+    return a, " · ".join(x for x in (b, reg if reg != a else "") if x)
+def lohn_teile(t):
+    """Lohntext -> (Zahl groß, Rest klein). Es wird nichts umgerechnet oder ergänzt."""
+    import re
+    m = re.match(r"^((?:ab |bis |ca\. )?[\d.,]+(?:\s?–\s?[\d.,]+)? €)\s*(.*)$", t.strip())
+    if not m: return t.strip(), ""
+    r = re.sub(r"/\s?(Std\.|Stunde)", " pro Stunde", m.group(2)); r = re.sub(r"/\s?Monat", " im Monat", r)
+    return m.group(1), r.strip()
+def titel_kurz(j): return j["titel"].replace(" (m/w/d)", "")
+def heim_stufe(j):
+    h = j.get("heimkehr", "").lower()
+    return "t" if "täglich" in h else "w" if "wochenende" in h else ""
+def kl_noetig(j):
+    """Führerscheinklassen für den Abgleich; „C/CE“ im Titel heißt: C genügt."""
+    k = [x for x in j["fuehrerschein"] if x not in ("Code 95","ADR","Fahrerkarte")]
+    return ["C"] if "C/CE" in j["titel"] else k
+def sign_html(j, tag="span"):
+    a, b = schild(j)
+    return f'<{tag} class="sign{" lang" if len(a) > 13 else ""}"><b>{E(a)}</b>{f"<small>{E(b)}</small>" if b else ""}</{tag}>'
+def tools(j, L, p=""):
+    return f'<span class="tls"><button type="button" class="tl sv" data-save="{E(j["id"])}" aria-pressed="false" aria-label="{E(L["save"])}: {E(titel_kurz(j))}, {E(schild(j)[0])}">{I_SAVE}<span>{E(L["save"])}</span></button><button type="button" class="tl" data-share="{E(j["id"])}" aria-label="{E(L["share"])}: {E(titel_kurz(j))}, {E(schild(j)[0])}">{I_SHARE}<span>{E(L["share"])}</span></button></span>'
+def job_card(j, p="", l="de"):
+    L = lbl(l); z, r = lohn_teile(j["lohn"]); num = any(c.isdigit() for c in z)
+    if not num and l == "de" and "lohn" not in z.lower(): z = "Lohn " + z[0].lower() + z[1:]
+    top = f'<span class="tp">{E(L["top"])}</span>' if j.get("top") and j.get("paket") != "ps" else ""  # nur gebuchte Top-Plätze
+    f = lambda ic, k, v: f'<li>{ic}<span><small>{E(k)}</small><b>{E(v)}</b></span></li>'
+    logo = f'<img class="lgo" src="{E(j["logo"] if j["logo"].startswith("http") else p + j["logo"])}" alt="" loading="lazy">' if j.get("logo") else ""
+    return f'''<article class="jc" data-id="{E(j["id"])}" data-bis="{E(j.get("online_bis",""))}" data-seit="{E(j.get("online_seit",""))}" data-cat="{E(j["kategorie"])}" data-heim="{heim_stufe(j)}" data-lohn="{1 if num else 0}" data-kl="{E(",".join(kl_noetig(j)))}" data-zu="{E(",".join(x for x in j["fuehrerschein"] if x in ("Code 95","ADR")))}">
+{sign_html(j)}{top}<div class="bd"><h3><a href="{p}stellen/{E(j["id"])}.html">{E(j["titel"])}</a></h3>
+<p class="py{"" if num else " no"}"><b>{E(z)}</b> <span>{E(r)}</span></p>
+<ul class="fx">{f(I_HOME, L["home"], j["heimkehr"])}{f(I_TOUR, L["tour"], j["tour"])}{f(I_LIC, L["lic"], " + ".join(j["fuehrerschein"]))}{f(I_VEH, L["veh"], j["fahrzeug"])}</ul>
+<p class="mt" hidden></p>
+<p class="ag">{logo}{E(j["arbeitgeber"])}{" · " + E(L["ans"]) if j.get("antwort48") else ""}</p>
+<div class="ft"><span class="go">{E(L["go"])} <span aria-hidden="true">→</span></span>{tools(j, L, p)}</div></div></article>'''
+def job_list(js, p="", l="de"): return "\n".join(job_card(j, p, l) for j in sorted(js, key=lambda j: (bool(j.get("top")) and j.get("paket") != "ps", bool(j.get("top"))), reverse=True))
 def fmt_d(d): y,m,t = d.split("-"); return f"{t}.{m}.{y}"
 def news_cards(items, p=""):
     return "".join(f'''<article class="nw rv"><div class="nw-m"><time datetime="{n["datum"]}">{fmt_d(n["datum"])}</time><span>{E(n["tag"])}</span></div><h3>{E(n["titel"])}</h3><p>{E(n["text"])}</p><a href="{E(n["url"])}" target="_blank" rel="noopener nofollow">Quelle: {E(n["quelle"])} ↗</a></article>''' for n in items)
@@ -190,18 +249,20 @@ def index():
 {job_band()}
 
 <section id="suche" class="s-suche"><div class="w">
-<h2 class="rv">Finde den Job, <em>der zu dir passt.</em></h2>
+<h2 class="rv">Wann willst du <em>zu Hause sein?</em></h2>
+<div class="heim rv" id="heim" role="group" aria-label="Wann willst du zu Hause sein?"><button type="button" data-h="t" aria-pressed="false">{I_HOME}<b>Jeden Abend</b><span><i></i> Stellen</span></button><button type="button" data-h="w" aria-pressed="false">{I_TOUR}<b>Spätestens am Wochenende</b><span><i></i> Stellen</span></button><button type="button" data-h="" aria-pressed="true">{I_VEH}<b>Egal, Hauptsache fahren</b><span><i></i> Stellen</span></button></div>
 <div class="con rv" role="search">
-<div class="cf"><span class="fl" id="lk">Berufsgruppe</span><div class="seg" id="cat" role="group" aria-labelledby="lk"><button type="button" aria-pressed="true" data-c="">Alle <i>{len(JOBS)}</i></button>{"".join(f'<button type="button" aria-pressed="false" data-c="{k}">{E(t)} <i>{kc[k]}</i></button>' for k,t,_ in KATS)}</div></div>
+<div class="cf"><span class="fl" id="lk">Berufsgruppe</span><div class="seg" id="cat" role="group" aria-labelledby="lk"><button type="button" aria-pressed="true" data-c="">Alle <i>{len(JOBS)}</i></button>{"".join(f'<button type="button" aria-pressed="false" data-c="{k}">{E(t)} <i>{kc[k]}</i></button>' for k,t,_ in KATS if kc[k])}</div></div>
 <div class="cf"><span class="fl" id="ll">Dein Führerschein / Schein</span><div class="chips" id="licChips" role="group" aria-labelledby="ll">{"".join(f'<button class="chip" type="button" aria-pressed="false" data-lic="{k}">{k}</button>' for k in ["B","C1","C","CE","D","DE","ADR","Code 95"])}</div></div>
 <div class="cf r-in"><label class="fl" for="q">Einsatzort oder Stichwort</label><input class="search" id="q" type="search" placeholder="z. B. Hannover, Berlin, Polen, Container"></div>
-<div class="cf r-tg"><label class="tog"><input type="checkbox" id="home"> Jeden Abend zu Hause</label><label class="tog"><input type="checkbox" id="lohn"> Nur mit Lohnangabe</label></div>
+<div class="cf r-tg"><label class="tog"><input type="checkbox" id="lohn"> Nur mit Lohnangabe</label></div>
 <a class="btn y hits" href="#jobs"><b id="hits">{len(JOBS)}</b> passende Stellen ansehen</a>
 </div></div></section>
 
 <section id="jobs" class="s-jobs"><div class="w">
-<div class="sh rv"><h2>Aktuelle <em>Top-Jobs.</em></h2><p class="note">Alle Stellen kommen direkt aus unserer Stellendatenbank. Abgelaufene Anzeigen verschwinden automatisch.</p></div>
-<div class="jobs" id="joblist"></div>
+<div class="sh rv"><h2>Aktuelle <em>Stellenangebote.</em></h2><p class="note">Ort, Lohn und Heimkehr zuerst. Abgelaufene Anzeigen verschwinden automatisch.</p></div>
+<div class="sbar" id="sbar" hidden><p id="smsg" role="status"></p><button type="button" class="btn o" id="ssave">Suche merken</button></div>
+<div class="jobs" id="joblist">{job_list(JOBS)}</div>
 </div></section>
 
 {partner_block()}
@@ -276,7 +337,7 @@ def index():
 <p style="margin-top:14px"><a class="btn y" href="{WA}" target="_blank" rel="noopener">Per WhatsApp schreiben</a> <a class="btn o" href="kontakt.html">Alle Kontaktwege</a></p></div></section>
 <section style="padding-top:0"><div class="w"><div class="cta rv"><h2>Fahrer gesucht?<br>Hier sind sie.</h2><a class="btn" href="arbeitgeber.html#anzeige">Anzeige aufgeben →</a></div></div></section>
 </main>
-<script>window.JOBS={json.dumps(JOBS,ensure_ascii=False)};window.I18N={json.dumps(I18N,ensure_ascii=False)};window.ADS={json.dumps(wp_ads("liste"),ensure_ascii=False)};</script>''' + foot()
+<script>window.JOBS={json.dumps(JOBS,ensure_ascii=False)};window.I18N={json.dumps(I18N,ensure_ascii=False)};window.LBL={json.dumps(LBL_DE,ensure_ascii=False)};window.ADS={json.dumps(wp_ads("liste"),ensure_ascii=False)};</script>''' + foot()
 
 def spot_card():
     if not WERBUNG_AKTIV: return ""
@@ -417,7 +478,11 @@ def arbeitgeber():
 <section id="anzeige" style="background:var(--asph)"><div class="w ap">
 <div><div class="eye rv">Anzeige aufgeben</div><h2 class="rv" style="font-size:clamp(36px,4.6vw,64px)">In 3 Minuten <em>online.</em></h2>
 <p class="lead rv" style="margin-top:18px">Nach dem Absenden kommen Sie direkt zur Zahlung. Danach prüfen wir die Anzeige und schalten sie frei – in der Regel am selben Werktag.</p>
-<p class="note rv" style="margin-top:18px">Fragen? <a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p></div>
+<p class="note rv" style="margin-top:18px">Fragen? <a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p>
+<div class="pv" id="pv" hidden><p class="pvh">Live-Vorschau: So sehen Fahrer Ihre Anzeige</p>
+<div class="jc"><span class="sign"><b data-v="ort"></b><small data-v="firma"></small></span><div class="bd"><h3 data-v="titel"></h3><p class="py"><b data-v="lohn"></b> <span data-v="einh"></span></p>
+<ul class="fx"><li>{I_HOME}<span><small>Heimkehr</small><b data-v="heim"></b></span></li><li>{I_TOUR}<span><small>Tour</small><b data-v="tour"></b></span></li><li>{I_LIC}<span><small>Führerschein</small><b data-v="lic"></b></span></li><li>{I_VEH}<span><small>Fahrzeug</small><b data-v="veh"></b></span></li></ul></div></div>
+<div class="pvc"><b id="pvn"></b><ul id="pvl"></ul></div></div></div>
 <form class="f rv" id="post" action="https://formsubmit.co/{MAIL}" method="POST" enctype="multipart/form-data" novalidate>
 <input type="hidden" name="_subject" value="Neue Stellenanzeige (Fahrerjobs)"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -463,6 +528,11 @@ def job_locations(j):
             if o.get(src): a[dst] = o[src]
         out.append({"@type":"Place","address":a})
     return out[0] if len(out) == 1 else out
+def aehnliche(j):
+    """Bis zu 3 weitere Stellen: gleiche Berufsgruppe, gleiche Heimkehr und Region zuerst."""
+    reg = lambda x: {o.get("region") for o in x.get("google", {}).get("orte", [])} - {None}
+    js = sorted((x for x in JOBS if x["id"] != j["id"] and x["kategorie"] == j["kategorie"]), key=lambda x: (bool(reg(x) & reg(j)), kl_noetig(x) == kl_noetig(j), heim_stufe(x) == heim_stufe(j)), reverse=True)[:3]
+    return f'<section class="s-jobs"><div class="w"><div class="sh"><h2>Das könnte <em>auch passen.</em></h2><a class="btn o" href="../index.html#jobs">Alle Stellen</a></div><div class="jobs">{"".join(job_card(x, "../") for x in js)}</div></div></section>' if js else ""
 def jobpage(j):
     ld = {"@context":"https://schema.org/","@type":"JobPosting","title":j["titel"],
           "description":"<p>"+E(j["titel"])+" – "+E(j["tour"])+", "+E(j["ort"])+".</p><ul>"+"".join(f"<li>{E(x)}</li>" for x in j["punkte"])+"</ul><p>Führerschein: "+E(", ".join(j["fuehrerschein"]))+". Fahrzeug: "+E(j["fahrzeug"])+". Heimkehr: "+E(j["heimkehr"])+".</p>",
@@ -481,15 +551,16 @@ def jobpage(j):
     facts = "".join(f'<div><small>{k}</small><b>{E(v)}</b></div>' for k,v in [("Führerschein"," + ".join(j["fuehrerschein"])),("Tour",j["tour"]),("Heimkehr",j["heimkehr"]),("Fahrzeug",j["fahrzeug"]),("Anstellung",j["anstellung"]),("Lohn",j["lohn"])])
     return head(f'{j["titel"]} – {j["ort"]} | Fahrerjobs direkt', f'{j["titel"]} in {j["ort"]}: {j["tour"]}, Führerschein {" + ".join(j["fuehrerschein"])}. Jetzt in 60 Sekunden bewerben.', f'stellen/{j["id"]}.html', f'<meta property="og:image:alt" content="{E(j["titel"])}"><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>').replace(MEDIA+"lkw.jpg", SITE+"social/"+j["id"]+".png").replace('href="style.css','href="../style.css').replace('href="fonts/','href="../fonts/').replace('href="manifest.webmanifest','href="../manifest.webmanifest').replace('href="icons/','href="../icons/') + nav("../") + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="../index.html">Start</a> / <a href="../index.html#jobs">Jobs</a> / {E(j["titel"])}</div>
-<div class="eye">{E(j["ort"])}</div><h1>{E(j["titel"])}</h1><div class="jhead"><span class="jpay">{E(j["lohn"])}</span><span>{E(dict((k,t) for k,t,s in KATS).get(j["kategorie"],""))}</span><span>{E(j["anstellung"])}</span><span>{E(" + ".join(j["fuehrerschein"]))}</span></div></div></section>
+{sign_html(j,"div")}<h1>{E(j["titel"])}</h1><div class="jhead"><span class="jpay">{E(j["lohn"])}</span><span>{E(dict((k,t) for k,t,s in KATS).get(j["kategorie"],""))}</span><span>{E(j["anstellung"])}</span><span>{E(" + ".join(j["fuehrerschein"]))}</span></div></div></section>
 <div class="w jd"><div><p class="lead">{E(j["tour"])} · {E(j["anstellung"])} · {E(j["arbeitgeber"])}</p>{badges(j)}<div class="facts">{facts}</div>
 <h3 style="font-size:28px;margin-top:20px">Das bringst du mit / das erwartet dich</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in j["punkte"])}</ul></div>
 <aside class="side"><span class="eye" style="margin:0">Bewerben in 60 s</span><p style="margin:0">Kein Konto, kein Lebenslauf nötig. Wir melden uns per WhatsApp.</p>
 <a class="btn y" href="../index.html?job={E(j["id"])}#bewerben">Jetzt bewerben →</a><a class="btn o" href="{WA}?text={E(("Hallo, ich interessiere mich für: "+j["titel"]+" – "+j["ort"]).replace(" ","%20"))}" target="_blank" rel="noopener">Per WhatsApp fragen</a>
+{tools(j, LBL_DE, "../")}
 <p class="note" style="margin:0">Online bis {datetime.date.fromisoformat(j["online_bis"]).strftime("%d.%m.%Y")}</p>
 <a class="note rep" href="mailto:{MAIL}?subject={E(("Anzeige melden: "+j["id"]).replace(" ","%20"))}&amp;body=Bitte%20beschreiben%20Sie%20kurz%2C%20was%20an%20dieser%20Anzeige%20unzul%C3%A4ssig%20ist%3A%20">⚑ Anzeige melden</a>{wp_one("stelle","../",JOBS.index(j) if j in JOBS else 0)}</aside></div>
-<div class="mbar"><div><small>Lohn</small><b>{E(j["lohn"])}</b></div><a class="btn y" href="../index.html?job={E(j["id"])}#bewerben">Jetzt bewerben</a></div></main>
-<script>(function(){{if(new Date("{j["online_bis"]}T23:59:59")>=new Date())return;var m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m);var l=document.querySelector('script[type="application/ld+json"]');l&&l.remove();var x=document.querySelector("main");x&&(x.innerHTML='<section class="ph" style="min-height:70vh"><div class="w"><div class="eye">Anzeige beendet</div><h1>Diese Stelle ist <em>nicht mehr online.</em></h1><p class="lead" style="margin-top:22px">Die Laufzeit dieser Anzeige ist abgelaufen. Aktuelle Fahrerjobs findest du hier:</p><p style="margin-top:30px"><a class="btn y" href="../index.html#jobs">Aktuelle Jobs ansehen</a></p></div></section>')}})();</script>''' + foot("../")
+{aehnliche(j)}<div class="mbar"><div><small>Lohn</small><b>{E(j["lohn"])}</b></div><a class="btn y" href="../index.html?job={E(j["id"])}#bewerben">Jetzt bewerben</a></div></main>
+<script>(function(){{if(new Date("{j["online_bis"]}T23:59:59")>=new Date())return;var m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m);var l=document.querySelector('script[type="application/ld+json"]');l&&l.remove();var x=document.querySelector("main");x&&(x.innerHTML='<section class="ph" style="min-height:70vh"><div class="w"><div class="eye">Anzeige beendet</div><h1>Diese Stelle ist <em>nicht mehr online.</em></h1><p class="lead" style="margin-top:22px">Die Laufzeit dieser Anzeige ist abgelaufen. Aktuelle Fahrerjobs findest du hier:</p><p style="margin-top:30px"><a class="btn y" href="../index.html#jobs">Aktuelle Jobs ansehen</a></p></div></section>')}})();</script><script>window.JOBS={json.dumps(JOBS,ensure_ascii=False)};window.LBL={json.dumps(LBL_DE,ensure_ascii=False)};window.JOBBASE="../";</script>''' + foot("../")
 
 # ---------------- Themenseiten (SEO) ----------------
 CATPAGES = {
@@ -500,14 +571,16 @@ CATPAGES = {
 def catpage(slug):
     kat,title,desc,h1,lead = CATPAGES[slug]
     js = [j for j in JOBS if j["kategorie"]==kat]
-    items = "".join(f'<li><a href="stellen/{E(j["id"])}.html"><b>{E(j["titel"])}</b></a><br><small>{E(j["ort"])} · {E(j["lohn"])} · {E(" + ".join(j["fuehrerschein"]))}</small></li>' for j in js) or '<li>Aktuell ist keine Stelle in dieser Gruppe online. Melde dich für den Jobalarm an, wir schreiben dir, sobald eine passende Stelle online geht.</li>'
+    items = f'<div class="jobs">{job_list(js)}</div>' if js else '<p>Aktuell ist keine Stelle in dieser Gruppe online. Melde dich für den Jobalarm an, wir schreiben dir, sobald eine passende Stelle online geht.</p>'
     ld = {"@context":"https://schema.org","@type":"ItemList","name":h1,"itemListElement":[{"@type":"ListItem","position":i+1,"url":SITE+"stellen/"+j["id"]+".html"} for i,j in enumerate(js)]}
     return head(title, desc, slug+".html", f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>') + nav() + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / {E(h1)}</div><div class="eye">Nur Fahrer · Direkt beim Arbeitgeber</div><h1>{E(h1)}</h1><p class="lead">{E(lead)}</p></div></section>
-<div class="w legal"><h2>Aktuelle Stellen ({len(js)})</h2><ul>{items}</ul>
+<div class="w s-jobs"><div class="sh"><h2>Aktuelle Stellen <em>({len(js)})</em></h2></div>{items}</div>
+<div class="w legal">
 <p><a class="btn y" href="index.html#bewerben">Jetzt in 60 Sekunden bewerben →</a> <a class="btn o" href="index.html#alarm">Jobalarm per WhatsApp</a></p>
 <h2>So funktioniert die Bewerbung</h2><p>Kein Konto und kein langer Lebenslauf nötig. Du gibst Führerschein, Region und Handynummer an. Wir leiten deine Bewerbung nur mit deiner Zustimmung an den Arbeitgeber weiter. Die Bewerbung ist für Fahrer kostenlos.</p>
-<h2>Direktvermittlung statt Zeitarbeit</h2><p>Fahrerjobs direkt ist ein Angebot von PS Personalvermittlung. Wir vermitteln direkt an Arbeitgeber, der Arbeitsvertrag wird unmittelbar mit dem Arbeitgeber geschlossen. Wir sind kein Zeitarbeitsunternehmen.</p></div></main>''' + foot()
+<h2>Direktvermittlung statt Zeitarbeit</h2><p>Fahrerjobs direkt ist ein Angebot von PS Personalvermittlung. Wir vermitteln direkt an Arbeitgeber, der Arbeitsvertrag wird unmittelbar mit dem Arbeitgeber geschlossen. Wir sind kein Zeitarbeitsunternehmen.</p></div></main>
+<script>window.JOBS={json.dumps(JOBS,ensure_ascii=False)};window.LBL={json.dumps(LBL_DE,ensure_ascii=False)};</script>''' + foot()
 
 # ---------------- Kontakt ----------------
 def kontakt():
@@ -565,7 +638,7 @@ def langpage(l):
 <main>
 {hero_d(t["eye"], t["h1"][0], t["h1"][1], t["lead"], [t["cta"][0], t["cta"][1], ALARM[l][2]], "../", "#bewerben")}
 <section style="padding-top:40px"><div class="w"><div class="usp" style="grid-template-columns:repeat(3,1fr)">{"".join(f'<div class="rv"><span class="n">0{i+1}</span><h3>{E(a)}</h3><p>{E(c)}</p></div>' for i,(a,c) in enumerate(t["why"]))}</div></div></section>
-<section id="jobs" style="padding-top:0"><div class="w"><div class="eye rv">{E(t["jobs"])}</div><p class="note rv" style="margin-bottom:22px">{E(t["note"])}</p><div class="jobs" id="joblist"></div></div></section>
+<section id="jobs" style="padding-top:0"><div class="w"><div class="eye rv">{E(t["jobs"])}</div><p class="note rv" style="margin-bottom:22px">{E(t["note"])}</p><div class="jobs" id="joblist">{job_list(JOBS,"../",l)}</div></div></section>
 {partner_block("../")}
 {alarm_block(l)}
 {visum_teaser(l, "../")}
@@ -575,7 +648,7 @@ def langpage(l):
 <p class="rv" style="margin-top:22px"><a class="btn o" href="{WA}" target="_blank" rel="noopener">{E(t["wa"])}</a></p></div>
 {APPLY}</div></section>
 </main>
-<script>window.JOBS={json.dumps(JOBS,ensure_ascii=False)};window.I18N={json.dumps(I18N,ensure_ascii=False)};window.LANG="{l}";window.LBL={json.dumps(t["lbl"],ensure_ascii=False)};window.JOBBASE="../";window.ADS={json.dumps(wp_ads("liste","../",l),ensure_ascii=False)};</script>''' + foot("../")
+<script>window.JOBS={json.dumps(JOBS,ensure_ascii=False)};window.I18N={json.dumps(I18N,ensure_ascii=False)};window.LANG="{l}";window.LBL={json.dumps(lbl(l),ensure_ascii=False)};window.JOBBASE="../";window.ADS={json.dumps(wp_ads("liste","../",l),ensure_ascii=False)};</script>''' + foot("../")
 
 def newspage():
     return head("News für Berufskraftfahrer – Maut, Führerschein, Visum | Fahrerjobs direkt", "Aktuelle Meldungen für LKW- und Busfahrer und ihre Arbeitgeber: Maut, Führerschein, Code 95, Visum, Arbeitsmarkt – kurz erklärt mit Quelle.", "news.html") + nav() + f'''
