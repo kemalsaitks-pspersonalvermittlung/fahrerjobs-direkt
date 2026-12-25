@@ -38,9 +38,10 @@ def ps_aktion_kachel(p=""):
     if not PA_AKTIV: return ""
     return f'<a class="adx pool" href="{_pa_link(p)}"><span class="ad">Für Arbeitgeber</span><div class="hd"><b>Fahrer für 2.999 € statt 4.999 €</b></div><p>{E(PA["kachel"])}</p><span class="go">{E(PA["cta"])} <span aria-hidden="true">→</span></span></a>'
 
+WA_GRATIS = WA + "?text=" + __import__("urllib.parse").parse.quote("Guten Tag, wir möchten unsere Fahrerstellen gratis bei Fahrerjobs direkt einstellen.\nFirma: \nLink zu unserer Anzeige: ")
 def gratis_box():
     if not GRATIS_AKTIV: return ""
-    return f'<div class="rv" style="margin:26px 0 0;padding:22px 26px;border:2px solid var(--sig);border-radius:20px;background:linear-gradient(135deg,#221C0A,var(--panel));display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between"><div style="max-width:720px"><div class="eye" style="margin:0 0 6px">Gründer-Aktion · noch {G["noch_frei"]} von {G["plaetze"]} Plätzen frei</div><p style="margin:0;font-size:17px">{E(G["text"])}</p></div><a class="btn y" href="?paket=gratis#anzeige">Gratis inserieren →</a></div>'
+    return f'<div class="rv" style="margin:26px 0 0;padding:22px 26px;border:2px solid var(--sig);border-radius:20px;background:linear-gradient(135deg,#221C0A,var(--panel));display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between"><div style="max-width:720px"><div class="eye" style="margin:0 0 6px">Gründer-Aktion · noch {G["noch_frei"]} von {G["plaetze"]} Plätzen frei</div><p style="margin:0;font-size:17px">{E(G["text"])}</p></div><div class="ctas"><a class="btn y" href="{WA_GRATIS}" target="_blank" rel="noopener">Link per WhatsApp schicken</a><a class="btn o" href="arbeitgeber.html?paket=gratis#anzeige">Formular ausfüllen</a></div><p class="note" style="margin:0;flex-basis:100%">Mit dem Zusenden erlauben Sie uns, Text und Logo für Ihre Anzeige zu verwenden. Es gelten unsere <a href="agb.html">AGB</a>.</p></div>'
 LANGS = ["de","en","pl","ro","sq","bs"]
 LNAME = {"de":"Deutsch","en":"English","pl":"Polski","ro":"Română","sq":"Shqip","bs":"BHS"}
 def up(h):
@@ -185,7 +186,7 @@ def foot(p=""):
     return f'''<footer><div class="w"><div><a class="logo" href="{p}index.html">{LOGO}<span class="wm"><b>FAHRERJOBS</b><b>DIREKT</b></span></a>
 <p style="max-width:420px">Das Stellenportal nur für Fahrer – LKW, Bus, Zustellung, Taxi, Krankentransport, Stapler, Bagger und Kran. Ein Angebot von PS Personalvermittlung, Sulzfeld.</p>
 <p>© {y} PS Personalvermittlung · Inhaber Kemalj Sait</p></div>
-<div><nav><a href="{p}index.html#jobs">Jobs</a><a href="{p}lkw-fahrer-jobs.html">LKW-Fahrer Jobs</a><a href="{p}busfahrer-jobs.html">Busfahrer Jobs</a><a href="{p}zustellfahrer-jobs.html">Zustellfahrer Jobs</a><a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}werben.html">Werbung schalten</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a><a href="{p}kontakt.html">Kontakt</a><button type="button" class="lnk" data-cookie>Cookie-Einstellungen</button></nav>
+<div><nav><a href="{p}index.html#jobs">Jobs</a><a href="{p}lkw-fahrer-jobs.html">LKW-Fahrer Jobs</a><a href="{p}busfahrer-jobs.html">Busfahrer Jobs</a><a href="{p}zustellfahrer-jobs.html">Zustellfahrer Jobs</a><a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}schild.html">Ortsschild-Generator</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}werben.html">Werbung schalten</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a><a href="{p}kontakt.html">Kontakt</a><button type="button" class="lnk" data-cookie>Cookie-Einstellungen</button></nav>
 <p><a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></p><div class="soc">{social_links()}</div><p class="lng">{" · ".join(f'<a href="{p}{"" if l=="de" else l+"/"}index.html" hreflang="{l}">{LNAME[l]}</a>' for l in LANGS)}</p></div></div>
 <div class="w pays"><span class="pl">Sicher bezahlen</span>{pay_badges()}<span class="pl">Für Fahrer immer kostenlos.</span></div></footer>{wa_fab()}
 <div class="ios" id="iosHint" hidden role="dialog" aria-label="App installieren"><div><b>App auf den Home-Bildschirm</b><p>Tippe unten auf <span class="sh" aria-label="Teilen">⬆︎</span> <b>Teilen</b> und dann auf <b>„Zum Home-Bildschirm“</b>.</p><button type="button" class="btn y" id="iosOk">Verstanden</button></div></div>
@@ -316,6 +317,7 @@ def index():
 <p class="lead rv" style="margin-top:20px">Ihre Anzeige erreicht nur Fahrer – keine Bürobewerber. In 3 Minuten aufgegeben, nach Zahlung automatisch online.</p>
 {pricing()}
 <p class="rv" style="margin-top:30px"><a class="btn y" href="arbeitgeber.html#anzeige">Jetzt Stellenanzeige aufgeben →</a></p>
+{schild_teaser()}
 <div class="wteaser rv"><div><h3>Werbung schalten</h3><p>Krankenkasse, Versicherung, Fahrschule oder Werkstatt? Erreichen Sie Berufskraftfahrer genau dort, wo sie nach Jobs suchen – mit einer Werbefläche auf Fahrerjobs direkt.</p></div><a class="btn o" href="werben.html">Werbeplatz buchen</a></div>
 {ps_aktion()}
 </div></section>
@@ -444,13 +446,36 @@ def pricing():
     return out
 
 # ---------------- Arbeitgeberseite ----------------
+def schild_teaser():
+    return '<div class="schild-t rv"><span class="sign"><b>Ihr Ort</b><small>Ihre Firma</small></span><div><h3>Ihre Stelle als Ortsschild. Kostenlos.</h3><p>Kurz ausfüllen und ein fertiges Bild für WhatsApp, Facebook, LinkedIn oder den Aushang herunterladen. Ohne Anmeldung.</p></div><a class="btn y" href="schild.html">Ortsschild erstellen</a></div>'
+def schildpage():
+    kl = "".join(f'<label><input type="checkbox" name="lic" value="{k}"{" checked" if k=="CE" else ""}>{k}</label>' for k in LICS)
+    return head("Fahrer gesucht? Stellenanzeige als Ortsschild kostenlos erstellen | Fahrerjobs direkt", "Kostenloser Generator für Spediteure und Busunternehmen: Ihre Fahrerstelle als Ortsschild-Bild für WhatsApp, Facebook, LinkedIn oder als A4-Aushang. Ohne Anmeldung.", "schild.html") + nav() + f'''
+<main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / <a href="arbeitgeber.html">Arbeitgeber</a> / Ortsschild</div>
+<h1>Fahrer gesucht?<br><em>Stellen Sie ein Schild auf.</em></h1><p class="lead" style="margin-top:22px">Aus wenigen Angaben wird ein fertiges Bild für WhatsApp, Facebook, LinkedIn oder den Aushang im Autohof. Kostenlos und ohne Anmeldung.</p></div></section>
+<section style="padding-top:10px"><div class="w ap sg">
+<form class="f" id="sf" novalidate>
+<div class="r2"><label>Einsatzort<input name="ort" maxlength="40" placeholder="z. B. Heilbronn" autocomplete="off"></label><label>Firma<input name="firma" maxlength="60" placeholder="Ihre Firma" autocomplete="organization"></label></div>
+<label>Stelle<input name="titel" maxlength="60" value="LKW-Fahrer CE Nahverkehr" autocomplete="off"></label>
+<div><span class="fl">Führerschein</span><div class="ck" style="margin-top:8px">{kl}</div></div>
+<div class="r3"><label>Lohn von (€ brutto)<input name="von" type="number" inputmode="decimal" min="1" step="any" placeholder="z. B. 3200"></label><label>bis<input name="bis" type="number" inputmode="decimal" min="1" step="any" placeholder="z. B. 3800"></label><label>pro<select name="einh"><option value="Monat">Monat</option><option value="Stunde">Stunde</option></select></label></div>
+<div class="r2"><label>Heimkehr<select name="heim"><option>Täglich</option><option>Am Wochenende</option><option>Alle 2 Wochen</option><option>Nach Dienstplan</option></select></label><label>Fahrzeug<input name="fz" maxlength="40" placeholder="z. B. Sattelzug" autocomplete="off"></label></div>
+<label>Bewerbung an (Telefon, WhatsApp oder E-Mail)<input name="kontakt" maxlength="60" placeholder="z. B. 07131 000000" autocomplete="off"></label>
+<p class="note" style="margin:0">Ihre Angaben bleiben in Ihrem Browser, bis Sie sie selbst verschicken.</p>
+</form>
+<div class="sgp"><div class="seg" role="group" aria-label="Format"><button type="button" data-f="post" aria-pressed="true">Social Media</button><button type="button" data-f="a4" aria-pressed="false">Aushang A4</button></div>
+<canvas id="sc" width="1080" height="1350" role="img" aria-label="Vorschau Ihres Ortsschilds"></canvas>
+<div class="ctas"><button type="button" class="btn y" id="sdl">Bild herunterladen</button><button type="button" class="btn o" id="ssh" hidden>Bild teilen</button></div>
+<div class="sgn"><h3>Und jetzt online damit.</h3><p>{"Die ersten 10 Unternehmen stellen alle Fahrerstellen 30 Tage gratis bei uns ein. Ihre Angaben gehen fertig ausgefüllt per WhatsApp an uns, wir prüfen und schalten frei." if GRATIS_AKTIV else "Ihre Angaben gehen fertig ausgefüllt per WhatsApp an uns. Wir melden uns mit dem passenden Paket."}</p><a class="btn y" id="swa" target="_blank" rel="noopener" href="{WA_GRATIS}">{"Gratis online stellen" if GRATIS_AKTIV else "Online stellen"}</a><p class="note">Mit dem Zusenden erlauben Sie uns, die Angaben für Ihre Anzeige zu verwenden. Es gelten unsere <a href="agb.html">AGB</a>.</p></div></div>
+</div></section></main>
+<script>window.FJ_WA="{WA}";window.FJ_GR={"true" if GRATIS_AKTIV else "false"};</script><script src="schild.js?v={hashlib.md5(open(f"{SRC}/schild.js","rb").read()).hexdigest()[:8]}" defer></script>''' + foot()
 def arbeitgeber():
     p = CFG["preise"]
     pk_opts = (f'<option value="gratis">{E(G["name"])} – 0 € (noch {G["noch_frei"]} frei)</option>' if GRATIS_AKTIV else "") + "".join(f'<option value="{k}">{p[k]["name"]} – {p[k]["preis"]} €{" / Monat" if k=="abo" else ""}</option>' for k in ("start","plus","premium","abo"))
     if WERBUNG_AKTIV: pk_opts += f'<option value="werbung">{CFG["werbung"]["name"]} – {CFG["werbung"]["preis"]} € / Monat</option>'
     return head("Fahrer finden – Stellenanzeige aufgeben | Fahrerjobs direkt", "Stellenanzeige für LKW-, Bus- und Zustellfahrer aufgeben: nur Fahrer als Zielgruppe, mit Logo, Google for Jobs und Fahrer-Pool mit geprüften Blindprofilen.", "arbeitgeber.html") + nav() + f'''
 <main><section class="ph"><div class="w"><div class="crumb"><a href="index.html">Start</a> / Arbeitgeber</div><div class="eye">Für Arbeitgeber</div>
-<h1>Fahrer finden.<br><em>Ohne Umwege.</em></h1><p class="lead" style="margin-top:22px">Ihre Anzeige erreicht ausschließlich Berufskraftfahrer aus der EU, dem Westbalkan und Großbritannien. Kein Streuverlust, keine Bürobewerber.</p>{gratis_box()}{ps_aktion()}</div></section>
+<h1>Fahrer finden.<br><em>Ohne Umwege.</em></h1><p class="lead" style="margin-top:22px">Ihre Anzeige erreicht ausschließlich Berufskraftfahrer aus der EU, dem Westbalkan und Großbritannien. Kein Streuverlust, keine Bürobewerber.</p>{gratis_box()}{schild_teaser()}{ps_aktion()}</div></section>
 <section style="padding-top:20px"><div class="w"><div class="steps">
 <div class="rv"><h3>Anzeige ausfüllen</h3><p>Stellentitel, Ort, Führerschein, Tour – in 3 Minuten. Logo hochladen, fertig.</p></div>
 <div class="rv"><h3>Bezahlen</h3><p>Sofort per Kreditkarte, Apple Pay oder Klarna – oder per Überweisung nach Rechnung.</p></div>
@@ -800,7 +825,7 @@ def build():
     pages = {"index.html":index(),"arbeitgeber.html":arbeitgeber(),"danke-fahrer.html":danke("fahrer"),"danke-arbeitgeber.html":danke("arbeitgeber"),
              "impressum.html":legal("impressum"),"datenschutz.html":legal("datenschutz"),"agb.html":legal("agb"),"zahlung.html":legal("zahlung")}
     pages["news.html"] = newspage()
-    pages["offline.html"] = offline()
+    pages["offline.html"] = offline(); pages["schild.html"] = schildpage(); shutil.copy(f"{SRC}/schild.js", f"{OUT}/schild.js")
     if WP.get("aktiv"): pages["werben.html"] = werben()
     for n,c in pages.items(): open(f"{OUT}/{n}","w",encoding="utf8").write(c)
     os.makedirs(f"{OUT}/visum", exist_ok=True)
@@ -812,7 +837,7 @@ def build():
     open(f"{OUT}/kontakt.html","w",encoding="utf8").write(kontakt())
     for sl in CATPAGES: open(f"{OUT}/{sl}.html","w",encoding="utf8").write(catpage(sl))
     # Sitemap + Job-Feed (für Jobbörsen)
-    urls = ["", *[f"{k}.html" for k in CATPAGES], "kontakt.html", "arbeitgeber.html", "werben.html", "news.html", "zahlung.html", "visum/"] + [f"visum/{c['slug']}.html" for c in VIS["laender"]] + [f"{l}/" for l in LANGS[1:]] + [f"stellen/{j['id']}.html" for j in JOBS]
+    urls = ["", *[f"{k}.html" for k in CATPAGES], "kontakt.html", "arbeitgeber.html", "schild.html", "werben.html", "news.html", "zahlung.html", "visum/"] + [f"visum/{c['slug']}.html" for c in VIS["laender"]] + [f"{l}/" for l in LANGS[1:]] + [f"stellen/{j['id']}.html" for j in JOBS]
     open(f"{OUT}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>" for u in urls)+"</urlset>")
     INDEXNOW_KEY = "6be701a24e5d4d36b41cd4551d2a09fe"  # IndexNow-Schluessel (Bing & Co.), muss im Root bleiben
     open(f"{OUT}/{INDEXNOW_KEY}.txt","w").write(INDEXNOW_KEY)

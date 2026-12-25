@@ -456,3 +456,9 @@ body.inhero .wa-fab{opacity:0;pointer-events:none}.wa-fab{transition:opacity .3s
 .f .pv{margin:18px auto}
 @media(min-width:901px){#anzeige .ap>div:first-child{position:sticky;top:96px}}
 @media(prefers-reduced-motion:reduce){.jc,.jc .go span{transition:none}.jc:hover{transform:none}}
+/* Ortsschild-Generator */
+.schild-t{display:grid;grid-template-columns:220px 1fr auto;gap:18px 28px;align-items:center;margin-top:26px;padding:18px 26px 18px 18px;background:var(--panel);border-radius:14px}.schild-t h3{font-size:26px;line-height:1.1}.schild-t p{margin:8px 0 0;color:#C9D0DA;max-width:38em}.schild-t .sign{min-height:104px}.schild-t .sign b{font-size:28px}
+@media(max-width:860px){.schild-t{grid-template-columns:1fr;padding:18px}}
+.sg{align-items:start}.sgp canvas{width:100%;height:auto;display:block;border-radius:10px;margin:14px 0 18px;background:#050506}.sgp .seg{display:flex;gap:8px;background:none;border:0;padding:0}.sgp .seg button{flex:1;min-height:46px;border:0;border-radius:8px;background:var(--panel2);color:#fff;font:700 15px "DM Sans";cursor:pointer}.sgp .seg button[aria-pressed=true]{background:var(--sig);color:var(--ink)}.sgp .ctas .btn{flex:1 1 180px}
+.sgn{margin-top:26px;padding:22px;border-radius:14px;background:var(--panel)}.sgn h3{font-size:28px}.sgn p{color:#C9D0DA}
+@media(min-width:901px){.sg .f{position:sticky;top:96px}.sgp{max-width:520px;justify-self:end;width:100%}}
