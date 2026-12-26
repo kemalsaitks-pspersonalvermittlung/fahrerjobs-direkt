@@ -609,9 +609,8 @@ def catpage(slug):
 
 # ---------------- Kontakt ----------------
 def kontakt():
-    ld = {"@context":"https://schema.org","@type":"ContactPage","name":"Kontakt – Fahrerjobs direkt","mainEntity":{"@type":"Person","name":"Kemalj Sait","jobTitle":"Inhaber","image":SITE+"logos/kemalj-sait.jpg","telephone":TEL,"email":MAIL,"worksFor":{"@type":"Organization","name":"PS Personalvermittlung","url":"https://www.ps-personalvermittlung.de/"}}}
+    ld = {"@context":"https://schema.org","@type":"ContactPage","name":"Kontakt – Fahrerjobs direkt","mainEntity":{"@type":"Person","name":"Kemalj Sait","jobTitle":"Inhaber","image":SITE+"logos/kemalj-fahrerjobs-direkt.jpg","telephone":TEL,"email":MAIL,"worksFor":{"@type":"Organization","name":"PS Personalvermittlung","url":"https://www.ps-personalvermittlung.de/"}}}
     card = f'''<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin:10px 0 34px">
-<img src="logos/kemalj-sait.jpg" alt="Kemalj Sait, Inhaber von PS Personalvermittlung und Fahrerjobs direkt" width="220" height="220" loading="lazy" style="width:220px;height:220px;border-radius:50%;object-fit:cover;border:4px solid #FFC21A;flex:none">
 <div style="min-width:240px;flex:1"><h2 style="margin:0">Kemalj Sait</h2><p style="margin:6px 0 16px"><b>Inhaber</b> · PS Personalvermittlung · Fahrerjobs direkt</p>
 <p style="margin:0 0 6px">Telefon: <a href="tel:{TEL.replace(' ','')}">{TEL}</a></p><p style="margin:0 0 6px">E-Mail: <a href="mailto:{MAIL}">{MAIL}</a></p>
 <p style="margin:0 0 18px">PS Personalvermittlung · Bahnhofstraße 2 · 75056 Sulzfeld</p>
