@@ -1,6 +1,10 @@
 {
  "angebotstext": "Zum Start gelten Gründungspreise für alle Buchungen bis 31.03.2027 – bis zu 50 % unter dem regulären Preis.",
  "preishinweis": "Gründungspreise für Buchungen bis 31.03.2027. Nur für Unternehmen. Bis 31.12.2026 wird gemäß § 19 UStG keine Umsatzsteuer berechnet; ab 01.01.2027 zzgl. gesetzlicher Umsatzsteuer.",
+ "vermittlung": {
+  "preis": "3.999",
+  "hinweis": "Honorar je eingestelltem LKW-Fahrer. Bus- und andere Fahrer auf Anfrage. Nur für Unternehmen. Bis 31.12.2026 wird gemäß § 19 UStG keine Umsatzsteuer berechnet; ab 01.01.2027 zzgl. gesetzlicher Umsatzsteuer."
+ },
  "preise": {
   "start": {
    "name": "Start",
@@ -39,20 +43,20 @@
     "Firmenlogo",
     "30 Tage Top-Job ganz oben",
     "Alle Kanäle aus Plus",
-    "KI-Matching: 5 passende Fahrerprofile per E-Mail",
+    "KI-Abgleich: bis zu 5 passende Fahrerprofile per E-Mail, soweit vorhanden",
     "Persönlicher Ansprechpartner"
    ]
   },
   "abo": {
    "name": "Fahrer-Pool",
-   "kurz": "Zugriff auf geprüfte, anonymisierte Profile von Fahrern aus der EU, dem Westbalkan und Großbritannien – bevor sie woanders unterschreiben. Stellen Sie ein, zahlen Sie das reduzierte Pool-Honorar.",
+   "kurz": "Sie sehen die anonymen Profile aller Fahrer, die sich bei uns beworben haben, und fragen selbst an. Für Firmen, die laufend einstellen.",
    "preis": "149",
    "regulaer": "249",
    "features": [
     "Alle Blindprofile: Führerschein, Erfahrung, Sprachen, Region",
-    "Neue Profile jede Woche",
+    "Neue Profile, sobald sich Fahrer bewerben",
     "Kontakt nach Zustimmung des Fahrers",
-    "Bei Einstellung: Pool-Honorar 2.999 € statt regulär 4.999 €",
+    "Bei Einstellung eines LKW-Fahrers: 3.999 € zzgl. MwSt.",
     "Monatlich kündbar"
    ]
   }
@@ -160,31 +164,26 @@
  },
  "ps_aktion": {
   "aktiv": true,
-  "bis": "2027-03-31",
-  "eye": "Aktion für Arbeitgeber · Fahrer-Pool",
-  "titel": "Fahrer einstellen für 2.999 € statt 4.999 €.",
-  "text": "Mit dem Fahrer-Pool sehen Sie geprüfte, anonyme Profile von LKW- und Busfahrern aus der EU, dem Westbalkan und Großbritannien – bevor sie woanders unterschreiben. Stellen Sie einen Fahrer ein, zahlen Sie nur das reduzierte Pool-Honorar. Direktvermittlung, keine Zeitarbeit.",
+  "bis": "2099-12-31",
+  "eye": "Direktvermittlung für Arbeitgeber",
+  "titel": "0 € heute. Sie zahlen, wenn Ihr LKW-Fahrer anfängt.",
+  "text": "Sie nennen uns Ort, Tour, Lohn und Start. Wir stellen Ihnen passende Fahrer anonym vor. Den Arbeitsvertrag schließen Sie direkt mit dem Fahrer, ohne Zeitarbeit.",
   "preise": [
    [
-    "Fahrer-Pool",
-    "149 € / Monat",
+    "Heute",
+    "0 €",
     ""
    ],
    [
-    "Pro Einstellung",
-    "2.999 €",
+    "Bei Arbeitsantritt, zzgl. MwSt.",
+    "3.999 €",
     ""
-   ],
-   [
-    "Regulär",
-    "4.999 €",
-    "s"
    ]
   ],
-  "hinweis": "Honorar pro eingestelltem Fahrer · Pool monatlich kündbar · nur für Unternehmen · Gründungspreis bei Buchung bis 31.03.2027 · bis 31.12.2026 ohne USt (§ 19 UStG), ab 01.01.2027 zzgl. USt.",
-  "link": "arbeitgeber.html?paket=abo#anzeige",
-  "cta": "Fahrer-Pool buchen",
-  "kachel": "Fahrer einstellen für 2.999 € statt 4.999 € – mit dem Fahrer-Pool sehen Sie geprüfte Fahrerprofile, bevor andere sie anrufen. Ab 149 € im Monat, monatlich kündbar."
+  "hinweis": "Honorar je eingestelltem LKW-Fahrer · andere Fahrer auf Anfrage · nur für Unternehmen · bis 31.12.2026 ohne USt (§ 19 UStG), ab 01.01.2027 zzgl. USt.",
+  "link": "arbeitgeber.html#fahrer-anfragen",
+  "cta": "Fahrer anfragen",
+  "kachel": "Sie zahlen 3.999 € zzgl. MwSt. erst, wenn Ihr LKW-Fahrer bei Ihnen anfängt. Direktvermittlung, keine Zeitarbeit."
  },
  "tracking": {
   "tiktok_pixel": "",

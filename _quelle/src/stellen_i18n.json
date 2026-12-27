@@ -1,0 +1,1407 @@
+{
+ "_hinweis": "Übersetzungen der Stellen für die Sprachseiten. stand = Prüfsumme aus deutschem Titel und Punkten. Ändert sich der deutsche Text, gilt die Übersetzung als veraltet und die Seite zeigt automatisch den deutschen Text. Neue Stelle: Eintrag mit t (Titel) und p (Punkte, gleiche Anzahl und Reihenfolge) je Sprache ergänzen, stand druckt build.py aus. werte = feste Angaben auf der Karte (Heimkehr, Tour, Fahrzeug, Lohn als Zahl|Rest …).",
+ "werte": {
+  "Täglich": {
+   "en": "Every day",
+   "pl": "Codziennie",
+   "ro": "Zilnic",
+   "sq": "Çdo ditë",
+   "bs": "Svaki dan"
+  },
+  "Nach Dienstplan": {
+   "en": "According to the rota",
+   "pl": "Według grafiku",
+   "ro": "După grafic",
+   "sq": "Sipas orarit",
+   "bs": "Po rasporedu"
+  },
+  "Wochenende am Standort": {
+   "en": "Weekends at the depot",
+   "pl": "Weekend w bazie",
+   "ro": "Weekend la bază",
+   "sq": "Fundjava në bazë",
+   "bs": "Vikend u bazi"
+  },
+  "Auf Anfrage": {
+   "en": "On request",
+   "pl": "Na zapytanie",
+   "ro": "La cerere",
+   "sq": "Sipas kërkesës",
+   "bs": "Na upit"
+  },
+  "Wochenende": {
+   "en": "At weekends",
+   "pl": "W weekendy",
+   "ro": "În weekend",
+   "sq": "Në fundjavë",
+   "bs": "Vikendom"
+  },
+  "Am Wochenende": {
+   "en": "At weekends",
+   "pl": "W weekendy",
+   "ro": "În weekend",
+   "sq": "Në fundjavë",
+   "bs": "Vikendom"
+  },
+  "Alle 2 Wochen": {
+   "en": "Every 2 weeks",
+   "pl": "Co 2 tygodnie",
+   "ro": "La 2 săptămâni",
+   "sq": "Çdo 2 javë",
+   "bs": "Svake 2 sedmice"
+  },
+  "Nach festem Rhythmus": {
+   "en": "Fixed rhythm",
+   "pl": "Stały rytm",
+   "ro": "Ritm fix",
+   "sq": "Ritëm fiks",
+   "bs": "Stalni ritam"
+  },
+  "Nach festem Rhythmus (in Beschreibung)": {
+   "en": "Fixed rhythm (see description)",
+   "pl": "Stały rytm (patrz opis)",
+   "ro": "Ritm fix (vezi descrierea)",
+   "sq": "Ritëm fiks (shih përshkrimin)",
+   "bs": "Stalni ritam (vidi opis)"
+  },
+  "Nahverkehr": {
+   "en": "Local routes",
+   "pl": "Ruch lokalny",
+   "ro": "Trafic local",
+   "sq": "Linja lokale",
+   "bs": "Lokalni prevoz"
+  },
+  "Regionalverkehr": {
+   "en": "Regional routes",
+   "pl": "Trasy regionalne",
+   "ro": "Trafic regional",
+   "sq": "Linja rajonale",
+   "bs": "Regionalni prevoz"
+  },
+  "Fernverkehr": {
+   "en": "Long haul",
+   "pl": "Trasy dalekobieżne",
+   "ro": "Curse lungi",
+   "sq": "Linja të gjata",
+   "bs": "Duge relacije"
+  },
+  "Ein- und Mehrtagestouren": {
+   "en": "One-day and multi-day tours",
+   "pl": "Trasy jedno- i wielodniowe",
+   "ro": "Curse de o zi și de mai multe zile",
+   "sq": "Linja një- dhe disaditore",
+   "bs": "Jednodnevne i višednevne ture"
+  },
+  "Fernverkehr, Tramp + Linie": {
+   "en": "Long haul, tramping + fixed lines",
+   "pl": "Trasy dalekobieżne, tramp + linia",
+   "ro": "Curse lungi, tramp + linie",
+   "sq": "Linja të gjata, tramp + linjë",
+   "bs": "Duge relacije, tramp + linija"
+  },
+  "Linienverkehr": {
+   "en": "Scheduled bus service",
+   "pl": "Linie regularne",
+   "ro": "Linii regulate",
+   "sq": "Linja të rregullta",
+   "bs": "Linijski prevoz"
+  },
+  "Reiseverkehr": {
+   "en": "Coach travel",
+   "pl": "Przewozy turystyczne",
+   "ro": "Transport turistic",
+   "sq": "Udhëtime turistike",
+   "bs": "Turistički prevoz"
+  },
+  "Fern- und Nahverkehr": {
+   "en": "Long haul and local routes",
+   "pl": "Trasy dalekobieżne i lokalne",
+   "ro": "Curse lungi și trafic local",
+   "sq": "Linja të gjata dhe lokale",
+   "bs": "Duge relacije i lokalni prevoz"
+  },
+  "Baustellenverkehr": {
+   "en": "Construction site transport",
+   "pl": "Jazda na budowy",
+   "ro": "Transport pe șantiere",
+   "sq": "Transport për kantiere",
+   "bs": "Prevoz za gradilišta"
+  },
+  "Nahverkehr, feste Kunden": {
+   "en": "Local routes, fixed customers",
+   "pl": "Ruch lokalny, stali klienci",
+   "ro": "Trafic local, clienți ficși",
+   "sq": "Linja lokale, klientë të rregullt",
+   "bs": "Lokalni prevoz, stalni kupci"
+  },
+  "Zustellung": {
+   "en": "Delivery",
+   "pl": "Dostawy",
+   "ro": "Livrări",
+   "sq": "Shpërndarje",
+   "bs": "Dostava"
+  },
+  "Lager / Betriebsgelände": {
+   "en": "Warehouse / company site",
+   "pl": "Magazyn / teren firmy",
+   "ro": "Depozit / incinta firmei",
+   "sq": "Magazinë / territor i firmës",
+   "bs": "Skladište / krug firme"
+  },
+  "Baustelle": {
+   "en": "Construction site",
+   "pl": "Budowa",
+   "ro": "Șantier",
+   "sq": "Kantier",
+   "bs": "Gradilište"
+  },
+  "Personenbeförderung": {
+   "en": "Passenger transport",
+   "pl": "Przewóz osób",
+   "ro": "Transport de persoane",
+   "sq": "Transport pasagjerësh",
+   "bs": "Prevoz putnika"
+  },
+  "Code 95": {
+   "en": "Code 95",
+   "pl": "Kod 95",
+   "ro": "Cod 95",
+   "sq": "Kodi 95",
+   "bs": "Kod 95"
+  },
+  "Fahrerkarte": {
+   "en": "Driver card",
+   "pl": "Karta kierowcy",
+   "ro": "Card tahograf",
+   "sq": "Kartë tahografi",
+   "bs": "Kartica vozača"
+  },
+  "P-Schein": {
+   "en": "Passenger permit (P-Schein)",
+   "pl": "Zezwolenie na przewóz osób (P-Schein)",
+   "ro": "Atestat transport persoane (P-Schein)",
+   "sq": "Leje për pasagjerë (P-Schein)",
+   "bs": "Dozvola za prevoz putnika (P-Schein)"
+  },
+  "Staplerschein": {
+   "en": "Forklift licence",
+   "pl": "Uprawnienia na wózek widłowy",
+   "ro": "Autorizație stivuitor",
+   "sq": "Patentë piruni",
+   "bs": "Dozvola za viljuškar"
+  },
+  "Kranschein": {
+   "en": "Crane licence",
+   "pl": "Uprawnienia na dźwig",
+   "ro": "Autorizație macara",
+   "sq": "Patentë vinçi",
+   "bs": "Dozvola za kran"
+  },
+  "Baumaschinen": {
+   "en": "Construction machines",
+   "pl": "Maszyny budowlane",
+   "ro": "Utilaje de construcții",
+   "sq": "Makineri ndërtimi",
+   "bs": "Građevinske mašine"
+  },
+  "Sattel- und Jumbozug": {
+   "en": "Articulated truck and jumbo road train",
+   "pl": "Naczepa i zestaw Jumbo",
+   "ro": "Semiremorcă și camion Jumbo",
+   "sq": "Gjysmërimorkio dhe kamion Jumbo",
+   "bs": "Šleper i jumbo tandem"
+  },
+  "LKW (Klasse CE)": {
+   "en": "Truck (class C+E)",
+   "pl": "Ciężarówka (kat. C+E)",
+   "ro": "Camion (cat. C+E)",
+   "sq": "Kamion (kat. C+E)",
+   "bs": "Kamion (C+E kategorija)"
+  },
+  "LKW (Klasse C)": {
+   "en": "Truck (class C)",
+   "pl": "Ciężarówka (kat. C)",
+   "ro": "Camion (cat. C)",
+   "sq": "Kamion (kat. C)",
+   "bs": "Kamion (C kategorija)"
+  },
+  "Wechselbrücke und Langsattel (Mercedes)": {
+   "en": "Swap body and long semi-trailer (Mercedes)",
+   "pl": "Zestaw BDF i długa naczepa (Mercedes)",
+   "ro": "Cutie schimbabilă (BDF) și semiremorcă lungă (Mercedes)",
+   "sq": "Karroceri e ndërrueshme (BDF) dhe gjysmërimorkio e gjatë (Mercedes)",
+   "bs": "Izmjenjivi sanduk (BDF) i dugi šleper (Mercedes)"
+  },
+  "Transporter": {
+   "en": "Van",
+   "pl": "Bus dostawczy",
+   "ro": "Dubă",
+   "sq": "Furgon",
+   "bs": "Kombi"
+  },
+  "Linienbus": {
+   "en": "City bus",
+   "pl": "Autobus liniowy",
+   "ro": "Autobuz de linie",
+   "sq": "Autobus linje",
+   "bs": "Linijski autobus"
+  },
+  "Reisebus": {
+   "en": "Coach",
+   "pl": "Autokar",
+   "ro": "Autocar",
+   "sq": "Autobus turistik",
+   "bs": "Turistički autobus"
+  },
+  "Sattelzug": {
+   "en": "Articulated truck",
+   "pl": "Ciągnik z naczepą",
+   "ro": "Cap tractor cu semiremorcă",
+   "sq": "Kamion me gjysmërimorkio",
+   "bs": "Šleper"
+  },
+  "LKW": {
+   "en": "Truck",
+   "pl": "Ciężarówka",
+   "ro": "Camion",
+   "sq": "Kamion",
+   "bs": "Kamion"
+  },
+  "Container-LKW": {
+   "en": "Container truck",
+   "pl": "Ciężarówka kontenerowa",
+   "ro": "Camion pentru containere",
+   "sq": "Kamion kontejnerësh",
+   "bs": "Kamion za kontejnere"
+  },
+  "Solo-LKW": {
+   "en": "Rigid truck",
+   "pl": "Solówka",
+   "ro": "Camion solo",
+   "sq": "Kamion solo",
+   "bs": "Solo kamion"
+  },
+  "LKW (vorbeladen)": {
+   "en": "Truck (pre-loaded)",
+   "pl": "Ciężarówka (już załadowana)",
+   "ro": "Camion (deja încărcat)",
+   "sq": "Kamion (i ngarkuar paraprakisht)",
+   "bs": "Kamion (već utovaren)"
+  },
+  "Vollzeit": {
+   "en": "Full time",
+   "pl": "Pełny etat",
+   "ro": "Normă întreagă",
+   "sq": "Kohë e plotë",
+   "bs": "Puno radno vrijeme"
+  },
+  "Vollzeit, 40-Stunden-Woche": {
+   "en": "Full time, 40-hour week",
+   "pl": "Pełny etat, 40 godzin tygodniowo",
+   "ro": "Normă întreagă, 40 de ore pe săptămână",
+   "sq": "Kohë e plotë, 40 orë në javë",
+   "bs": "Puno radno vrijeme, 40 sati sedmično"
+  },
+  "Vollzeit, Festanstellung": {
+   "en": "Full time, employment contract",
+   "pl": "Pełny etat, umowa o pracę",
+   "ro": "Normă întreagă, contract de muncă",
+   "sq": "Kohë e plotë, kontratë pune",
+   "bs": "Puno radno vrijeme, ugovor o radu"
+  },
+  "Vollzeit, unbefristet": {
+   "en": "Full time, permanent",
+   "pl": "Pełny etat, na czas nieokreślony",
+   "ro": "Normă întreagă, perioadă nedeterminată",
+   "sq": "Kohë e plotë, pa afat",
+   "bs": "Puno radno vrijeme, na neodređeno"
+  },
+  "Vollzeit, unbefristet nach 6 Monaten Probezeit": {
+   "en": "Full time, permanent after 6 months' probation",
+   "pl": "Pełny etat, na czas nieokreślony po 6 miesiącach próbnych",
+   "ro": "Normă întreagă, perioadă nedeterminată după 6 luni de probă",
+   "sq": "Kohë e plotë, pa afat pas 6 muajve prove",
+   "bs": "Puno radno vrijeme, na neodređeno nakon 6 mjeseci probnog rada"
+  },
+  "Vollzeit, Direktvermittlung": {
+   "en": "Full time, hired directly by the employer",
+   "pl": "Pełny etat, bezpośrednio u pracodawcy",
+   "ro": "Normă întreagă, direct la angajator",
+   "sq": "Kohë e plotë, direkt te punëdhënësi",
+   "bs": "Puno radno vrijeme, direktno kod poslodavca"
+  },
+  "Über PS Personalvermittlung": {
+   "en": "Via PS Personalvermittlung",
+   "pl": "Przez PS Personalvermittlung",
+   "ro": "Prin PS Personalvermittlung",
+   "sq": "Përmes PS Personalvermittlung",
+   "bs": "Preko PS Personalvermittlung"
+  },
+  "bei Düsseldorf": {
+   "en": "near Düsseldorf",
+   "pl": "koło Düsseldorfu",
+   "ro": "lângă Düsseldorf",
+   "sq": "afër Düsseldorfit",
+   "bs": "kod Düsseldorfa"
+  },
+  "bei Kassel": {
+   "en": "near Kassel",
+   "pl": "koło Kassel",
+   "ro": "lângă Kassel",
+   "sq": "afër Kasselit",
+   "bs": "kod Kassela"
+  },
+  "bei Mainz": {
+   "en": "near Mainz",
+   "pl": "koło Moguncji",
+   "ro": "lângă Mainz",
+   "sq": "afër Mainzit",
+   "bs": "kod Mainza"
+  },
+  "Bundesweit": {
+   "en": "All of Germany",
+   "pl": "Całe Niemcy",
+   "ro": "Toată Germania",
+   "sq": "Gjithë Gjermania",
+   "bs": "Cijela Njemačka"
+  },
+  "mehrere Standorte": {
+   "en": "several locations",
+   "pl": "kilka lokalizacji",
+   "ro": "mai multe locații",
+   "sq": "disa vende",
+   "bs": "više lokacija"
+  },
+  "Polen": {
+   "en": "Poland",
+   "pl": "Polska",
+   "ro": "Polonia",
+   "sq": "Polonia",
+   "bs": "Poljska"
+  },
+  "3.000 € brutto + 14–26 € Spesen": {
+   "en": "€3,000|gross + €14–26 expenses",
+   "pl": "3000 €|brutto + 14–26 € diet",
+   "ro": "3.000 €|brut + diurnă 14–26 €",
+   "sq": "3.000 €|bruto + 14–26 € dieta",
+   "bs": "3.000 €|bruto + 14–26 € dnevnice"
+  },
+  "2.700–3.200 € netto/Monat": {
+   "en": "€2,700–3,200|net per month",
+   "pl": "2700–3200 €|netto miesięcznie",
+   "ro": "2.700–3.200 €|net pe lună",
+   "sq": "2.700–3.200 €|neto në muaj",
+   "bs": "2.700–3.200 €|neto mjesečno"
+  },
+  "3.150 € brutto + Spesen": {
+   "en": "€3,150|gross + expenses",
+   "pl": "3150 €|brutto + diety",
+   "ro": "3.150 €|brut + diurnă",
+   "sq": "3.150 €|bruto + dieta",
+   "bs": "3.150 €|bruto + dnevnice"
+  },
+  "Im Gespräch": {
+   "en": "Pay to be discussed|",
+   "pl": "Płaca do uzgodnienia|",
+   "ro": "Salariul se discută|",
+   "sq": "Paga me marrëveshje|",
+   "bs": "Plata po dogovoru|"
+  },
+  "ca. 3.000 € netto/Monat": {
+   "en": "about €3,000|net per month",
+   "pl": "ok. 3000 €|netto miesięcznie",
+   "ro": "cca 3.000 €|net pe lună",
+   "sq": "rreth 3.000 €|neto në muaj",
+   "bs": "oko 3.000 €|neto mjesečno"
+  },
+  "Je nach Standort": {
+   "en": "Pay depends on the location|",
+   "pl": "Płaca zależy od lokalizacji|",
+   "ro": "Salariu în funcție de locație|",
+   "sq": "Paga sipas vendndodhjes|",
+   "bs": "Plata zavisi od lokacije|"
+  },
+  "16,80 €/Std. + 14 € Spesen": {
+   "en": "€16.80|per hour + €14 expenses",
+   "pl": "16,80 €|za godzinę + 14 € diety",
+   "ro": "16,80 €|pe oră + diurnă 14 €",
+   "sq": "16,80 €|në orë + 14 € dieta",
+   "bs": "16,80 €|po satu + 14 € dnevnica"
+  },
+  "ab 20 € brutto/Stunde": {
+   "en": "from €20|gross per hour",
+   "pl": "od 20 €|brutto za godzinę",
+   "ro": "de la 20 €|brut pe oră",
+   "sq": "nga 20 €|bruto në orë",
+   "bs": "od 20 €|bruto po satu"
+  },
+  "16,20 €/Std. + 14 € Spesen": {
+   "en": "€16.20|per hour + €14 expenses",
+   "pl": "16,20 €|za godzinę + 14 € diety",
+   "ro": "16,20 €|pe oră + diurnă 14 €",
+   "sq": "16,20 €|në orë + 14 € dieta",
+   "bs": "16,20 €|po satu + 14 € dnevnica"
+  },
+  "bis 3.500 € netto/Monat": {
+   "en": "up to €3,500|net per month",
+   "pl": "do 3500 €|netto miesięcznie",
+   "ro": "până la 3.500 €|net pe lună",
+   "sq": "deri 3.500 €|neto në muaj",
+   "bs": "do 3.500 €|neto mjesečno"
+  },
+  "2.400–2.600 € netto/Monat": {
+   "en": "€2,400–2,600|net per month",
+   "pl": "2400–2600 €|netto miesięcznie",
+   "ro": "2.400–2.600 €|net pe lună",
+   "sq": "2.400–2.600 €|neto në muaj",
+   "bs": "2.400–2.600 €|neto mjesečno"
+  },
+  "15,70 €/Std. + Spesen": {
+   "en": "€15.70|per hour + expenses",
+   "pl": "15,70 €|za godzinę + diety",
+   "ro": "15,70 €|pe oră + diurnă",
+   "sq": "15,70 €|në orë + dieta",
+   "bs": "15,70 €|po satu + dnevnice"
+  },
+  "3.000 € brutto/Monat": {
+   "en": "€3,000|gross per month",
+   "pl": "3000 €|brutto miesięcznie",
+   "ro": "3.000 €|brut pe lună",
+   "sq": "3.000 €|bruto në muaj",
+   "bs": "3.000 €|bruto mjesečno"
+  }
+ },
+ "stellen": {
+  "lkw-ce-lebensmittel-moeckmuehl": {
+   "stand": "803aa93c84",
+   "en": {
+    "t": "C+E truck driver (m/f/d) – food transport, 5 jobs",
+    "p": [
+     "€3,000 gross basic pay per month plus €14–26 expenses",
+     "One-day and multi-day tours in food transport with articulated trucks and jumbo road trains, occasional loading and unloading",
+     "40-hour week: 5 working days and 2 days off per week, work Mon–Sun according to the rota",
+     "Requirements: C+E licence, Code 95, valid driver card, German or English skills, willingness to work shifts and weekends",
+     "Experience in food transport is an advantage",
+     "5 drivers wanted – start immediately, official employment contract in Germany, long-term job"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca ciężarówki C+E (m/k/d) – transport żywności, 5 miejsc",
+    "p": [
+     "3000 € brutto podstawy miesięcznie plus 14–26 € diet",
+     "Trasy jedno- i wielodniowe w transporcie żywności, naczepa i zestaw Jumbo, czasem załadunek i rozładunek",
+     "40 godzin tygodniowo: 5 dni pracy i 2 dni wolne w tygodniu, praca od poniedziałku do niedzieli według grafiku",
+     "Wymagania: prawo jazdy C+E, kod 95, ważna karta kierowcy, znajomość niemieckiego lub angielskiego, gotowość do pracy zmianowej i w weekendy",
+     "Doświadczenie w transporcie żywności mile widziane",
+     "Szukamy 5 kierowców – start od zaraz, legalna umowa o pracę w Niemczech, praca na dłużej"
+    ]
+   },
+   "ro": {
+    "t": "Șofer camion C+E (m/f/d) – transport de alimente, 5 locuri",
+    "p": [
+     "3.000 € brut salariu de bază pe lună plus diurnă 14–26 €",
+     "Curse de o zi și de mai multe zile în transportul de alimente, cu semiremorcă și camion Jumbo, ocazional încărcare și descărcare",
+     "40 de ore pe săptămână: 5 zile de lucru și 2 zile libere, program luni–duminică după grafic",
+     "Cerințe: permis C+E, cod 95, card tahograf valabil, cunoștințe de germană sau engleză, disponibilitate pentru ture și weekend",
+     "Experiența în transportul de alimente este un avantaj",
+     "Căutăm 5 șoferi – începere imediată, contract de muncă oficial în Germania, loc de muncă pe termen lung"
+    ]
+   },
+   "sq": {
+    "t": "Shofer kamioni C+E (m/f/d) – transport ushqimesh, 5 vende",
+    "p": [
+     "3.000 € bruto paga bazë në muaj plus 14–26 € dieta",
+     "Linja një- dhe disaditore në transportin e ushqimeve me gjysmërimorkio dhe kamion Jumbo, herë pas here ngarkim dhe shkarkim",
+     "40 orë në javë: 5 ditë pune dhe 2 ditë pushim, punë nga e hëna në të diel sipas orarit",
+     "Kushtet: patentë C+E, Kodi 95, kartë tahografi e vlefshme, njohuri të gjermanishtes ose anglishtes, gatishmëri për punë me turne dhe në fundjavë",
+     "Përvoja në transportin e ushqimeve është përparësi",
+     "Kërkohen 5 shoferë – fillim menjëherë, kontratë pune zyrtare në Gjermani, punë afatgjatë"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kamiona C+E (m/ž/d) – prevoz hrane, 5 mjesta",
+    "p": [
+     "3.000 € bruto osnovna plata mjesečno plus 14–26 € dnevnice",
+     "Jednodnevne i višednevne ture u prevozu hrane sa šleperom i jumbo tandemom, povremeno utovar i istovar",
+     "40 sati sedmično: 5 radnih i 2 slobodna dana u sedmici, rad pon–ned po rasporedu",
+     "Uslovi: vozačka C+E, kod 95, važeća kartica vozača, znanje njemačkog ili engleskog, spremnost na rad u smjenama i vikendom",
+     "Iskustvo u prevozu hrane je prednost",
+     "Tražimo 5 vozača – početak odmah, zvaničan ugovor o radu u Njemačkoj, dugoročan posao"
+    ]
+   }
+  },
+  "lkw-c-adr-nahverkehr-haan": {
+   "stand": "fdcf45b7ac",
+   "en": {
+    "t": "C+E truck driver with ADR (m/f/d) – local routes, Mon–Fri",
+    "p": [
+     "Local routes from Haan, dangerous goods (ADR)",
+     "€2,700 to €3,200 net per month (tax class 1), Saturday work is paid extra",
+     "Monday to Friday, about 10 hours a day",
+     "Requirements: C+E licence, valid ADR certificate, German at least B1",
+     "Only for applicants who live near Haan – no accommodation, you organise your own way to work",
+     "Start immediately – official employment contract, pay on time, long-term cooperation"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca ciężarówki C+E z ADR (m/k/d) – ruch lokalny, pon.–pt.",
+    "p": [
+     "Trasy lokalne z Haan, przewóz towarów niebezpiecznych (ADR)",
+     "2700 do 3200 € netto miesięcznie (klasa podatkowa 1), praca w soboty dodatkowo płatna",
+     "Od poniedziałku do piątku, ok. 10 godzin dziennie",
+     "Wymagania: prawo jazdy C+E, ważne zaświadczenie ADR, niemiecki co najmniej B1",
+     "Tylko dla osób mieszkających w pobliżu Haan – bez zakwaterowania, dojazd we własnym zakresie",
+     "Start od zaraz – legalna umowa o pracę, wypłata na czas, długa współpraca"
+    ]
+   },
+   "ro": {
+    "t": "Șofer camion C+E cu ADR (m/f/d) – trafic local, luni–vineri",
+    "p": [
+     "Trafic local din Haan, transport de mărfuri periculoase (ADR)",
+     "2.700–3.200 € net pe lună (clasa de impozitare 1), munca de sâmbătă se plătește separat",
+     "Luni–vineri, cca 10 ore pe zi",
+     "Cerințe: permis C+E, certificat ADR valabil, germană minimum B1",
+     "Doar pentru candidați care locuiesc în apropiere de Haan – fără cazare, drumul până la serviciu pe cont propriu",
+     "Începere imediată – contract de muncă oficial, salariu plătit la timp, colaborare pe termen lung"
+    ]
+   },
+   "sq": {
+    "t": "Shofer kamioni C+E me ADR (m/f/d) – linja lokale, e hënë–e premte",
+    "p": [
+     "Linja lokale nga Haan, transport mallrash të rrezikshme (ADR)",
+     "2.700 deri 3.200 € neto në muaj (klasa tatimore 1), puna të shtunën paguhet shtesë",
+     "Nga e hëna në të premte, rreth 10 orë në ditë",
+     "Kushtet: patentë C+E, certifikatë ADR e vlefshme, gjermanisht të paktën B1",
+     "Vetëm për kandidatë që banojnë afër Haan – pa akomodim, rrugën deri në punë e organizon vetë",
+     "Fillim menjëherë – kontratë pune zyrtare, pagë në kohë, bashkëpunim afatgjatë"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kamiona C+E sa ADR-om (m/ž/d) – lokalni prevoz, pon–pet",
+    "p": [
+     "Lokalni prevoz iz Haana, prevoz opasnih materija (ADR)",
+     "2.700 do 3.200 € neto mjesečno (poreska klasa 1), rad subotom se dodatno plaća",
+     "Od ponedjeljka do petka, oko 10 sati dnevno",
+     "Uslovi: vozačka C+E, važeći ADR certifikat, njemački najmanje B1",
+     "Samo za kandidate koji stanuju u blizini Haana – bez smještaja, dolazak na posao u vlastitoj organizaciji",
+     "Početak odmah – zvaničan ugovor o radu, redovna isplata plate, dugoročna saradnja"
+    ]
+   }
+  },
+  "lkw-c-adr-nahverkehr-kassel": {
+   "stand": "2b505279bd",
+   "en": {
+    "t": "Class C truck driver with ADR (m/f/d) – local routes, Mon–Fri",
+    "p": [
+     "Local routes from Kassel, dangerous goods (ADR)",
+     "€2,700 to €3,200 net per month (tax class 1), Saturday work is paid extra",
+     "Monday to Friday, about 10 hours a day",
+     "Requirements: class C licence, valid ADR certificate, German at least B1",
+     "Only for applicants who live near Kassel – no accommodation, you organise your own way to work",
+     "Start immediately – official employment contract, pay on time, long-term cooperation"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca ciężarówki kat. C z ADR (m/k/d) – ruch lokalny, pon.–pt.",
+    "p": [
+     "Trasy lokalne z Kassel, przewóz towarów niebezpiecznych (ADR)",
+     "2700 do 3200 € netto miesięcznie (klasa podatkowa 1), praca w soboty dodatkowo płatna",
+     "Od poniedziałku do piątku, ok. 10 godzin dziennie",
+     "Wymagania: prawo jazdy kat. C, ważne zaświadczenie ADR, niemiecki co najmniej B1",
+     "Tylko dla osób mieszkających w pobliżu Kassel – bez zakwaterowania, dojazd we własnym zakresie",
+     "Start od zaraz – legalna umowa o pracę, wypłata na czas, długa współpraca"
+    ]
+   },
+   "ro": {
+    "t": "Șofer camion categoria C cu ADR (m/f/d) – trafic local, luni–vineri",
+    "p": [
+     "Trafic local din Kassel, transport de mărfuri periculoase (ADR)",
+     "2.700–3.200 € net pe lună (clasa de impozitare 1), munca de sâmbătă se plătește separat",
+     "Luni–vineri, cca 10 ore pe zi",
+     "Cerințe: permis categoria C, certificat ADR valabil, germană minimum B1",
+     "Doar pentru candidați care locuiesc în apropiere de Kassel – fără cazare, drumul până la serviciu pe cont propriu",
+     "Începere imediată – contract de muncă oficial, salariu plătit la timp, colaborare pe termen lung"
+    ]
+   },
+   "sq": {
+    "t": "Shofer kamioni kategoria C me ADR (m/f/d) – linja lokale, e hënë–e premte",
+    "p": [
+     "Linja lokale nga Kassel, transport mallrash të rrezikshme (ADR)",
+     "2.700 deri 3.200 € neto në muaj (klasa tatimore 1), puna të shtunën paguhet shtesë",
+     "Nga e hëna në të premte, rreth 10 orë në ditë",
+     "Kushtet: patentë e kategorisë C, certifikatë ADR e vlefshme, gjermanisht të paktën B1",
+     "Vetëm për kandidatë që banojnë afër Kassel – pa akomodim, rrugën deri në punë e organizon vetë",
+     "Fillim menjëherë – kontratë pune zyrtare, pagë në kohë, bashkëpunim afatgjatë"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kamiona C kategorije sa ADR-om (m/ž/d) – lokalni prevoz, pon–pet",
+    "p": [
+     "Lokalni prevoz iz Kassela, prevoz opasnih materija (ADR)",
+     "2.700 do 3.200 € neto mjesečno (poreska klasa 1), rad subotom se dodatno plaća",
+     "Od ponedjeljka do petka, oko 10 sati dnevno",
+     "Uslovi: vozačka C kategorije, važeći ADR certifikat, njemački najmanje B1",
+     "Samo za kandidate koji stanuju u blizini Kassela – bez smještaja, dolazak na posao u vlastitoj organizaciji",
+     "Početak odmah – zvaničan ugovor o radu, redovna isplata plate, dugoročna saradnja"
+    ]
+   }
+  },
+  "lkw-ce-mittelrhein": {
+   "stand": "b86cdcc74e",
+   "en": {
+    "t": "C+E truck driver (m/f/d)",
+    "p": [
+     "€3,150 gross starting pay plus €28 expenses per day (also Mon and Fri), Saturday bonus €30, forklift bonus €22.50 per day",
+     "Mainly Germany, partly Benelux, Austria, Switzerland, Denmark, Norway, Czechia – empties, packaging, windows, drinks, automotive",
+     "25–32 days of holiday, holiday pay €360, Christmas bonus up to €525",
+     "40-hour week, no shift work, overtime is compensated with time off",
+     "EU applicants welcome even without German – help with exchanging your licence and with the work permit (depending on your situation)"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca ciężarówki C+E (m/k/d)",
+    "p": [
+     "3150 € brutto na start plus 28 € diety dziennie (także w poniedziałki i piątki), dodatek za sobotę 30 €, dodatek za wózek widłowy 22,50 € dziennie",
+     "Głównie Niemcy, częściowo Beneluks, Austria, Szwajcaria, Dania, Norwegia, Czechy – puste opakowania zwrotne, opakowania, okna, napoje, motoryzacja",
+     "25–32 dni urlopu, dodatek urlopowy 360 €, premia świąteczna do 525 €",
+     "40 godzin tygodniowo, bez pracy zmianowej, nadgodziny do odbioru w czasie wolnym",
+     "Kandydaci z UE mile widziani także bez niemieckiego – pomoc przy wymianie prawa jazdy i pozwoleniu na pracę (zależnie od sytuacji)"
+    ]
+   },
+   "ro": {
+    "t": "Șofer camion C+E (m/f/d)",
+    "p": [
+     "3.150 € brut salariu de început plus diurnă 28 € pe zi (și lunea și vinerea), supliment de sâmbătă 30 €, supliment stivuitor 22,50 € pe zi",
+     "În principal Germania, parțial Benelux, Austria, Elveția, Danemarca, Norvegia, Cehia – ambalaje goale, ambalaje, ferestre, băuturi, automotive",
+     "25–32 de zile de concediu, primă de vacanță 360 €, primă de Crăciun până la 525 €",
+     "40 de ore pe săptămână, fără ture, orele suplimentare se compensează cu timp liber",
+     "Candidații din UE sunt bineveniți și fără germană – ajutor la preschimbarea permisului și la permisul de muncă (în funcție de situație)"
+    ]
+   },
+   "sq": {
+    "t": "Shofer kamioni C+E (m/f/d)",
+    "p": [
+     "3.150 € bruto paga fillestare plus 28 € dieta në ditë (edhe të hënën dhe të premten), shtesë për të shtunën 30 €, shtesë për pirunin 22,50 € në ditë",
+     "Kryesisht Gjermani, pjesërisht Beneluks, Austri, Zvicër, Danimarkë, Norvegji, Çeki – ambalazhe bosh, paketime, dritare, pije, automobilistikë",
+     "25–32 ditë pushim, shtesë pushimi 360 €, shtesë për Krishtlindje deri 525 €",
+     "40 orë në javë, pa turne, orët shtesë kompensohen me kohë të lirë",
+     "Kandidatët nga BE janë të mirëpritur edhe pa gjermanisht – ndihmë për këmbimin e patentës dhe lejen e punës (sipas kushteve)"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kamiona C+E (m/ž/d)",
+    "p": [
+     "3.150 € bruto početna plata plus 28 € dnevnica po danu (i ponedjeljkom i petkom), dodatak za subotu 30 €, dodatak za viljuškar 22,50 € po danu",
+     "Uglavnom Njemačka, djelimično Beneluks, Austrija, Švicarska, Danska, Norveška, Češka – povratna ambalaža, ambalaža, prozori, pića, autoindustrija",
+     "25–32 dana godišnjeg odmora, regres 360 €, božićnica do 525 €",
+     "40 sati sedmično, bez smjenskog rada, prekovremeni sati se nadoknađuju slobodnim vremenom",
+     "Kandidati iz EU dobrodošli i bez znanja njemačkog – pomoć oko zamjene vozačke i radne dozvole (zavisno od uslova)"
+    ]
+   }
+  },
+  "zusteller-b-bundesweit": {
+   "stand": "52eb416932",
+   "en": {
+    "t": "Delivery driver class B (m/f/d)",
+    "p": [
+     "Class B licence",
+     "Parcel delivery for delivery partners in the Amazon network",
+     "Several customers"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca dostawca kat. B (m/k/d)",
+    "p": [
+     "Prawo jazdy kat. B",
+     "Dostarczanie paczek dla partnerów dostawczych w sieci Amazon",
+     "Kilku klientów"
+    ]
+   },
+   "ro": {
+    "t": "Șofer livrări categoria B (m/f/d)",
+    "p": [
+     "Permis categoria B",
+     "Livrare de colete pentru parteneri de livrare din rețeaua Amazon",
+     "Mai mulți clienți"
+    ]
+   },
+   "sq": {
+    "t": "Shofer shpërndarës kategoria B (m/f/d)",
+    "p": [
+     "Patentë e kategorisë B",
+     "Shpërndarje pakosh për partnerë dërgesash në rrjetin Amazon",
+     "Disa klientë"
+    ]
+   },
+   "bs": {
+    "t": "Vozač dostavljač B kategorije (m/ž/d)",
+    "p": [
+     "Vozačka dozvola B kategorije",
+     "Dostava paketa za partnere u Amazonovoj mreži",
+     "Više klijenata"
+    ]
+   }
+  },
+  "busfahrer-d-schwaben": {
+   "stand": "10842a3930",
+   "en": {
+    "t": "Bus driver D/DE (m/f/d)",
+    "p": [
+     "D licence + Code 95",
+     "German A2, better B1",
+     "Help with visa and recognition"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca autobusu D/D+E (m/k/d)",
+    "p": [
+     "Prawo jazdy D + kod 95",
+     "Niemiecki A2, najlepiej B1",
+     "Pomoc przy wizie i uznaniu kwalifikacji"
+    ]
+   },
+   "ro": {
+    "t": "Șofer autobuz D/DE (m/f/d)",
+    "p": [
+     "Permis D + cod 95",
+     "Germană A2, preferabil B1",
+     "Ajutor cu viza și cu recunoașterea calificării"
+    ]
+   },
+   "sq": {
+    "t": "Shofer autobusi D/DE (m/f/d)",
+    "p": [
+     "Patentë D + Kodi 95",
+     "Gjermanisht A2, më mirë B1",
+     "Ndihmë për vizën dhe njohjen e kualifikimit"
+    ]
+   },
+   "bs": {
+    "t": "Vozač autobusa D/DE (m/ž/d)",
+    "p": [
+     "Vozačka D + kod 95",
+     "Njemački A2, bolje B1",
+     "Pomoć oko vize i priznavanja kvalifikacije"
+    ]
+   }
+  },
+  "lkw-ce-polen": {
+   "stand": "ec8da3d537",
+   "en": {
+    "t": "C+E truck driver (m/f/d)",
+    "p": [
+     "C+E + Code 95",
+     "For transport companies in Poland"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca ciężarówki C+E (m/k/d)",
+    "p": [
+     "C+E + kod 95",
+     "Dla firm transportowych w Polsce"
+    ]
+   },
+   "ro": {
+    "t": "Șofer camion C+E (m/f/d)",
+    "p": [
+     "C+E + cod 95",
+     "Pentru firme de transport din Polonia"
+    ]
+   },
+   "sq": {
+    "t": "Shofer kamioni C+E (m/f/d)",
+    "p": [
+     "C+E + Kodi 95",
+     "Për kompani transporti në Poloni"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kamiona C+E (m/ž/d)",
+    "p": [
+     "C+E + kod 95",
+     "Za transportne firme u Poljskoj"
+    ]
+   }
+  },
+  "lkw-ce-nahverkehr-knuellwald": {
+   "stand": "95c19d6bea",
+   "en": {
+    "t": "C+E truck driver, local routes (m/f/d) – permanent night shift",
+    "p": [
+     "About €3,000 net per month including expenses (tax class 1)",
+     "Mon–Fri 22:00–07:00, overtime is paid",
+     "Alternative shift 15:00–00:00 with €200 net more per month: collect VW parts and deliver them to VW dealerships at night",
+     "Accommodation possible, about €400–450 per month",
+     "Employed directly by the employer",
+     "Good German needed for the alternative shift"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca C+E, ruch lokalny (m/k/d) – stała nocna zmiana",
+    "p": [
+     "Ok. 3000 € netto miesięcznie razem z dietami (klasa podatkowa 1)",
+     "Pon.–pt. 22:00–07:00, nadgodziny płatne",
+     "Alternatywna zmiana 15:00–00:00, 200 € netto więcej miesięcznie: odbiór części VW i nocna dostawa do salonów VW",
+     "Możliwe zakwaterowanie, ok. 400–450 € miesięcznie",
+     "Zatrudnienie bezpośrednio u pracodawcy",
+     "Na alternatywną zmianę potrzebny dobry niemiecki"
+    ]
+   },
+   "ro": {
+    "t": "Șofer C+E, trafic local (m/f/d) – tură permanentă de noapte",
+    "p": [
+     "Cca 3.000 € net pe lună, inclusiv diurna (clasa de impozitare 1)",
+     "Luni–vineri 22:00–07:00, orele suplimentare se plătesc",
+     "Tură alternativă 15:00–00:00 cu 200 € net în plus pe lună: ridici piese VW și le livrezi noaptea la reprezentanțe VW",
+     "Cazare posibilă, cca 400–450 € pe lună",
+     "Angajare directă la angajator",
+     "Germană bună pentru tura alternativă"
+    ]
+   },
+   "sq": {
+    "t": "Shofer C+E, linja lokale (m/f/d) – turn i përhershëm nate",
+    "p": [
+     "Rreth 3.000 € neto në muaj, përfshirë dietat (klasa tatimore 1)",
+     "E hënë–e premte 22:00–07:00, orët shtesë paguhen",
+     "Turn alternativ 15:00–00:00 me 200 € neto më shumë në muaj: merr pjesë VW dhe i dorëzon natën te koncesionarët VW",
+     "Akomodim i mundshëm, rreth 400–450 € në muaj",
+     "Punësim direkt te punëdhënësi",
+     "Gjermanisht e mirë për turnin alternativ"
+    ]
+   },
+   "bs": {
+    "t": "Vozač C+E, lokalni prevoz (m/ž/d) – stalna noćna smjena",
+    "p": [
+     "Oko 3.000 € neto mjesečno uključujući dnevnice (poreska klasa 1)",
+     "Pon–pet 22:00–07:00, prekovremeni sati se plaćaju",
+     "Alternativna smjena 15:00–00:00 sa 200 € neto više mjesečno: preuzimanje VW dijelova i noćna dostava u VW autokuće",
+     "Smještaj moguć, oko 400–450 € mjesečno",
+     "Direktno zaposlenje kod poslodavca",
+     "Dobro znanje njemačkog za alternativnu smjenu"
+    ]
+   }
+  },
+  "lkw-ce-nahverkehr-standorte": {
+   "stand": "ac22e44c78",
+   "en": {
+    "t": "C+E truck driver, local routes (m/f/d) – permanent night shift",
+    "p": [
+     "Daily transport tours on local routes",
+     "Permanent night shift, start immediately",
+     "Conditions are shared for each location",
+     "Accommodation can be provided if needed",
+     "Please state your preferred location when you apply"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca C+E, ruch lokalny (m/k/d) – stała nocna zmiana",
+    "p": [
+     "Codzienne trasy w ruchu lokalnym",
+     "Stała nocna zmiana, od zaraz",
+     "Warunki podajemy osobno dla każdej lokalizacji",
+     "W razie potrzeby możliwe zakwaterowanie",
+     "W zgłoszeniu podaj wybraną lokalizację"
+    ]
+   },
+   "ro": {
+    "t": "Șofer C+E, trafic local (m/f/d) – tură permanentă de noapte",
+    "p": [
+     "Curse zilnice în trafic local",
+     "Tură permanentă de noapte, începere imediată",
+     "Condițiile se comunică pentru fiecare locație",
+     "La nevoie se poate oferi cazare",
+     "Te rugăm să menționezi în candidatură locația dorită"
+    ]
+   },
+   "sq": {
+    "t": "Shofer C+E, linja lokale (m/f/d) – turn i përhershëm nate",
+    "p": [
+     "Linja të përditshme në trafik lokal",
+     "Turn i përhershëm nate, nga tani",
+     "Kushtet njoftohen për çdo vendndodhje",
+     "Sipas nevojës mund të ofrohet akomodim",
+     "Te aplikimi shkruaj vendndodhjen që dëshiron"
+    ]
+   },
+   "bs": {
+    "t": "Vozač C+E, lokalni prevoz (m/ž/d) – stalna noćna smjena",
+    "p": [
+     "Svakodnevne ture u lokalnom prevozu",
+     "Stalna noćna smjena, odmah",
+     "Uslovi se saopštavaju za svaku lokaciju",
+     "Po potrebi se može obezbijediti smještaj",
+     "U prijavi navedi željenu lokaciju"
+    ]
+   }
+  },
+  "transportfahrer-b-berlin": {
+   "stand": "86e54bda66",
+   "en": {
+    "t": "Van driver class B (m/f/d) – parcel delivery",
+    "p": [
+     "Parcel delivery for Amazon",
+     "€16.80 gross per hour plus €14 net expenses per day",
+     "Accommodation can be provided",
+     "Start immediately",
+     "Only with the right to work in Germany"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca busa kat. B (m/k/d) – dostarczanie paczek",
+    "p": [
+     "Dostarczanie paczek dla Amazon",
+     "16,80 € brutto za godzinę plus 14 € netto diety dziennie",
+     "Możliwe zakwaterowanie",
+     "Start od zaraz",
+     "Tylko z prawem do pracy w Niemczech"
+    ]
+   },
+   "ro": {
+    "t": "Șofer dubă categoria B (m/f/d) – livrare de colete",
+    "p": [
+     "Livrare de colete pentru Amazon",
+     "16,80 € brut pe oră plus diurnă 14 € net pe zi",
+     "Se poate oferi cazare",
+     "Începere imediată",
+     "Doar cu drept de muncă valabil în Germania"
+    ]
+   },
+   "sq": {
+    "t": "Shofer furgoni kategoria B (m/f/d) – shpërndarje pakosh",
+    "p": [
+     "Shpërndarje pakosh për Amazon",
+     "16,80 € bruto në orë plus 14 € neto dieta në ditë",
+     "Mund të ofrohet akomodim",
+     "Fillim menjëherë",
+     "Apliko vetëm me leje pune të vlefshme"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kombija B kategorije (m/ž/d) – dostava paketa",
+    "p": [
+     "Dostava paketa za Amazon",
+     "16,80 € bruto po satu plus 14 € neto dnevnica po danu",
+     "Smještaj se može obezbijediti",
+     "Početak odmah",
+     "Prijava samo s važećom radnom dozvolom"
+    ]
+   }
+  },
+  "lkw-ce-montage-nuernberg": {
+   "stand": "c58f231dda",
+   "en": {
+    "t": "C+E truck driver & crash barrier installer (m/f/d)",
+    "p": [
+     "Main job: installing crash barriers, plus truck driving (C+E)",
+     "Starting pay from €20 per hour",
+     "Plus expenses, holiday pay and Christmas bonus",
+     "Accommodation can be provided",
+     "Start immediately – only with valid EU documents"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca C+E i monter barier drogowych (m/k/d)",
+    "p": [
+     "Główne zadanie: montaż barier drogowych, dodatkowo jazda ciężarówką (C+E)",
+     "Stawka na start od 20 € za godzinę",
+     "Plus diety, dodatek urlopowy i premia świąteczna",
+     "Możliwe zakwaterowanie",
+     "Od zaraz – tylko z ważnymi dokumentami UE"
+    ]
+   },
+   "ro": {
+    "t": "Șofer C+E și montator parapete rutiere (m/f/d)",
+    "p": [
+     "Activitate principală: montaj de parapete rutiere, pe lângă condus camion (C+E)",
+     "Salariu de început de la 20 € pe oră",
+     "Plus diurnă, primă de vacanță și primă de Crăciun",
+     "Se poate oferi cazare",
+     "Începere imediată – doar cu documente UE valabile"
+    ]
+   },
+   "sq": {
+    "t": "Shofer C+E dhe montues barrierash rrugore (m/f/d)",
+    "p": [
+     "Puna kryesore: montim barrierash mbrojtëse në rrugë, krahas saj ngasje kamioni (C+E)",
+     "Paga fillestare nga 20 € në orë",
+     "Plus dieta, shtesë pushimi dhe shtesë për Krishtlindje",
+     "Mund të ofrohet akomodim",
+     "Nga tani – vetëm me dokumente të vlefshme të BE-së"
+    ]
+   },
+   "bs": {
+    "t": "Vozač C+E i monter zaštitnih ograda (m/ž/d)",
+    "p": [
+     "Glavni posao: montaža zaštitnih ograda na putevima, uz to vožnja kamiona (C+E)",
+     "Početna plata od 20 € po satu",
+     "Plus dnevnice, regres i božićnica",
+     "Smještaj se može obezbijediti",
+     "Odmah – samo s važećim dokumentima EU"
+    ]
+   }
+  },
+  "transportfahrer-b-neubrandenburg": {
+   "stand": "203eda1a75",
+   "en": {
+    "t": "Van driver class B (m/f/d) – parcel delivery, 10 jobs",
+    "p": [
+     "10 van drivers wanted – parcel delivery for Amazon",
+     "€16.20 gross per hour plus €14 expenses per day",
+     "6-day week",
+     "You can take the vehicle home",
+     "Accommodation in a shared double room for €400 per month",
+     "Only with the right to work in Germany"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca busa kat. B (m/k/d) – dostarczanie paczek, 10 miejsc",
+    "p": [
+     "Szukamy 10 kierowców – dostarczanie paczek dla Amazon",
+     "16,20 € brutto za godzinę plus 14 € diety dziennie",
+     "6 dni pracy w tygodniu",
+     "Możliwość zabierania auta do domu",
+     "Zakwaterowanie w pokoju dwuosobowym za 400 € miesięcznie",
+     "Tylko z prawem do pracy w Niemczech"
+    ]
+   },
+   "ro": {
+    "t": "Șofer dubă categoria B (m/f/d) – livrare de colete, 10 locuri",
+    "p": [
+     "Căutăm 10 șoferi – livrare de colete pentru Amazon",
+     "16,20 € brut pe oră plus diurnă 14 € pe zi",
+     "Săptămână de lucru de 6 zile",
+     "Poți lua mașina acasă",
+     "Cazare în cameră dublă pentru 400 € pe lună",
+     "Doar cu drept de muncă valabil în Germania"
+    ]
+   },
+   "sq": {
+    "t": "Shofer furgoni kategoria B (m/f/d) – shpërndarje pakosh, 10 vende",
+    "p": [
+     "Kërkohen 10 shoferë – shpërndarje pakosh për Amazon",
+     "16,20 € bruto në orë plus 14 € dieta në ditë",
+     "Javë pune 6-ditore",
+     "Mund ta marrësh mjetin në shtëpi",
+     "Akomodim në dhomë dyshe për 400 € në muaj",
+     "Apliko vetëm me leje pune të vlefshme"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kombija B kategorije (m/ž/d) – dostava paketa, 10 mjesta",
+    "p": [
+     "Tražimo 10 vozača – dostava paketa za Amazon",
+     "16,20 € bruto po satu plus 14 € dnevnica po danu",
+     "6 radnih dana sedmično",
+     "Vozilo možeš voziti kući",
+     "Smještaj u dvokrevetnoj sobi za 400 € mjesečno",
+     "Prijava samo s važećom radnom dozvolom"
+    ]
+   }
+  },
+  "lkw-ce-container-hannover": {
+   "stand": "33c830c0af",
+   "en": {
+    "t": "C+E truck driver (m/f/d) – container transport, several jobs",
+    "p": [
+     "Transport and delivery of containers in and around Hannover",
+     "Pay up to €3,500 net per month",
+     "Start around 06:00, finish around 17:00 every day – depending on orders",
+     "180 to 200 working hours per month",
+     "Work experience is an advantage",
+     "German is welcome but not required",
+     "Secure, long-term job"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca ciężarówki C+E (m/k/d) – transport kontenerów, kilka miejsc",
+    "p": [
+     "Transport i dostawa kontenerów w Hanowerze i okolicy",
+     "Zarobki do 3500 € netto miesięcznie",
+     "Początek pracy codziennie ok. 06:00, koniec ok. 17:00 – zależnie od zleceń",
+     "180 do 200 godzin pracy miesięcznie",
+     "Doświadczenie zawodowe mile widziane",
+     "Niemiecki mile widziany, ale niekonieczny",
+     "Pewna praca na dłużej"
+    ]
+   },
+   "ro": {
+    "t": "Șofer camion C+E (m/f/d) – transport containere, mai multe locuri",
+    "p": [
+     "Transport și livrare de containere în Hanovra și împrejurimi",
+     "Câștig până la 3.500 € net pe lună",
+     "Începi zilnic pe la 06:00, termini pe la 17:00 – în funcție de comenzi",
+     "180–200 de ore de lucru pe lună",
+     "Experiența profesională este un avantaj",
+     "Germana este de dorit, dar nu obligatorie",
+     "Loc de muncă sigur, pe termen lung"
+    ]
+   },
+   "sq": {
+    "t": "Shofer kamioni C+E (m/f/d) – transport kontejnerësh, disa vende",
+    "p": [
+     "Transport dhe dorëzim kontejnerësh në Hannover dhe rrethinë",
+     "Fitim deri 3.500 € neto në muaj",
+     "Puna fillon çdo ditë rreth orës 06:00 dhe mbaron rreth 17:00 – sipas porosive",
+     "180 deri 200 orë pune në muaj",
+     "Përvoja e punës është përparësi",
+     "Gjermanishtja është e dëshirueshme, por jo e detyrueshme",
+     "Vend pune i sigurt dhe afatgjatë"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kamiona C+E (m/ž/d) – prevoz kontejnera, više mjesta",
+    "p": [
+     "Prevoz i isporuka kontejnera u Hannoveru i okolini",
+     "Zarada do 3.500 € neto mjesečno",
+     "Početak rada svaki dan oko 06:00, kraj oko 17:00 – zavisno od naloga",
+     "180 do 200 radnih sati mjesečno",
+     "Radno iskustvo je prednost",
+     "Znanje njemačkog poželjno, ali nije obavezno",
+     "Siguran, dugoročan posao"
+    ]
+   }
+  },
+  "lkw-c-nahverkehr-koeln": {
+   "stand": "728ab579b1",
+   "en": {
+    "t": "Truck driver class C (m/f/d) – local routes, Mon–Fri",
+    "p": [
+     "Local routes in Cologne",
+     "€2,400 to €2,600 net per month",
+     "Monday to Friday, regular working days",
+     "You can start immediately",
+     "German or Turkish language skills",
+     "Long-term prospects"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca ciężarówki kat. C (m/k/d) – ruch lokalny, pon.–pt.",
+    "p": [
+     "Ruch lokalny w Kolonii",
+     "2400 do 2600 € netto miesięcznie",
+     "Od poniedziałku do piątku, stałe dni pracy",
+     "Możliwy start od zaraz",
+     "Znajomość niemieckiego lub tureckiego",
+     "Praca na dłużej"
+    ]
+   },
+   "ro": {
+    "t": "Șofer camion categoria C (m/f/d) – trafic local, luni–vineri",
+    "p": [
+     "Trafic local în Köln",
+     "2.400–2.600 € net pe lună",
+     "Luni–vineri, zile de lucru fixe",
+     "Poți începe imediat",
+     "Cunoștințe de germană sau turcă",
+     "Perspectivă pe termen lung"
+    ]
+   },
+   "sq": {
+    "t": "Shofer kamioni kategoria C (m/f/d) – linja lokale, e hënë–e premte",
+    "p": [
+     "Linja lokale në Köln",
+     "2.400 deri 2.600 € neto në muaj",
+     "Nga e hëna në të premte, ditë pune të rregullta",
+     "Mund të fillosh menjëherë",
+     "Njohuri të gjermanishtes ose turqishtes",
+     "Perspektivë afatgjatë"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kamiona C kategorije (m/ž/d) – lokalni prevoz, pon–pet",
+    "p": [
+     "Lokalni prevoz u Kölnu",
+     "2.400 do 2.600 € neto mjesečno",
+     "Od ponedjeljka do petka, redovni radni dani",
+     "Početak moguć odmah",
+     "Znanje njemačkog ili turskog",
+     "Dugoročna perspektiva"
+    ]
+   }
+  },
+  "transportfahrer-b-bremen": {
+   "stand": "28371ebcfe",
+   "en": {
+    "t": "Van driver class B (m/f/d) – 20 jobs",
+    "p": [
+     "€15.70 gross per hour",
+     "Tax-free expenses: €12 per full working day from 21 working days per month (15–20 days: €6), always €12 in the first month",
+     "Reliability bonus: €100 gross per month",
+     "Telematics bonus for safe driving: up to €100 gross per month",
+     "You can take the vehicle home",
+     "Accommodation can be provided",
+     "Class B licence and police clearance certificate required"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca busa kat. B (m/k/d) – 20 miejsc",
+    "p": [
+     "15,70 € brutto za godzinę",
+     "Diety bez podatku: 12 € za pełny dzień pracy od 21 dni pracy w miesiącu (15–20 dni: 6 €), w pierwszym miesiącu zawsze 12 €",
+     "Premia za solidność: 100 € brutto miesięcznie",
+     "Premia telematyczna za bezpieczną jazdę: do 100 € brutto miesięcznie",
+     "Możliwość zabierania auta do domu",
+     "Możliwe zakwaterowanie",
+     "Wymagane prawo jazdy kat. B i zaświadczenie o niekaralności"
+    ]
+   },
+   "ro": {
+    "t": "Șofer dubă categoria B (m/f/d) – 20 de locuri",
+    "p": [
+     "15,70 € brut pe oră",
+     "Diurnă neimpozabilă: 12 € pe zi întreagă de lucru de la 21 de zile lucrate pe lună (15–20 de zile: 6 €), în prima lună mereu 12 €",
+     "Primă de seriozitate: 100 € brut pe lună",
+     "Bonus telematic pentru condus sigur: până la 100 € brut pe lună",
+     "Poți lua mașina acasă",
+     "Se poate oferi cazare",
+     "Necesare: permis categoria B și cazier judiciar"
+    ]
+   },
+   "sq": {
+    "t": "Shofer furgoni kategoria B (m/f/d) – 20 vende",
+    "p": [
+     "15,70 € bruto në orë",
+     "Dieta pa tatim: 12 € për ditë të plotë pune nga 21 ditë pune në muaj (15–20 ditë: 6 €), në muajin e parë gjithmonë 12 €",
+     "Shpërblim për besueshmëri: 100 € bruto në muaj",
+     "Bonus telematik për ngasje të sigurt: deri 100 € bruto në muaj",
+     "Mund ta marrësh mjetin në shtëpi",
+     "Mund të ofrohet akomodim",
+     "Kërkohet patentë e kategorisë B dhe dëshmi penaliteti"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kombija B kategorije (m/ž/d) – 20 mjesta",
+    "p": [
+     "15,70 € bruto po satu",
+     "Neoporezive dnevnice: 12 € po punom radnom danu od 21 radnog dana mjesečno (15–20 dana: 6 €), u prvom mjesecu uvijek 12 €",
+     "Premija za pouzdanost: 100 € bruto mjesečno",
+     "Telematski bonus za sigurnu vožnju: do 100 € bruto mjesečno",
+     "Vozilo možeš voziti kući",
+     "Smještaj se može obezbijediti",
+     "Potrebna vozačka B kategorije i uvjerenje o nekažnjavanju"
+    ]
+   }
+  },
+  "transportfahrer-b-salzgitter": {
+   "stand": "28371ebcfe",
+   "en": {
+    "t": "Van driver class B (m/f/d) – 20 jobs",
+    "p": [
+     "€15.70 gross per hour",
+     "Tax-free expenses: €12 per full working day from 21 working days per month (15–20 days: €6), always €12 in the first month",
+     "Reliability bonus: €100 gross per month",
+     "Telematics bonus for safe driving: up to €100 gross per month",
+     "You can take the vehicle home",
+     "Accommodation can be provided",
+     "Class B licence and police clearance certificate required"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca busa kat. B (m/k/d) – 20 miejsc",
+    "p": [
+     "15,70 € brutto za godzinę",
+     "Diety bez podatku: 12 € za pełny dzień pracy od 21 dni pracy w miesiącu (15–20 dni: 6 €), w pierwszym miesiącu zawsze 12 €",
+     "Premia za solidność: 100 € brutto miesięcznie",
+     "Premia telematyczna za bezpieczną jazdę: do 100 € brutto miesięcznie",
+     "Możliwość zabierania auta do domu",
+     "Możliwe zakwaterowanie",
+     "Wymagane prawo jazdy kat. B i zaświadczenie o niekaralności"
+    ]
+   },
+   "ro": {
+    "t": "Șofer dubă categoria B (m/f/d) – 20 de locuri",
+    "p": [
+     "15,70 € brut pe oră",
+     "Diurnă neimpozabilă: 12 € pe zi întreagă de lucru de la 21 de zile lucrate pe lună (15–20 de zile: 6 €), în prima lună mereu 12 €",
+     "Primă de seriozitate: 100 € brut pe lună",
+     "Bonus telematic pentru condus sigur: până la 100 € brut pe lună",
+     "Poți lua mașina acasă",
+     "Se poate oferi cazare",
+     "Necesare: permis categoria B și cazier judiciar"
+    ]
+   },
+   "sq": {
+    "t": "Shofer furgoni kategoria B (m/f/d) – 20 vende",
+    "p": [
+     "15,70 € bruto në orë",
+     "Dieta pa tatim: 12 € për ditë të plotë pune nga 21 ditë pune në muaj (15–20 ditë: 6 €), në muajin e parë gjithmonë 12 €",
+     "Shpërblim për besueshmëri: 100 € bruto në muaj",
+     "Bonus telematik për ngasje të sigurt: deri 100 € bruto në muaj",
+     "Mund ta marrësh mjetin në shtëpi",
+     "Mund të ofrohet akomodim",
+     "Kërkohet patentë e kategorisë B dhe dëshmi penaliteti"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kombija B kategorije (m/ž/d) – 20 mjesta",
+    "p": [
+     "15,70 € bruto po satu",
+     "Neoporezive dnevnice: 12 € po punom radnom danu od 21 radnog dana mjesečno (15–20 dana: 6 €), u prvom mjesecu uvijek 12 €",
+     "Premija za pouzdanost: 100 € bruto mjesečno",
+     "Telematski bonus za sigurnu vožnju: do 100 € bruto mjesečno",
+     "Vozilo možeš voziti kući",
+     "Smještaj se može obezbijediti",
+     "Potrebna vozačka B kategorije i uvjerenje o nekažnjavanju"
+    ]
+   }
+  },
+  "lkw-c-nahverkehr-ginsheim": {
+   "stand": "d92bcf5436",
+   "en": {
+    "t": "Truck driver C/C+E (m/f/d) – local routes, fixed tours",
+    "p": [
+     "€3,000 gross flat per month – including every second Saturday",
+     "Work at night or in the early morning, tours max. 5–7 hours, the truck is pre-loaded",
+     "Fixed tours: the same customers every day on local routes, permanent job",
+     "40 hours per week on average, 24 days of holiday",
+     "Accommodation in Mainz possible (your share €15 per day) – German not required",
+     "Requirement: right to work in Germany without a visa procedure (e.g. EU/EEA citizenship) – start now or in January 2027"
+    ]
+   },
+   "pl": {
+    "t": "Kierowca ciężarówki C/C+E (m/k/d) – ruch lokalny, stałe trasy",
+    "p": [
+     "3000 € brutto ryczałtem miesięcznie – w tym co druga sobota",
+     "Praca w nocy lub wcześnie rano, trasy maks. 5–7 godzin, pojazd jest już załadowany",
+     "Stałe trasy: codziennie ci sami klienci w ruchu lokalnym, stała praca",
+     "Średnio 40 godzin tygodniowo, 24 dni urlopu",
+     "Możliwe zakwaterowanie w Moguncji (udział własny 15 € dziennie) – niemiecki niekonieczny",
+     "Wymagane: prawo do pracy w Niemczech bez procedury wizowej (np. obywatelstwo UE/EOG) – start od zaraz lub w styczniu 2027"
+    ]
+   },
+   "ro": {
+    "t": "Șofer camion C/C+E (m/f/d) – trafic local, trasee fixe",
+    "p": [
+     "3.000 € brut fix pe lună – inclusiv o sâmbătă din două",
+     "Program noaptea sau dimineața devreme, curse de max. 5–7 ore, camionul este deja încărcat",
+     "Trasee fixe: zilnic aceiași clienți în trafic local, loc de muncă stabil",
+     "În medie 40 de ore pe săptămână, 24 de zile de concediu",
+     "Cazare posibilă în Mainz (contribuție proprie 15 € pe zi) – germana nu este obligatorie",
+     "Condiție: drept de muncă în Germania fără procedură de viză (de ex. cetățenie UE/SEE) – începere imediată sau în ianuarie 2027"
+    ]
+   },
+   "sq": {
+    "t": "Shofer kamioni C/C+E (m/f/d) – linja lokale, rrugë fikse",
+    "p": [
+     "3.000 € bruto fikse në muaj – përfshirë çdo të shtunë të dytë",
+     "Punë natën ose herët në mëngjes, linja maks. 5–7 orë, kamioni është i ngarkuar paraprakisht",
+     "Rrugë fikse: çdo ditë të njëjtët klientë në linja lokale, vend pune i përhershëm",
+     "Mesatarisht 40 orë në javë, 24 ditë pushim",
+     "Akomodim i mundshëm në Mainz (pjesa jote 15 € në ditë) – gjermanishtja nuk është e detyrueshme",
+     "Kusht: e drejtë pune në Gjermani pa procedurë vize (p.sh. shtetësi BE/ZEE) – fillim tani ose në janar 2027"
+    ]
+   },
+   "bs": {
+    "t": "Vozač kamiona C/C+E (m/ž/d) – lokalni prevoz, stalne ture",
+    "p": [
+     "3.000 € bruto paušalno mjesečno – uključujući svaku drugu subotu",
+     "Rad noću ili rano ujutro, ture maks. 5–7 sati, vozilo je već utovareno",
+     "Stalne ture: svaki dan isti kupci u lokalnom prevozu, trajan posao",
+     "U prosjeku 40 sati sedmično, 24 dana godišnjeg odmora",
+     "Smještaj u Mainzu moguć (vlastito učešće 15 € po danu) – njemački nije obavezan",
+     "Uslov: pravo na rad u Njemačkoj bez viznog postupka (npr. državljanstvo EU/EEP) – početak odmah ili u januaru 2027"
+    ]
+   }
+  }
+ }
+}
