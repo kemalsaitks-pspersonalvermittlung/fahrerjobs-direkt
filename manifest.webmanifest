@@ -8,8 +8,8 @@
  "id": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#050506",
- "theme_color": "#050506",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
  "categories": [
   "business",
   "productivity"
