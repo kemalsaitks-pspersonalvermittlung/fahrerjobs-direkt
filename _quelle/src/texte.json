@@ -5462,6 +5462,20 @@
 "ro": "Previzualizarea indicatorului",
 "sq": "Pamja paraprake e tabelës",
 "bs": "Pregled vaše table"
+},
+"<1>Kein Abo nötig.</1> Den Fahrer-Pool für 149 € im Monat buchen Sie nur, wenn Sie selbst in den Profilen suchen möchten.": {
+"en": "<1>No subscription needed.</1> You only book the driver pool for €149 per month if you want to search the profiles yourself.",
+"pl": "<1>Bez abonamentu.</1> Bazę kierowców za 149 € miesięcznie zamawiają Państwo tylko wtedy, gdy chcą Państwo samodzielnie przeglądać profile.",
+"ro": "<1>Nu este nevoie de abonament.</1> Vă abonați la Baza de șoferi, cu 149 € pe lună, doar dacă doriți să căutați singuri în profiluri.",
+"sq": "<1>Nuk nevojitet abonim.</1> Bazën e shoferëve për 149 € në muaj e porositni vetëm nëse doni të kërkoni vetë në profile.",
+"bs": "<1>Pretplata nije potrebna.</1> Bazu vozača za 149 € mjesečno naručujete samo ako želite sami pretraživati profile."
+},
+"Für die Direktvermittlung brauchen Sie dieses Abo nicht.": {
+"en": "You do not need this subscription for direct placement.",
+"pl": "Do bezpośredniego pośrednictwa ten abonament nie jest potrzebny.",
+"ro": "Pentru intermedierea directă nu aveți nevoie de acest abonament.",
+"sq": "Për ndërmjetësimin direkt nuk ju nevojitet ky abonim.",
+"bs": "Za direktno posredovanje ova pretplata vam nije potrebna."
 }
 }
 }

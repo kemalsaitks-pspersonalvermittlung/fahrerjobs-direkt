@@ -556,6 +556,7 @@ def pricing():
 <a class="btn {'y' if key=='plus' else 'o'}" href="arbeitgeber.html?paket={key}#anzeige">Paket wählen</a></div>'''
     a = p["abo"]
     out += f'''</div><div class="abo"><div class="abo-l"><h3>Selbst im Fahrer-Pool suchen</h3><p class="lead">{a["kurz"]}</p>
+<p class="ohneabo">Für die Direktvermittlung brauchen Sie dieses Abo nicht.</p>
 <div class="bp-stack" aria-label="Beispiel eines Blindprofils">
 <div class="bp b3" aria-hidden="true"></div><div class="bp b2" aria-hidden="true"></div>
 <div class="bp b1"><div class="bp-h"><span class="bp-id">Fahrer B-0417</span><span class="bp-ex">Beispiel</span></div>
@@ -594,6 +595,7 @@ def vermittlung_block(l="de"):
 <div><h2>Wir suchen Ihren LKW-Fahrer</h2>
 <p class="lead">Den Arbeitsvertrag schließen Sie direkt mit dem Fahrer. Keine Zeitarbeit, keine Laufzeit.</p>
 <div class="vpreis"><div><small>Heute</small><b>0 €</b></div><div><small>Wenn der LKW-Fahrer bei Ihnen anfängt</small><b>{V["preis"]} €</b><small>zzgl. MwSt., je Fahrer</small></div></div>
+<p class="ohneabo"><b>Kein Abo nötig.</b> Den Fahrer-Pool für {CFG["preise"]["abo"]["preis"]} € im Monat buchen Sie nur, wenn Sie selbst in den Profilen suchen möchten.</p>
 <ol class="vablauf">
 <li><b>Sie nennen Ihren Bedarf.</b> Ort, Tour, Lohn und Start. Dauert 2 Minuten.</li>
 <li><b>Sie sehen passende Fahrer.</b> Haben wir einen, bekommen Sie sein anonymes Profil. Haben wir keinen, sagen wir es Ihnen und suchen weiter.</li>

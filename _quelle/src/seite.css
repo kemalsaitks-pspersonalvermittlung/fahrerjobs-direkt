@@ -76,3 +76,4 @@ body.mitten .nav:not(.s) .ls summary{background:rgba(255,255,255,.94);color:var(
 .pzw{margin:54px 0 6px;font-size:clamp(28px,3.2vw,42px);color:#fff}
 .psa-p{grid-template-columns:repeat(2,auto);justify-content:start;gap:10px 40px}.psa-p div:first-child b{color:var(--sig)}
 @media(max-width:420px){.vpreis{grid-template-columns:1fr}.vpreis>div+div{border-left:0;border-top:1.5px solid rgba(255,255,255,.22)}}
+.ohneabo{margin:0 0 24px;font-size:17px;line-height:1.5}.abo-l .ohneabo{margin:14px 0 0;font-weight:700}
