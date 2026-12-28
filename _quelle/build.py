@@ -279,7 +279,7 @@ def foot(p="", l="de", pfad="index.html"):
     return f'''<footer><div class="w"><div><a class="logo" href="{p}index.html">{LOGO}<span class="wm"><b>FAHRERJOBS</b> <b>DIREKT</b></span></a>
 <p style="max-width:420px">Das Stellenportal nur für Fahrer – LKW, Bus, Zustellung, Taxi, Krankentransport, Stapler, Bagger und Kran. Ein Angebot von PS Personalvermittlung, Sulzfeld.</p>
 <p>© {y} PS Personalvermittlung · Inhaber Kemalj Sait</p></div>
-<div><nav aria-label="Alle Seiten"><a href="{p}index.html#jobs">Jobs</a><a href="{p}lkw-fahrer-jobs.html">LKW-Fahrer Jobs</a><a href="{p}busfahrer-jobs.html">Busfahrer Jobs</a><a href="{p}zustellfahrer-jobs.html">Zustellfahrer Jobs</a><a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}schild.html">Ortsschild-Generator</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}werben.html">Werbung schalten</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a><a href="{p}kontakt.html">Kontakt</a><button type="button" class="lnk" data-cookie>Cookie-Einstellungen</button></nav>
+<div><nav aria-label="Alle Seiten"><a href="{p}index.html#jobs">Jobs</a><a href="{p}lkw-fahrer-jobs.html">LKW-Fahrer Jobs</a><a href="{p}busfahrer-jobs.html">Busfahrer Jobs</a><a href="{p}zustellfahrer-jobs.html">Zustellfahrer Jobs</a>{f'<a href="{p}empfehlen.html">Fahrer empfehlen</a>' if EMPF["aktiv"] else ""}<a href="{p}arbeitgeber.html">Arbeitgeber</a><a href="{p}schild.html">Ortsschild-Generator</a><a href="{p}impressum.html">Impressum</a><a href="{p}datenschutz.html">Datenschutz</a><a href="{p}werben.html">Werbung schalten</a><a href="{p}agb.html">AGB</a><a href="{p}zahlung.html">Zahlung &amp; Erstattung</a><a href="{p}visum/index.html">Visum-Lotse</a><a href="https://www.ps-personalvermittlung.de/">PS Personalvermittlung</a><a href="{p}kontakt.html">Kontakt</a><button type="button" class="lnk" data-cookie>Cookie-Einstellungen</button></nav>
 <p><a href="tel:{TEL.replace(' ','')}">{TEL}</a> · <a href="mailto:{MAIL}">{MAIL}</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></p><div class="soc">{social_links()}</div>{UE.fertig('<p class="lng">' + " · ".join(f'<a href="{w}{"" if x=="de" else x+"/"}{pfad}" hreflang="{x}" lang="{x}">{LNAME[x]}</a>' for x in LANGS) + "</p>")}</div></div>
 <div class="w pays"><span class="pl">Sicher bezahlen</span>{pay_badges()}<span class="pl">Für Fahrer immer kostenlos.</span></div>{UE.fertig(wa_fab(l))}</footer>
 <div class="ios" id="iosHint" hidden role="dialog" aria-label="App installieren"><div><b>App auf den Home-Bildschirm</b><p>Tippe unten auf <span class="sh" aria-label="Teilen">⬆︎</span> <b>Teilen</b> und dann auf <b>„Zum Home-Bildschirm“</b>.</p><button type="button" class="btn y" id="iosOk">Verstanden</button></div></div>''' + UE.fertig(foot_js(w))
@@ -427,6 +427,7 @@ def index(l="de"):
 <div class="phone" aria-hidden="true"><img src="bild/app.webp" width="560" height="1182" alt="" loading="lazy"></div>
 </div></section>
 
+{empfehlen_band()}
 <section class="himmel"><div class="w">
 <div class="sh"><h2>Was sich für Fahrer ändert</h2><p class="note">Maut, Führerschein, Visum und Arbeitsmarkt, kurz erklärt mit Quelle.</p></div>
 <div class="news">{news_cards(NEWS[:3])}</div>
@@ -545,6 +546,50 @@ def werben(l="de"):
 <p class="note" id="wpHint">Nach dem Absenden geht es direkt zur Zahlung. Monatlich kündbar. Wir prüfen Ihre Anzeige und schalten sie in der Regel am selben Werktag frei.</p></form>
 </div></section></main>
 <script>(function(){{var _t=function(s){{return(window.TXT||{{}})[s]||s}},q=new URLSearchParams(location.search),s=document.getElementById("wpPaket"),k=q.get("paket");if(k&&s&&s.querySelector('option[value="'+k+'"]'))s.value=k;if(q.get("gesendet")){{var o=document.getElementById("wpOk");o&&(o.hidden=false)}}var f=document.getElementById("wpForm"),ps=document.getElementById("wpPaket"),ad=document.getElementById("wpAd"),T=document.getElementById("wpT"),C=document.getElementById("wpCnt"),nx=document.getElementById("wpNext"),sb=document.getElementById("wpSub"),hn=document.getElementById("wpHint");function up(){{var b=ps.value==="beratung";ad.hidden=b;ad.querySelectorAll("[required]").forEach(function(x){{x.required=!b}});sb.textContent=b?_t("Beratung anfragen"):_t("Weiter zur Zahlung");hn.textContent=b?_t("Unverbindlich. Wir melden uns innerhalb eines Werktags."):_t("Nach dem Absenden geht es direkt zur Zahlung. Monatlich kündbar. Wir prüfen Ihre Anzeige und schalten sie in der Regel am selben Werktag frei.");nx.value=b?location.origin+location.pathname+"?gesendet=1#anfrage":new URL("danke-arbeitgeber.html?paket="+ps.value,location.href).href}}ps.addEventListener("change",up);up();T&&T.addEventListener("input",function(){{C.textContent=T.value.length+"/160"}});var d=document.getElementById("wpDemo"),i=document.getElementById("wpInfo");d&&d.addEventListener("click",function(){{var o=i.hidden;i.hidden=!o;d.setAttribute("aria-expanded",o);if(o)i.scrollIntoView({{behavior:"smooth",block:"nearest"}})}});}})();</script>''' + foot("", l, "werben.html")
+
+EMPF = CFG["empfehlung"]
+def empfehlen_band(p=""):
+    """Hinweis auf die Prämie: Startseite und Danke-Seite für Fahrer"""
+    if not EMPF["aktiv"]: return ""
+    return f'''<section class="empf-b"><div class="w"><div class="sign"><b>{EMPF["praemie"]} €</b><small>für deinen Tipp</small></div><div><h2>Kennst du einen guten Fahrer?</h2><p class="lead">Empfiehl ihn uns. Fängt er über uns an und ist nach {EMPF["tage"]} Tagen noch dabei, bekommst du {EMPF["praemie"]} €.</p></div><a class="btn y" href="{p}empfehlen.html">Fahrer empfehlen</a></div></section>'''
+def empfehlen(l="de"):
+    b, t = EMPF["praemie"], EMPF["tage"]
+    ziel = SITE + ("" if l == "de" else l + "/") + "index.html#bewerben"
+    wa = "https://wa.me/?text=" + urllib.parse.quote(UE.text("Hallo, hier findest du Fahrerjobs direkt beim Arbeitgeber. Die Bewerbung dauert 60 Sekunden und kostet nichts:", l, "empfehlen.html") + " " + ziel)
+    regeln = [f"Der Fahrer wird von uns vermittelt und arbeitet {t} Tage nach dem ersten Arbeitstag noch dort.",
+      f"Wir überweisen dir die {b} €, sobald die {t} Tage um sind und der Arbeitgeber unser Vermittlungshonorar bezahlt hat.",
+      "Deine Empfehlung ist bei uns, bevor sich der Fahrer bewirbt oder anders mit uns in Kontakt kommt. Empfehlen ihn mehrere, zählt die erste Empfehlung.",
+      "Stellt ein Arbeitgeber den Fahrer nur über eine bei uns gebuchte Stellenanzeige ein, gibt es keine Prämie. Dafür bekommen wir kein Vermittlungshonorar.",
+      "Mitmachen kann jeder ab 18 Jahren. Ausgenommen sind Empfehlungen für sich selbst, Arbeitgeber für eigene Stellen und Vermittler, die mit uns eine eigene Vereinbarung haben.",
+      "Ob der Fahrer eingestellt wird, entscheidet der Arbeitgeber. Einen Anspruch auf Vermittlung gibt es nicht.",
+      "Um die Versteuerung der Prämie kümmerst du dich selbst.",
+      "Wir können die Aktion für neue Empfehlungen jederzeit beenden. Für Empfehlungen, die dann schon bei uns sind, gelten diese Bedingungen weiter."]
+    return head(f"Fahrer empfehlen und {b} € Prämie bekommen | Fahrerjobs direkt", f"Kennst du einen guten Fahrer? Empfiehl ihn uns und bekomme {b} € Prämie, wenn er über uns anfängt und nach {t} Tagen noch dabei ist.", "empfehlen.html") + nav("", l, "empfehlen.html") + "\n<main>" + ph(f"{b} € für deinen Tipp", f'''<p class="lead">Du kennst einen guten Fahrer, der einen neuen Job sucht? Empfiehl ihn uns. Fängt er über uns an und ist nach {t} Tagen noch dabei, bekommst du {b} €.</p><p class="ctas"><a class="btn y" href="#empfehlen">Fahrer empfehlen</a><a class="btn o" href="#bedingungen">Bedingungen</a></p>''', '<a href="index.html">Start</a> / Fahrer empfehlen', "Fahrer werben Fahrer") + f'''
+<section><div class="w"><h2>So kommst du an deine Prämie</h2>
+<div class="steps empf-s"><div><h3>Du empfiehlst</h3><p>Du sagst uns, wen du kennst und wie wir dich erreichen. Dauert eine Minute.</p></div>
+<div><h3>Er bewirbt sich</h3><p>Schick ihm den Link. Er bewirbt sich selbst, wir suchen ihm eine passende Stelle.</p></div>
+<div><h3>Du bekommst {b} €</h3><p>Ist er nach {t} Tagen noch im Job und das Honorar bei uns eingegangen, überweisen wir dir das Geld.</p></div></div></div></section>
+<section id="empfehlen" class="himmel"><div class="w ap">
+<div><h2>Wen empfiehlst du?</h2>
+<p class="lead">Die Telefonnummer des Fahrers brauchen wir nicht. Wir rufen niemanden ungefragt an.</p>
+<p>Schick ihm nach dem Absenden den Link zur Bewerbung, am einfachsten per WhatsApp.</p>
+<p><a class="btn o" href="{E(wa)}" target="_blank" rel="noopener">Link per WhatsApp teilen</a></p>
+<p class="note">Du kannst mehrere Fahrer empfehlen. Für jeden, der anfängt und bleibt, gibt es {b} €.</p></div>
+<div><div class="f empf-ok" id="empfOk" hidden tabindex="-1"><h3>Danke für deine Empfehlung!</h3><p>Sie ist bei uns angekommen. Schick dem Fahrer jetzt den Link, damit er sich bewerben kann.</p><a class="btn y" href="{E(wa)}" target="_blank" rel="noopener">Link per WhatsApp teilen</a><a class="btn o" href="empfehlen.html#empfehlen">Noch einen Fahrer empfehlen</a></div>
+<form class="f" id="empf" action="https://formsubmit.co/{MAIL}" method="POST" novalidate>
+<input type="hidden" name="_subject" value="Fahrer-Empfehlung (Fahrerjobs)"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<input type="hidden" name="Quelle" value="fahrerjobs-direkt.de Empfehlung"><input type="hidden" name="Sprache" value="{l.upper()}"><input type="hidden" name="Bedingungen" value="{EMPF["version"]}: {b} € nach {t} Tagen">
+<label>Vor- und Nachname des Fahrers *<input name="Empfohlener_Fahrer" autocomplete="off" required></label>
+<label>Was fährt er? (optional)<select name="Berufsgruppe"><option value="">Bitte wählen</option>{"".join(f'<option value="{E(kt)}">{E(kt)}</option>' for k,kt,_ in KATS)}</select></label>
+<label>Dein Vor- und Nachname *<input name="Name" autocomplete="name" required></label>
+<div class="r2"><label>Deine Telefonnummer *<input name="Telefon" type="tel" autocomplete="tel" required></label><label>Deine E-Mail *<input name="email" type="email" autocomplete="email" required></label></div>
+<label class="cons"><input type="checkbox" name="Fahrer_einverstanden" value="JA" required><span>Der Fahrer weiß, dass ich euch seinen Namen nenne, und ist damit einverstanden. *</span></label>
+<label class="cons"><input type="checkbox" name="Bedingungen_akzeptiert" value="JA" required><span>Ich akzeptiere die <a href="#bedingungen">Bedingungen</a> und habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen. *</span></label>
+<button class="btn y" type="submit">Empfehlung abschicken</button></form></div>
+</div></section>
+<section id="bedingungen"><div class="w zwei"><div><h2>Wann du die Prämie bekommst</h2><p class="note">Veranstalter ist PS Personalvermittlung, Inhaber Kemalj Sait. Bedingungen vom 28.12.2026.</p></div>
+<ul class="li">{"".join(f"<li>{E(x)}</li>" for x in regeln)}</ul></div></section></main>''' + foot("", l, "empfehlen.html")
 
 def pricing():
     p = CFG["preise"]; out = '<div class="pr">'
@@ -693,7 +738,7 @@ def danke(kind, l="de"):
     else:
         body = '''<div class="sign"><h1>Jetzt bezahlen</h1><small class="eye">Fast geschafft</small></div><div class="zz"><p class="lead" id="pmsg">Ihre Anzeige ist bei uns angekommen. Mit der Zahlung wird sie zur Freischaltung vorgemerkt.</p>
 <p class="ctas" id="pbox"></p><p class="note">Sie erhalten die Rechnung per E-Mail. Fragen: '''+TEL+''', '''+MAIL+'''</p></div>'''
-    return head("Danke | Fahrerjobs direkt", "Vielen Dank.", f"danke-{kind}.html", '<meta name="robots" content="noindex">', "ag" if kind == "arbeitgeber" else "") + nav("", l, f"danke-{kind}.html") + f'<main><section class="ph"><div class="w"><div class="mast tafel">{body}</div></div></section>{"<section><div class=w>"+ps_aktion()+"</div></section>" if kind == "arbeitgeber" and PA_AKTIV else ""}</main>' + UE.fertig(f'<script>window.JOBBASE="{wz("", l)}";window.PAY={json.dumps(CFG["zahlungslinks"])};window.PREISE={json.dumps(preise_js(l),ensure_ascii=False)};</script>') + foot("", l, f"danke-{kind}.html")
+    return head("Danke | Fahrerjobs direkt", "Vielen Dank.", f"danke-{kind}.html", '<meta name="robots" content="noindex">', "ag" if kind == "arbeitgeber" else "") + nav("", l, f"danke-{kind}.html") + f'<main><section class="ph"><div class="w"><div class="mast tafel">{body}</div></div></section>{"<section><div class=w>"+ps_aktion()+"</div></section>" if kind == "arbeitgeber" and PA_AKTIV else empfehlen_band() if kind == "fahrer" else ""}</main>' + UE.fertig(f'<script>window.JOBBASE="{wz("", l)}";window.PAY={json.dumps(CFG["zahlungslinks"])};window.PREISE={json.dumps(preise_js(l),ensure_ascii=False)};</script>') + foot("", l, f"danke-{kind}.html")
 
 # ---------------- Stellen-Einzelseiten (Google for Jobs) ----------------
 def job_locations(j):
@@ -939,6 +984,7 @@ SPRACHSEITEN = {"index.html": index, "arbeitgeber.html": arbeitgeber, "danke-fah
     **{f"{k}.html": _s(legal, k) for k in ("impressum","datenschutz","agb","zahlung")}, "news.html": newspage, "offline.html": offline, "schild.html": schildpage, "kontakt.html": kontakt,
     **{f"{k}.html": _s(catpage, k) for k in CATPAGES}, "visum/index.html": visum_index, **{f"visum/{c['slug']}.html": _s(visum_country, c) for c in VIS["laender"]}}
 if WP.get("aktiv"): SPRACHSEITEN["werben.html"] = werben
+if EMPF["aktiv"]: SPRACHSEITEN["empfehlen.html"] = empfehlen
 def build():
     if os.path.exists(OUT):
         for n in os.listdir(OUT):
@@ -969,7 +1015,7 @@ def build():
         os.makedirs(f"{OUT}/{l}/stellen", exist_ok=True)
         for j in JOBS: open(f"{OUT}/{l}/stellen/{j['id']}.html","w",encoding="utf8").write(jobpage(j, l))
     # Sitemap + Job-Feed (für Jobbörsen)
-    oeff = ["", *[f"{k}.html" for k in CATPAGES], "kontakt.html", "arbeitgeber.html", "schild.html", *(["werben.html"] if WP.get("aktiv") else []), "news.html", "zahlung.html", "visum/", *[f"visum/{c['slug']}.html" for c in VIS["laender"]]]
+    oeff = ["", *[f"{k}.html" for k in CATPAGES], "kontakt.html", "arbeitgeber.html", "schild.html", *(["werben.html"] if WP.get("aktiv") else []), *(["empfehlen.html"] if EMPF["aktiv"] else []), "news.html", "zahlung.html", "visum/", *[f"visum/{c['slug']}.html" for c in VIS["laender"]]]
     urls = oeff + [f"{l}/{u}" for l in LANGS[1:] for u in oeff] + [f"stellen/{j['id']}.html" for j in JOBS] + [f"{l}/stellen/{j['id']}.html" for l in LANGS[1:] for j in JOBS if i18n.stelle(j, l)]
     open(f"{OUT}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>" for u in urls)+"</urlset>")
     INDEXNOW_KEY = "6be701a24e5d4d36b41cd4551d2a09fe"  # IndexNow-Schluessel (Bing & Co.), muss im Root bleiben

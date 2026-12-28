@@ -146,6 +146,12 @@ if(/(danke-(fahrer|arbeitgeber)|werben)\.html$/.test(location.pathname)&&Q.get("
  var a=document.createElement("a");a.className="btn y";a.target="_blank";a.rel="noopener";a.href="https://wa.me/491739505568?text="+encodeURIComponent(t[2]);a.textContent=t[1];
  var w=document.createElement("p");w.style.marginTop="18px";w.appendChild(a);ld.parentNode.insertBefore(p,ld.nextSibling);p.parentNode.insertBefore(w,p.nextSibling)})()}
 
+/* Fahrer empfehlen */
+var em=$("#empf");
+if(em){if(Q.get("gesendet")){em.hidden=true;var eo=$("#empfOk");eo.hidden=false;eo.focus({preventScroll:true})}
+em.addEventListener("submit",function(e){if(em._honey.value){e.preventDefault();return}
+ em._subject.value="Fahrer-Empfehlung: "+em.Empfohlener_Fahrer.value.trim()+" – empfohlen von "+em.Name.value.trim();
+ em._next.value=new URL("empfehlen.html?gesendet=1"+(window.FJ_UTM?"&"+window.FJ_UTM:"")+"#empfehlen",location.href).href},true)}
 /* Anfrage Direktvermittlung */
 var bd=$("#bedarf");
 if(bd)bd.addEventListener("submit",function(e){if(bd._honey.value){e.preventDefault();return}
@@ -282,7 +288,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   BS:["Šalje se …","Šalje se. To može potrajati do 4 minute – molimo ne zatvaraj stranicu.","Nažalost, slanje nije uspjelo. Pošalji nam svoje podatke jednim klikom preko WhatsAppa:","Pošalji preko WhatsAppa"]};
  var PR={DE:["Bitte prüfen","Dateien höchstens {n} MB, gern als Handyfoto"],EN:["Please check","files up to {n} MB, a phone photo is fine"],PL:["Sprawdź","pliki do {n} MB, wystarczy zdjęcie z telefonu"],RO:["Te rugăm să verifici","fișiere de max. {n} MB, merge și o poză cu telefonul"],SQ:["Kontrollo","skedarë deri {n} MB, mjafton një foto me telefon"],BS:["Provjeri","fajlovi do {n} MB, može i slika s telefona"]};
  function pr(f){return PR[f.id==="apply"?f.Sprache.value:LG.toUpperCase()]||PR.DE}
- function tx(f,i){var l=f.id==="apply"?f.Sprache.value:f.id==="alarmf"?LG.toUpperCase():"SIE";return(TX[l]||TX.DE)[i]}
+ function tx(f,i){var l=f.id==="apply"?f.Sprache.value:f.id==="alarmf"||f.id==="empf"?LG.toUpperCase():"SIE";return(TX[l]||TX.DE)[i]}
  function post(f,fd,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms);
   return fetch(f.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",body:fd,headers:{Accept:"application/json"},signal:c.signal}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=="true")throw new Error("Versand "+r.status)})}).then(function(){clearTimeout(t)},function(x){clearTimeout(t);throw x})}
  /* Anhänge: normaler Formularversand in einem unsichtbaren Rahmen. Der /ajax/-Weg von FormSubmit lässt Dateien

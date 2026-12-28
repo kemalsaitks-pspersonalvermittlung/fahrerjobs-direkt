@@ -5476,6 +5476,328 @@
 "ro": "Pentru intermedierea directă nu aveți nevoie de acest abonament.",
 "sq": "Për ndërmjetësimin direkt nuk ju nevojitet ky abonim.",
 "bs": "Za direktno posredovanje ova pretplata vam nije potrebna."
+},
+"für deinen Tipp": {
+"en": "for your tip",
+"pl": "za polecenie",
+"ro": "pentru recomandare",
+"sq": "për rekomandimin",
+"bs": "za preporuku"
+},
+"Kennst du einen guten Fahrer?": {
+"en": "Do you know a good driver?",
+"pl": "Znasz dobrego kierowcę?",
+"ro": "Cunoști un șofer bun?",
+"sq": "Njeh një shofer të mirë?",
+"bs": "Znaš dobrog vozača?"
+},
+"Empfiehl ihn uns. Fängt er über uns an und ist nach 30 Tagen noch dabei, bekommst du 300 €.": {
+"en": "Recommend them to us. If they start a job through us and are still there after 30 days, you get €300.",
+"pl": "Poleć go nam. Jeśli zacznie pracę przez nas i po 30 dniach nadal pracuje, dostaniesz 300 €.",
+"ro": "Recomandă-ni-l. Dacă începe un job prin noi și după 30 de zile încă lucrează acolo, primești 300 €.",
+"sq": "Na e rekomando. Nëse fillon punë përmes nesh dhe pas 30 ditësh është ende aty, merr 300 €.",
+"bs": "Preporuči nam ga. Ako počne raditi preko nas i nakon 30 dana je još tamo, dobijaš 300 €."
+},
+"Fahrer empfehlen": {
+"en": "Recommend a driver",
+"pl": "Poleć kierowcę",
+"ro": "Recomandă un șofer",
+"sq": "Rekomando një shofer",
+"bs": "Preporuči vozača"
+},
+"<1>Empfehlungen:</1> Empfehlen Sie uns einen Fahrer, verarbeiten wir Ihren Namen, Ihre Telefonnummer und Ihre E-Mail sowie Namen und Berufsgruppe des Fahrers. Wir ordnen damit die Empfehlung zu und zahlen die Prämie aus (Art. 6 Abs. 1 lit. b DSGVO; für die Daten des Fahrers lit. f, berechtigtes Interesse an der Zuordnung). Bitte nennen Sie uns nur Fahrer, die damit einverstanden sind. Der Fahrer kann der Verarbeitung jederzeit widersprechen. Kommt keine Vermittlung zustande, löschen wir die Daten spätestens nach 12 Monaten; Belege über gezahlte Prämien bewahren wir nach den steuerrechtlichen Fristen auf.": {
+"en": "<1>Recommendations:</1> If you recommend a driver to us, we process your name, phone number and email as well as the driver’s name and occupational group. We use this to match the recommendation and pay the bonus (Art. 6(1)(b) GDPR; for the driver’s data point (f), legitimate interest in matching the recommendation). Please only name drivers who agree to this. The driver can object to the processing at any time. If no placement takes place, we delete the data after 12 months at the latest; we keep records of bonuses paid for the periods required by tax law.",
+"pl": "<1>Polecenia:</1> Jeśli polecają nam Państwo kierowcę, przetwarzamy Państwa imię i nazwisko, numer telefonu i e-mail oraz imię i nazwisko i grupę zawodową kierowcy. Służy to przypisaniu polecenia i wypłacie premii (art. 6 ust. 1 lit. b RODO; w przypadku danych kierowcy lit. f, prawnie uzasadniony interes w przypisaniu polecenia). Prosimy podawać tylko kierowców, którzy się na to zgadzają. Kierowca może w każdej chwili sprzeciwić się przetwarzaniu. Jeśli nie dojdzie do pośrednictwa, usuwamy dane najpóźniej po 12 miesiącach; dokumenty dotyczące wypłaconych premii przechowujemy przez okresy wymagane przepisami podatkowymi.",
+"ro": "<1>Recomandări:</1> Dacă ne recomandați un șofer, prelucrăm numele, numărul de telefon și e-mailul dumneavoastră, precum și numele și grupa profesională a șoferului. Astfel atribuim recomandarea și plătim prima (art. 6 alin. 1 lit. b GDPR; pentru datele șoferului lit. f, interes legitim în atribuirea recomandării). Vă rugăm să indicați doar șoferi care sunt de acord. Șoferul se poate opune prelucrării oricând. Dacă nu are loc nicio intermediere, ștergem datele cel târziu după 12 luni; documentele privind primele plătite le păstrăm conform termenelor fiscale.",
+"sq": "<1>Rekomandimet:</1> Nëse na rekomandoni një shofer, përpunojmë emrin, numrin e telefonit dhe e-mailin tuaj, si dhe emrin dhe grupin profesional të shoferit. Kështu e lidhim rekomandimin dhe e paguajmë shpërblimin (neni 6 par. 1 shkronja b GDPR; për të dhënat e shoferit shkronja f, interes legjitim për lidhjen e rekomandimit). Ju lutemi na tregoni vetëm shoferë që janë dakord. Shoferi mund ta kundërshtojë përpunimin në çdo kohë. Nëse nuk ka ndërmjetësim, i fshijmë të dhënat më së voni pas 12 muajsh; dokumentet për shpërblimet e paguara i ruajmë sipas afateve tatimore.",
+"bs": "<1>Preporuke:</1> Ako nam preporučite vozača, obrađujemo vaše ime, broj telefona i e-mail te ime i grupu zanimanja vozača. Time povezujemo preporuku i isplaćujemo premiju (čl. 6 st. 1 tač. b GDPR; za podatke vozača tač. f, legitimni interes za povezivanje preporuke). Molimo navedite samo vozače koji su s tim saglasni. Vozač može u svakom trenutku uložiti prigovor na obradu. Ako ne dođe do posredovanja, podatke brišemo najkasnije nakon 12 mjeseci; dokaze o isplaćenim premijama čuvamo prema poreskim rokovima."
+},
+"Hallo, hier findest du Fahrerjobs direkt beim Arbeitgeber. Die Bewerbung dauert 60 Sekunden und kostet nichts:": {
+"en": "Hi, here you can find driver jobs directly with the employer. Applying takes 60 seconds and costs nothing:",
+"pl": "Cześć, tu znajdziesz pracę dla kierowców bezpośrednio u pracodawcy. Zgłoszenie trwa 60 sekund i nic nie kosztuje:",
+"ro": "Salut, aici găsești joburi de șofer direct la angajator. Candidatura durează 60 de secunde și nu costă nimic:",
+"sq": "Përshëndetje, këtu gjen punë për shoferë direkt te punëdhënësi. Aplikimi zgjat 60 sekonda dhe nuk kushton asgjë:",
+"bs": "Zdravo, ovdje možeš naći poslove za vozače direktno kod poslodavca. Prijava traje 60 sekundi i ne košta ništa:"
+},
+"Kennst du einen guten Fahrer? Empfiehl ihn uns und bekomme 300 € Prämie, wenn er über uns anfängt und nach 30 Tagen noch dabei ist.": {
+"en": "Do you know a good driver? Recommend them to us and get a €300 bonus if they start through us and are still there after 30 days.",
+"pl": "Znasz dobrego kierowcę? Poleć go nam i odbierz 300 € premii, jeśli zacznie pracę przez nas i po 30 dniach nadal pracuje.",
+"ro": "Cunoști un șofer bun? Recomandă-ni-l și primești o primă de 300 € dacă începe prin noi și după 30 de zile încă lucrează acolo.",
+"sq": "Njeh një shofer të mirë? Na e rekomando dhe merr 300 € shpërblim nëse fillon përmes nesh dhe pas 30 ditësh është ende aty.",
+"bs": "Znaš dobrog vozača? Preporuči nam ga i dobij 300 € premije ako počne preko nas i nakon 30 dana je još tamo."
+},
+"Fahrer empfehlen und 300 € Prämie bekommen | Fahrerjobs direkt": {
+"en": "Recommend a driver and get a €300 bonus | Fahrerjobs direkt",
+"pl": "Poleć kierowcę i odbierz 300 € premii | Fahrerjobs direkt",
+"ro": "Recomandă un șofer și primești 300 € primă | Fahrerjobs direkt",
+"sq": "Rekomando një shofer dhe merr 300 € shpërblim | Fahrerjobs direkt",
+"bs": "Preporuči vozača i dobij 300 € premije | Fahrerjobs direkt"
+},
+"<1>Start</1> / Fahrer empfehlen": {
+"en": "<1>Home</1> / Recommend a driver",
+"pl": "<1>Start</1> / Poleć kierowcę",
+"ro": "<1>Start</1> / Recomandă un șofer",
+"sq": "<1>Fillimi</1> / Rekomando një shofer",
+"bs": "<1>Početna</1> / Preporuči vozača"
+},
+"300 € für deinen Tipp": {
+"en": "€300 for your tip",
+"pl": "300 € za polecenie",
+"ro": "300 € pentru recomandare",
+"sq": "300 € për rekomandimin",
+"bs": "300 € za preporuku"
+},
+"Fahrer werben Fahrer": {
+"en": "Drivers recommend drivers",
+"pl": "Kierowcy polecają kierowców",
+"ro": "Șoferii recomandă șoferi",
+"sq": "Shoferët rekomandojnë shoferë",
+"bs": "Vozači preporučuju vozače"
+},
+"Du kennst einen guten Fahrer, der einen neuen Job sucht? Empfiehl ihn uns. Fängt er über uns an und ist nach 30 Tagen noch dabei, bekommst du 300 €.": {
+"en": "Do you know a good driver looking for a new job? Recommend them to us. If they start through us and are still there after 30 days, you get €300.",
+"pl": "Znasz dobrego kierowcę, który szuka nowej pracy? Poleć go nam. Jeśli zacznie pracę przez nas i po 30 dniach nadal pracuje, dostaniesz 300 €.",
+"ro": "Cunoști un șofer bun care caută un job nou? Recomandă-ni-l. Dacă începe prin noi și după 30 de zile încă lucrează acolo, primești 300 €.",
+"sq": "Njeh një shofer të mirë që kërkon punë të re? Na e rekomando. Nëse fillon përmes nesh dhe pas 30 ditësh është ende aty, merr 300 €.",
+"bs": "Znaš dobrog vozača koji traži novi posao? Preporuči nam ga. Ako počne preko nas i nakon 30 dana je još tamo, dobijaš 300 €."
+},
+"Bedingungen": {
+"en": "Conditions",
+"pl": "Warunki",
+"ro": "Condiții",
+"sq": "Kushtet",
+"bs": "Uslovi"
+},
+"So kommst du an deine Prämie": {
+"en": "How to get your bonus",
+"pl": "Jak otrzymać premię",
+"ro": "Cum primești prima",
+"sq": "Si e merr shpërblimin",
+"bs": "Kako do premije"
+},
+"Du empfiehlst": {
+"en": "You recommend",
+"pl": "Polecasz",
+"ro": "Tu recomanzi",
+"sq": "Ti rekomandon",
+"bs": "Ti preporučiš"
+},
+"Du sagst uns, wen du kennst und wie wir dich erreichen. Dauert eine Minute.": {
+"en": "Tell us who you know and how we can reach you. It takes a minute.",
+"pl": "Mówisz nam, kogo znasz i jak możemy się z Tobą skontaktować. Zajmuje to minutę.",
+"ro": "Ne spui pe cine cunoști și cum te putem contacta. Durează un minut.",
+"sq": "Na thua kë njeh dhe si mund të të kontaktojmë. Zgjat një minutë.",
+"bs": "Kažeš nam koga znaš i kako da te kontaktiramo. Traje jednu minutu."
+},
+"Er bewirbt sich": {
+"en": "They apply",
+"pl": "Kierowca się zgłasza",
+"ro": "El candidează",
+"sq": "Ai aplikon",
+"bs": "On se prijavi"
+},
+"Schick ihm den Link. Er bewirbt sich selbst, wir suchen ihm eine passende Stelle.": {
+"en": "Send them the link. They apply themselves and we look for a suitable job.",
+"pl": "Wyślij mu link. Zgłasza się sam, a my szukamy dla niego odpowiedniej pracy.",
+"ro": "Trimite-i linkul. El candidează singur, iar noi îi căutăm un job potrivit.",
+"sq": "Dërgoji lidhjen. Ai aplikon vetë, ne i kërkojmë një punë të përshtatshme.",
+"bs": "Pošalji mu link. On se sam prijavi, a mi mu tražimo odgovarajući posao."
+},
+"Du bekommst 300 €": {
+"en": "You get €300",
+"pl": "Dostajesz 300 €",
+"ro": "Primești 300 €",
+"sq": "Merr 300 €",
+"bs": "Dobijaš 300 €"
+},
+"Ist er nach 30 Tagen noch im Job und das Honorar bei uns eingegangen, überweisen wir dir das Geld.": {
+"en": "If they are still in the job after 30 days and we have received our fee, we transfer the money to you.",
+"pl": "Jeśli po 30 dniach nadal pracuje i otrzymaliśmy nasze honorarium, przelewamy Ci pieniądze.",
+"ro": "Dacă după 30 de zile încă lucrează acolo și am încasat onorariul, îți virăm banii.",
+"sq": "Nëse pas 30 ditësh është ende në punë dhe honorari ka mbërritur te ne, ta transferojmë shumën.",
+"bs": "Ako je nakon 30 dana još na poslu i ako je naš honorar uplaćen, uplaćujemo ti novac."
+},
+"Wen empfiehlst du?": {
+"en": "Who are you recommending?",
+"pl": "Kogo polecasz?",
+"ro": "Pe cine recomanzi?",
+"sq": "Kë rekomandon?",
+"bs": "Koga preporučuješ?"
+},
+"Die Telefonnummer des Fahrers brauchen wir nicht. Wir rufen niemanden ungefragt an.": {
+"en": "We do not need the driver’s phone number. We do not call anyone without being asked.",
+"pl": "Nie potrzebujemy numeru telefonu kierowcy. Do nikogo nie dzwonimy bez pytania.",
+"ro": "Nu avem nevoie de numărul de telefon al șoferului. Nu sunăm pe nimeni nesolicitat.",
+"sq": "Nuk na duhet numri i telefonit të shoferit. Nuk telefonojmë askënd pa u kërkuar.",
+"bs": "Broj telefona vozača nam ne treba. Nikoga ne zovemo bez pitanja."
+},
+"Schick ihm nach dem Absenden den Link zur Bewerbung, am einfachsten per WhatsApp.": {
+"en": "After sending the form, send them the application link, most easily via WhatsApp.",
+"pl": "Po wysłaniu formularza prześlij mu link do zgłoszenia, najprościej przez WhatsApp.",
+"ro": "După trimitere, dă-i linkul pentru candidatură, cel mai simplu pe WhatsApp.",
+"sq": "Pas dërgimit, dërgoji lidhjen për aplikim, më lehtë në WhatsApp.",
+"bs": "Nakon slanja pošalji mu link za prijavu, najlakše preko WhatsAppa."
+},
+"Link per WhatsApp teilen": {
+"en": "Share link via WhatsApp",
+"pl": "Udostępnij link przez WhatsApp",
+"ro": "Trimite linkul pe WhatsApp",
+"sq": "Ndaje lidhjen në WhatsApp",
+"bs": "Podijeli link preko WhatsAppa"
+},
+"Du kannst mehrere Fahrer empfehlen. Für jeden, der anfängt und bleibt, gibt es 300 €.": {
+"en": "You can recommend several drivers. You get €300 for each one who starts and stays.",
+"pl": "Możesz polecić kilku kierowców. Za każdego, kto zacznie i zostanie, dostajesz 300 €.",
+"ro": "Poți recomanda mai mulți șoferi. Pentru fiecare care începe și rămâne primești 300 €.",
+"sq": "Mund të rekomandosh disa shoferë. Për secilin që fillon dhe qëndron, merr 300 €.",
+"bs": "Možeš preporučiti više vozača. Za svakog ko počne i ostane dobijaš 300 €."
+},
+"Danke für deine Empfehlung!": {
+"en": "Thank you for your recommendation!",
+"pl": "Dziękujemy za polecenie!",
+"ro": "Mulțumim pentru recomandare!",
+"sq": "Faleminderit për rekomandimin!",
+"bs": "Hvala na preporuci!"
+},
+"Sie ist bei uns angekommen. Schick dem Fahrer jetzt den Link, damit er sich bewerben kann.": {
+"en": "We have received it. Now send the driver the link so they can apply.",
+"pl": "Dotarło do nas. Teraz wyślij kierowcy link, żeby mógł się zgłosić.",
+"ro": "A ajuns la noi. Trimite-i acum șoferului linkul, ca să poată candida.",
+"sq": "Na ka mbërritur. Dërgoji tani shoferit lidhjen, që të mund të aplikojë.",
+"bs": "Stigla je do nas. Sada pošalji vozaču link da se može prijaviti."
+},
+"Noch einen Fahrer empfehlen": {
+"en": "Recommend another driver",
+"pl": "Poleć kolejnego kierowcę",
+"ro": "Recomandă încă un șofer",
+"sq": "Rekomando një shofer tjetër",
+"bs": "Preporuči još jednog vozača"
+},
+"Vor- und Nachname des Fahrers *": {
+"en": "Driver’s first and last name *",
+"pl": "Imię i nazwisko kierowcy *",
+"ro": "Numele și prenumele șoferului *",
+"sq": "Emri dhe mbiemri i shoferit *",
+"bs": "Ime i prezime vozača *"
+},
+"Was fährt er? (optional)": {
+"en": "What do they drive? (optional)",
+"pl": "Czym jeździ? (opcjonalnie)",
+"ro": "Ce conduce? (opțional)",
+"sq": "Çfarë nget? (opsionale)",
+"bs": "Šta vozi? (opciono)"
+},
+"Dein Vor- und Nachname *": {
+"en": "Your first and last name *",
+"pl": "Twoje imię i nazwisko *",
+"ro": "Numele și prenumele tău *",
+"sq": "Emri dhe mbiemri yt *",
+"bs": "Tvoje ime i prezime *"
+},
+"Deine Telefonnummer *": {
+"en": "Your phone number *",
+"pl": "Twój numer telefonu *",
+"ro": "Numărul tău de telefon *",
+"sq": "Numri yt i telefonit *",
+"bs": "Tvoj broj telefona *"
+},
+"Deine E-Mail *": {
+"en": "Your email *",
+"pl": "Twój e-mail *",
+"ro": "E-mailul tău *",
+"sq": "E-maili yt *",
+"bs": "Tvoj e-mail *"
+},
+"Der Fahrer weiß, dass ich euch seinen Namen nenne, und ist damit einverstanden. *": {
+"en": "The driver knows that I am giving you their name and agrees to this. *",
+"pl": "Kierowca wie, że podaję Wam jego nazwisko, i zgadza się na to. *",
+"ro": "Șoferul știe că vă dau numele lui și este de acord. *",
+"sq": "Shoferi e di që po jua jap emrin e tij dhe është dakord. *",
+"bs": "Vozač zna da vam dajem njegovo ime i saglasan je s tim. *"
+},
+"Ich akzeptiere die <1>Bedingungen</1> und habe die <2>Datenschutzerklärung</2> gelesen. *": {
+"en": "I accept the <1>conditions</1> and have read the <2>privacy policy</2>. *",
+"pl": "Akceptuję <1>warunki</1> i zapoznałem/-am się z <2>polityką prywatności</2>. *",
+"ro": "Accept <1>condițiile</1> și am citit <2>declarația privind protecția datelor</2>. *",
+"sq": "I pranoj <1>kushtet</1> dhe e kam lexuar <2>deklaratën për mbrojtjen e të dhënave</2>. *",
+"bs": "Prihvatam <1>uslove</1> i pročitao/la sam <2>izjavu o zaštiti podataka</2>. *"
+},
+"Empfehlung abschicken": {
+"en": "Send recommendation",
+"pl": "Wyślij polecenie",
+"ro": "Trimite recomandarea",
+"sq": "Dërgo rekomandimin",
+"bs": "Pošalji preporuku"
+},
+"Wann du die Prämie bekommst": {
+"en": "When you get the bonus",
+"pl": "Kiedy dostajesz premię",
+"ro": "Când primești prima",
+"sq": "Kur e merr shpërblimin",
+"bs": "Kada dobijaš premiju"
+},
+"Veranstalter ist PS Personalvermittlung, Inhaber Kemalj Sait. Bedingungen vom 28.12.2026.": {
+"en": "Organiser: PS Personalvermittlung, owner Kemalj Sait. Conditions as of 28.12.2026. The German version is binding.",
+"pl": "Organizator: PS Personalvermittlung, właściciel Kemalj Sait. Warunki z dnia 28.12.2026. Wiążąca jest wersja niemiecka.",
+"ro": "Organizator: PS Personalvermittlung, proprietar Kemalj Sait. Condiții din 28.12.2026. Versiunea germană este cea obligatorie.",
+"sq": "Organizator: PS Personalvermittlung, pronar Kemalj Sait. Kushtet e datës 28.12.2026. I detyrueshëm është versioni gjermanisht.",
+"bs": "Organizator: PS Personalvermittlung, vlasnik Kemalj Sait. Uslovi od 28.12.2026. Obavezujuća je njemačka verzija."
+},
+"Der Fahrer wird von uns vermittelt und arbeitet 30 Tage nach dem ersten Arbeitstag noch dort.": {
+"en": "The driver is placed by us and is still working there 30 days after the first working day.",
+"pl": "Kierowca znalazł pracę przez nasze pośrednictwo i 30 dni po pierwszym dniu pracy nadal tam pracuje.",
+"ro": "Șoferul este intermediat de noi și la 30 de zile după prima zi de lucru încă lucrează acolo.",
+"sq": "Shoferi është ndërmjetësuar nga ne dhe 30 ditë pas ditës së parë të punës punon ende atje.",
+"bs": "Vozač je zaposlen našim posredovanjem i 30 dana nakon prvog radnog dana još radi tamo."
+},
+"Wir überweisen dir die 300 €, sobald die 30 Tage um sind und der Arbeitgeber unser Vermittlungshonorar bezahlt hat.": {
+"en": "We transfer the €300 to you as soon as the 30 days are over and the employer has paid our placement fee.",
+"pl": "Przelewamy Ci 300 €, gdy minie 30 dni i pracodawca zapłaci nasze honorarium za pośrednictwo.",
+"ro": "Îți virăm cei 300 € imediat ce au trecut cele 30 de zile și angajatorul ne-a plătit onorariul de intermediere.",
+"sq": "T'i transferojmë 300 € sapo të kalojnë 30 ditët dhe punëdhënësi ta ketë paguar honorarin tonë të ndërmjetësimit.",
+"bs": "Uplaćujemo ti 300 € čim prođe 30 dana i poslodavac plati naš honorar za posredovanje."
+},
+"Deine Empfehlung ist bei uns, bevor sich der Fahrer bewirbt oder anders mit uns in Kontakt kommt. Empfehlen ihn mehrere, zählt die erste Empfehlung.": {
+"en": "We receive your recommendation before the driver applies or otherwise contacts us. If several people recommend the same driver, the first recommendation counts.",
+"pl": "Twoje polecenie dociera do nas, zanim kierowca się zgłosi lub skontaktuje się z nami w inny sposób. Jeśli poleci go kilka osób, liczy się pierwsze polecenie.",
+"ro": "Recomandarea ta ajunge la noi înainte ca șoferul să candideze sau să ne contacteze altfel. Dacă îl recomandă mai mulți, contează prima recomandare.",
+"sq": "Rekomandimi yt na vjen para se shoferi të aplikojë ose të na kontaktojë ndryshe. Nëse e rekomandojnë disa, vlen rekomandimi i parë.",
+"bs": "Tvoja preporuka stiže do nas prije nego što se vozač prijavi ili nas na drugi način kontaktira. Ako ga preporuči više osoba, važi prva preporuka."
+},
+"Stellt ein Arbeitgeber den Fahrer nur über eine bei uns gebuchte Stellenanzeige ein, gibt es keine Prämie. Dafür bekommen wir kein Vermittlungshonorar.": {
+"en": "If an employer hires the driver only through a job ad booked with us, there is no bonus. We do not receive a placement fee for that.",
+"pl": "Jeśli pracodawca zatrudni kierowcę tylko przez ogłoszenie wykupione u nas, premii nie ma. W takim przypadku nie otrzymujemy honorarium za pośrednictwo.",
+"ro": "Dacă un angajator îl angajează pe șofer doar printr-un anunț rezervat la noi, nu se acordă primă. Pentru aceasta nu primim onorariu de intermediere.",
+"sq": "Nëse punëdhënësi e punëson shoferin vetëm përmes një shpalljeje të porositur te ne, nuk ka shpërblim. Për këtë nuk marrim honorar ndërmjetësimi.",
+"bs": "Ako poslodavac zaposli vozača samo preko oglasa naručenog kod nas, nema premije. Za to ne dobijamo honorar za posredovanje."
+},
+"Mitmachen kann jeder ab 18 Jahren. Ausgenommen sind Empfehlungen für sich selbst, Arbeitgeber für eigene Stellen und Vermittler, die mit uns eine eigene Vereinbarung haben.": {
+"en": "Anyone aged 18 or over can take part. Excluded are recommendations for yourself, employers for their own jobs, and agents who have a separate agreement with us.",
+"pl": "Udział może wziąć każdy, kto ukończył 18 lat. Wyłączone są: polecanie samego siebie, pracodawcy w przypadku własnych ofert oraz pośrednicy, którzy mają z nami odrębną umowę.",
+"ro": "Poate participa oricine are cel puțin 18 ani. Sunt excluse recomandările pentru sine, angajatorii pentru propriile posturi și intermediarii care au un acord separat cu noi.",
+"sq": "Mund të marrë pjesë kushdo nga 18 vjeç. Përjashtohen rekomandimet për veten, punëdhënësit për vendet e tyre dhe ndërmjetësit që kanë marrëveshje të veçantë me ne.",
+"bs": "Učestvovati može svako od 18 godina. Izuzete su preporuke za samog sebe, poslodavci za vlastita radna mjesta i posrednici koji s nama imaju poseban dogovor."
+},
+"Ob der Fahrer eingestellt wird, entscheidet der Arbeitgeber. Einen Anspruch auf Vermittlung gibt es nicht.": {
+"en": "The employer decides whether the driver is hired. There is no entitlement to placement.",
+"pl": "O zatrudnieniu kierowcy decyduje pracodawca. Nie ma prawa do pośrednictwa.",
+"ro": "Angajatorul decide dacă șoferul este angajat. Nu există un drept la intermediere.",
+"sq": "Punëdhënësi vendos nëse shoferi punësohet. Nuk ka të drejtë për ndërmjetësim.",
+"bs": "O zaposlenju vozača odlučuje poslodavac. Ne postoji pravo na posredovanje."
+},
+"Um die Versteuerung der Prämie kümmerst du dich selbst.": {
+"en": "You are responsible for paying any tax on the bonus.",
+"pl": "O opodatkowanie premii dbasz samodzielnie.",
+"ro": "De impozitarea primei te ocupi singur.",
+"sq": "Për tatimin e shpërblimit kujdesesh vetë.",
+"bs": "Za oporezivanje premije brineš se sam/a."
+},
+"Wir können die Aktion für neue Empfehlungen jederzeit beenden. Für Empfehlungen, die dann schon bei uns sind, gelten diese Bedingungen weiter.": {
+"en": "We can end the campaign for new recommendations at any time. These conditions continue to apply to recommendations we have already received by then.",
+"pl": "Możemy w każdej chwili zakończyć akcję dla nowych poleceń. Dla poleceń, które już do nas dotarły, te warunki nadal obowiązują.",
+"ro": "Putem încheia oricând acțiunea pentru recomandări noi. Pentru recomandările ajunse deja la noi, aceste condiții rămân valabile.",
+"sq": "Mund ta mbyllim aksionin për rekomandime të reja në çdo kohë. Për rekomandimet që na kanë mbërritur deri atëherë, këto kushte vlejnë më tej.",
+"bs": "Akciju za nove preporuke možemo završiti u svakom trenutku. Za preporuke koje su do tada stigle, ovi uslovi i dalje važe."
 }
 }
 }
