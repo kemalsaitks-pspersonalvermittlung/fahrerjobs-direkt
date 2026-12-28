@@ -81,3 +81,6 @@ body.mitten .nav:not(.s) .ls summary{background:rgba(255,255,255,.94);color:var(
 .empf-s{margin-top:34px}.empf-ok h3{margin:0;font-size:28px}.empf-ok p{margin:0}.f[hidden]{display:none}
 .empf-b{padding:clamp(44px,5vw,68px) 0;background:#010713;color:#DCE6F2}.empf-b .w{display:grid;grid-template-columns:auto 1fr auto;gap:22px 44px;align-items:center}.empf-b h2{color:#fff;font-size:clamp(28px,3.2vw,42px);margin:0 0 8px}.empf-b .lead{margin:0;color:#DCE6F2}.empf-b .sign{min-width:230px}
 @media(max-width:900px){.empf-b .w{grid-template-columns:1fr}.empf-b .sign{justify-self:start}}
+/* Menü auf schmalen Laptops: „Werbung“ steht dort nur im Seitenfuß, damit alles in eine Zeile passt */
+@media(min-width:1021px) and (max-width:1239px){.nav nav{gap:14px}.nav nav>a:not(.btn){font-size:15.5px}.nav nav>a[href$="werben.html"]{display:none}.nav nav .btn{padding-left:13px;padding-right:13px}}
+@media(min-width:1021px) and (max-width:1439px){.nav nav .inst{display:none}}

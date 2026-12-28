@@ -248,7 +248,7 @@ def nav(prefix="", l="de", pfad="index.html", heim=False):
     return f'''<header class="nav" id="nav"><div class="w">
 <a class="logo" href="{p}index.html" aria-label="Fahrerjobs direkt – Startseite">{LOGO}<span class="wm"><b>FAHRERJOBS</b> <b>DIREKT</b></span></a>{UE.fertig(lang_wahl(wz(p, l), l, pfad))}
 <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-<nav id="menu" aria-label="Hauptmenü"><a href="{b}#jobs">Jobs</a><a href="{b}#bewerben">Für Fahrer</a><a href="{p}arbeitgeber.html">Für Arbeitgeber</a><a href="{p}arbeitgeber.html#preise">Preise</a><a href="{p}werben.html">Werbung</a><a href="{p}news.html">News</a><button class="inst" type="button" data-inst hidden>App laden</button><a class="btn y" href="{p}arbeitgeber.html">Fahrer gesucht?</a></nav>
+<nav id="menu" aria-label="Hauptmenü"><a href="{b}#jobs">Jobs</a><a href="{b}#bewerben">Für Fahrer</a>{f'<a href="{p}empfehlen.html">{EMPF["praemie"]} € Prämie</a>' if EMPF["aktiv"] else ""}<a href="{p}arbeitgeber.html">Für Arbeitgeber</a><a href="{p}arbeitgeber.html#preise">Preise</a><a href="{p}werben.html">Werbung</a><a href="{p}news.html">News</a><button class="inst" type="button" data-inst hidden>App laden</button><a class="btn y" href="{p}arbeitgeber.html">Fahrer gesucht?</a></nav>
 </div></header>'''
 
 # ---------------- Marken-Icons (Simple Icons, CC0) ----------------

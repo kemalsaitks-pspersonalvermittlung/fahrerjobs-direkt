@@ -5798,6 +5798,13 @@
 "ro": "Putem încheia oricând acțiunea pentru recomandări noi. Pentru recomandările ajunse deja la noi, aceste condiții rămân valabile.",
 "sq": "Mund ta mbyllim aksionin për rekomandime të reja në çdo kohë. Për rekomandimet që na kanë mbërritur deri atëherë, këto kushte vlejnë më tej.",
 "bs": "Akciju za nove preporuke možemo završiti u svakom trenutku. Za preporuke koje su do tada stigle, ovi uslovi i dalje važe."
+},
+"300 € Prämie": {
+"en": "€300 bonus",
+"pl": "300 € premii",
+"ro": "Primă 300 €",
+"sq": "Shpërblim 300 €",
+"bs": "Premija 300 €"
 }
 }
 }
