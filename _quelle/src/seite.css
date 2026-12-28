@@ -84,3 +84,5 @@ body.mitten .nav:not(.s) .ls summary{background:rgba(255,255,255,.94);color:var(
 /* Menü auf schmalen Laptops: „Werbung“ steht dort nur im Seitenfuß, damit alles in eine Zeile passt */
 @media(min-width:1021px) and (max-width:1239px){.nav nav{gap:14px}.nav nav>a:not(.btn){font-size:15.5px}.nav nav>a[href$="werben.html"]{display:none}.nav nav .btn{padding-left:13px;padding-right:13px}}
 @media(min-width:1021px) and (max-width:1439px){.nav nav .inst{display:none}}
+/* Cookie-Hinweis zuerst, Sprachhinweis danach (beide liegen unten rechts) */
+body:has(.cdlg:not([hidden])) .lhin{display:none}
