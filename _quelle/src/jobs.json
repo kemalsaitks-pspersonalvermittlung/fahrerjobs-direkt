@@ -653,5 +653,45 @@
    "lohn_min": 3000,
    "lohn_einheit": "MONTH"
   }
+ },
+ {
+  "id": "lkw-ce-nachttour-hamburg",
+  "titel": "LKW-Fahrer CE (m/w/d) – Nachttour Wechselbrücke, Hamburg",
+  "kategorie": "lkw",
+  "ort": "Hamburg",
+  "land": "DE",
+  "fuehrerschein": [
+   "CE",
+   "Code 95",
+   "Fahrerkarte"
+  ],
+  "tour": "Nachttour Mo–Fr, 19:00–03:00 Uhr",
+  "heimkehr": "Täglich zu Hause",
+  "fahrzeug": "Wechselbrücke mit Drehschemel",
+  "anstellung": "Vollzeit",
+  "lohn": "4.750 € brutto/Monat + 500 € Willkommensbonus",
+  "punkte": [
+   "4.750 € brutto im Monat plus 500 € Willkommensbonus",
+   "Nur Nachttour: Mo–Fr, 19:00–03:00 Uhr, täglich zu Hause",
+   "Wechselbrückenverkehr ab/bis Hamburg, kein Be- und Entladen",
+   "Voraussetzungen: Führerschein CE, gültige Fahrerkarte, Code 95, Erfahrung mit Wechselbrücken und Drehschemel",
+   "Start zwingend am 04.01.2027; Wohnsitz in Hamburg oder eigenes Pendeln, keine Unterkunft"
+  ],
+  "arbeitgeber": "Über PS Personalvermittlung",
+  "logo": "",
+  "paket": "start",
+  "top": false,
+  "online_seit": "2026-12-29",
+  "online_bis": "2027-01-28",
+  "google": {
+   "orte": [
+    {
+     "ort": "Hamburg",
+     "region": "Hamburg"
+    }
+   ],
+   "lohn_min": 4750,
+   "lohn_einheit": "MONTH"
+  }
  }
 ]
