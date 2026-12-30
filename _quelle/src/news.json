@@ -1,5 +1,15 @@
 [
  {
+  "id": "bgl-fahrermangel-120000-2026",
+  "datum": "2026-12-30",
+  "tag": "Markt",
+  "fuer": "beide",
+  "titel": "BGL: In Deutschland fehlen schätzungsweise bis zu 120.000 Lkw-Fahrer",
+  "text": "Der Güterverkehrsverband BGL schätzt die Lücke auf 100.000 bis 120.000 Fahrer. Jährlich gehen demnach 30.000 bis 35.000 Fahrer in Rente, während nur 15.000 bis 20.000 neue Lkw-Führerscheininhaber nachkommen. Bei anziehender Konjunktur 2027 könnte sich der Mangel weiter verschärfen.",
+  "quelle": "Handelsblatt (Reuters-Bericht)",
+  "url": "https://www.handelsblatt.com/politik/deutschland/gueterverkehr-mehr-als-120.000-lkw-fahrer-fehlen-logistikverband-warnt/100280798.html"
+ },
+ {
   "id": "eu-lang-lkw-2026",
   "datum": "2026-12-23",
   "tag": "Recht",
