@@ -20,7 +20,13 @@
   v.addEventListener("playing",function(){v.classList.add("da")});ort.appendChild(v);return v}
  var v1=null,v2=null,v3=null;
  function still(){lauf(v1,false);lauf(v2,false);lauf(v3,false)}
- function lauf(v,an){if(!v)return;an=an&&!ruht&&sicht&&!D.hidden;if(an&&v.paused){var p=v.play();p&&p.catch(function(){})}else if(!an&&!v.paused)v.pause()}
+ function lauf(v,an){if(!v)return;an=an&&!ruht&&sicht&&!D.hidden;if(an&&v.paused&&!v._nein){var p=v.play();p&&p.then(function(){if(gesperrt){gesperrt=false;knopf()}},function(e){if(e&&e.name==="NotAllowedError"){v._nein=true;gesperrt=true;knopf()}})}else if(!an){v._nein=false;if(!v.paused)v.pause()}}
+ /* iPhone im Stromsparmodus: Videos starten nur direkt aus einer Berührung. Dann bei jedem Antippen neu versuchen, der Knopf zeigt solange „Abspielen“. */
+ var gesperrt=false;
+ function knopf(){var x=ruht||gesperrt;pk.classList.toggle("an",x);pk.title=x?pk.dataset.an:pk.dataset.aus;pk.setAttribute("aria-label",pk.title)}
+ function laeufe(){lauf(v1,sz<.475);lauf(v2,sz>.690&&sz<.855);lauf(v3,sz>.80)}
+ function tipp(){[v1,v2,v3].forEach(function(v){if(!v)return;v._nein=false;/* alle drei Videos freischalten; wer nicht dran ist, wird im nächsten Bild wieder angehalten */if(v.paused&&!ruht){var p=v.play();p&&p.then(function(){if(gesperrt){gesperrt=false;knopf()}},function(){})}});laeufe();an()}
+ ["touchend","click"].forEach(function(e){addEventListener(e,function(ev){if(gesperrt&&!(ev.target.closest&&ev.target.closest("#hzp")))tipp()},{passive:true})});
  /* Bilder für die Autobahn von oben */
  var P={},NAMEN=["strasse","bruecke","schatten","auto","camper","lkw-oben","staub"],offen=NAMEN.length,geholt=false;
  function holen(){if(geholt)return;geholt=true;v1=vid(t1,F.v);NAMEN.forEach(function(n){var i=new Image();i.onload=function(){offen--;neu=true;an()};i.decoding="async";i.src=B+"film/"+n+".webp";P[n]=i})}
@@ -139,7 +145,7 @@
    [185,233.1,277.2].forEach(function(f,n){[-3,4].forEach(function(d){var o=c.createOscillator(),g=c.createGain();o.type="sawtooth";o.detune.value=d+n*1.5;o.frequency.setValueAtTime(f*.95,a);o.frequency.linearRampToValueAtTime(f,a+.06);o.frequency.setValueAtTime(f,b);o.frequency.linearRampToValueAtTime(f*.965,b+.09);
     g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.19-.02*n,a+.028+.008*n);g.gain.setValueAtTime(.19-.02*n,b);g.gain.linearRampToValueAtTime(0,b+.09);o.connect(g);g.connect(ein);o.start(a);o.stop(b+.12)})})})}
  hu.hidden=!(window.AudioContext||window.webkitAudioContext);hu.addEventListener("click",function(){hu.classList.remove("ruf");horn();stoss=1;f1.classList.remove("hupt");void f1.offsetWidth;f1.classList.add("hupt");navigator.vibrate&&navigator.vibrate([170,140,620]);an()});
- pk.hidden=false;pk.addEventListener("click",function(){ruht=!ruht;pk.classList.toggle("an",ruht);pk.title=ruht?pk.dataset.an:pk.dataset.aus;pk.setAttribute("aria-label",pk.title);lauf(v1,sz<.475);lauf(v2,sz>.690&&sz<.855);lauf(v3,sz>.80);alt=performance.now();an()});
+ pk.hidden=false;pk.addEventListener("click",function(){if(gesperrt&&!ruht&&(sz<.475||sz>.690))tipp();else{ruht=!ruht;knopf();if(!ruht)tipp();else laeufe()}alt=performance.now();an()});
  /* PC: Maus schaut sich um. Handy: Neigen, wo der Browser nicht erst fragen muss */
  if(matchMedia("(hover:hover)").matches)K.addEventListener("pointermove",function(e){blick=[-(e.clientX/innerWidth*2-1),-(e.clientY/innerHeight*2-1)]},{passive:true});
  else if(window.DeviceOrientationEvent&&!DeviceOrientationEvent.requestPermission){var n0=null,gz=function(x){return Math.max(-1.4,Math.min(1.4,x))};addEventListener("deviceorientation",function(e){if(e.beta===null||e.gamma===null||!sicht)return;var b=hoch()?e.beta:e.gamma,q=hoch()?e.gamma:e.beta;if(!n0||Math.abs(b-n0[0])>50||Math.abs(q-n0[1])>50)n0=[b,q];n0[0]+=(b-n0[0])*.008;n0[1]+=(q-n0[1])*.008;blick=[-gz((q-n0[1])/11),-gz((b-n0[0])/13)]})}

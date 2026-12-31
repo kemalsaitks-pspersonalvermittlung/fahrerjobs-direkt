@@ -255,9 +255,19 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
    stehen Schriftzug und Schlussbild einfach untereinander, dann wird nichts vom Film geladen. */
 (function(){var K=$("#start");if(!K)return;var NC=navigator.connection||{},ti=$(".ktitel",K);
  function im(){document.body.classList.toggle("inhero",scrollY<K.offsetHeight-140);if(!K.classList.contains("film"))document.body.classList.toggle("imfilm",scrollY>ti.offsetHeight-60)}addEventListener("scroll",im,{passive:true});im();
- if(matchMedia("(prefers-reduced-motion: reduce)").matches||NC.saveData||/(^|-)2g|^3g$/.test(NC.effectiveType||"")||!window.Path2D||!window.IntersectionObserver)return;
+ if(!window.Path2D||!window.IntersectionObserver)return;
+ /* „3g“ ist nur eine Schätzung des Browsers und kein Grund, den Film wegzulassen. In den übrigen Fällen gibt es einen Startknopf. */
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||NC.saveData||/(^|-)2g$/.test(NC.effectiveType||"")){
+  var kf=document.createElement("button"),kl=(document.documentElement.lang||"de").slice(0,2);kf.type="button";kf.className="btn k filmstart";
+  kf.textContent="▶ "+({de:"Film starten",en:"Play film",pl:"Odtwórz film",ro:"Pornește filmul",sq:"Nis filmin",bs:"Pokreni film"}[kl]||"Film starten")+" (ca. 4 MB)";
+  kf.style.cssText="margin-top:10px;background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor";kf.addEventListener("click",function(){var a=$(".ku a",K);a&&a.focus({preventScroll:true});kf.remove();scrollTo({top:0,behavior:"instant"});film(function(){K.classList.remove("film");ort.appendChild(kf)},fahrt)});var ort=$(".ku",K)||ti;ort.appendChild(kf);return}
+ film();
+ /* nach „Film starten“ von selbst losfahren, bis der Lkw zu sehen ist; jede Berührung übernimmt das Steuer */
+ function fahrt(){var t0=0,ab=false,ev=["touchstart","wheel","keydown","pointerdown"];function stop(){ab=true;ev.forEach(function(e){removeEventListener(e,stop)})}
+  setTimeout(function(){ev.forEach(function(e){addEventListener(e,stop,{passive:true})});requestAnimationFrame(function f(t){if(ab)return;t0=t0||t;var x=Math.min(1,(t-t0)/5000);scrollTo({top:1.75*innerHeight*x*x*(3-2*x),behavior:"instant"});x<1?requestAnimationFrame(f):stop()})},700)}
+ function film(fehler,bereit){
  K.classList.add("film");document.body.classList.remove("imfilm");im();
- var s=document.createElement("script"),v=(document.querySelector('script[src*="app.js"]')||{}).src||"";s.src=(K.dataset.base||"")+"film/kino.js"+(v.split("?")[1]?"?"+v.split("?")[1]:"");s.onerror=function(){K.classList.remove("film")};document.head.appendChild(s)})();
+ var s=document.createElement("script"),v=(document.querySelector('script[src*="app.js"]')||{}).src||"";s.src=(K.dataset.base||"")+"film/kino.js"+(v.split("?")[1]?"?"+v.split("?")[1]:"");s.onerror=fehler||function(){K.classList.remove("film")};if(bereit)s.onload=bereit;document.head.appendChild(s)}})();
 
 /* Kampagnen-Parameter (UTM) bei internen Links und Formularen erhalten – ohne Speicherung auf dem Gerät */
 (function(){var Q=new URLSearchParams(location.search),U=new URLSearchParams();["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){Q.get(k)&&U.set(k,Q.get(k))});
